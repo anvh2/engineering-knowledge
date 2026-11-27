@@ -47,16 +47,33 @@
             "type": "string"
           },
           "kind": {
-            "type": "string"
+            "enum": [
+              "engineering",
+              "lesson",
+              "roles",
+              "skills",
+              "standards",
+              "references"
+            ]
           },
           "content": {
             "type": "string"
           },
           "sha256": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "load": {
+            "enum": [
+              "bootstrap",
+              "on-demand"
+            ],
+            "description": "bootstrap entries are loaded at agent start; on-demand entries only when relevant"
           }
-        }
+        },
+        "additionalProperties": false
       }
     }
-  }
+  },
+  "additionalProperties": false
 }

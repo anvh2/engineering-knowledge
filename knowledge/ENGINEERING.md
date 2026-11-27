@@ -4,4 +4,7 @@
 - Respect existing boundaries, user intent and native agent tools.
 - Verify claims with tests or reproducible evidence; disclose gaps.
 - Make small, reversible changes; protect data and credentials.
-- Load role fundamentals at bootstrap; load specialized references when relevant.
+- For state that matters (money, progress, permissions): make writes atomic, retry-safe and recoverable by reconciliation.
+- Load role fundamentals and standards at bootstrap; load references and skills when relevant.
+
+Rule keywords: MUST is required unless an owner-approved exception is recorded; SHOULD is the default, deviate with a stated reason; MAY is permitted. Tags: `[ID]` cites research/sources.md; "Local proposed policy" and "Local preference" await owner approval. Calibration markers record what the reviewed repositories showed, not approval: `cal: established` (followed consistently), `cal: mixed` (followed in places, broken in others), `cal: gap` (mostly absent or violated).

@@ -1,104 +1,141 @@
 {
   "schemaVersion": 1,
   "id": "engineering-knowledge",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "draft",
   "language": "en",
   "entries": [
     {
       "id": "ENGINEERING.md",
       "path": "knowledge/ENGINEERING.md",
-      "kind": "engineering"
+      "kind": "engineering",
+      "load": "bootstrap"
     },
     {
       "id": "lessons.README.md",
       "path": "knowledge/lessons/README.md",
-      "kind": "lesson"
+      "kind": "lesson",
+      "load": "on-demand"
     },
     {
       "id": "roles.architect.ROLE.md",
       "path": "knowledge/roles/architect/ROLE.md",
-      "kind": "roles"
+      "kind": "roles",
+      "load": "bootstrap"
     },
     {
       "id": "roles.developer.ROLE.md",
       "path": "knowledge/roles/developer/ROLE.md",
-      "kind": "roles"
+      "kind": "roles",
+      "load": "bootstrap"
     },
     {
       "id": "roles.lead.ROLE.md",
       "path": "knowledge/roles/lead/ROLE.md",
-      "kind": "roles"
+      "kind": "roles",
+      "load": "bootstrap"
     },
     {
       "id": "roles.reviewer.ROLE.md",
       "path": "knowledge/roles/reviewer/ROLE.md",
-      "kind": "roles"
+      "kind": "roles",
+      "load": "bootstrap"
     },
     {
       "id": "skills.code-review.SKILL.md",
       "path": "knowledge/skills/code-review/SKILL.md",
-      "kind": "skills"
+      "kind": "skills",
+      "load": "on-demand"
     },
     {
       "id": "skills.debugging.SKILL.md",
       "path": "knowledge/skills/debugging/SKILL.md",
-      "kind": "skills"
+      "kind": "skills",
+      "load": "on-demand"
     },
     {
       "id": "skills.technical-design.SKILL.md",
       "path": "knowledge/skills/technical-design/SKILL.md",
-      "kind": "skills"
+      "kind": "skills",
+      "load": "on-demand"
     },
     {
       "id": "standards.architecture.STANDARD.md",
       "path": "knowledge/standards/architecture/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.database.STANDARD.md",
       "path": "knowledge/standards/database/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.delivery.STANDARD.md",
       "path": "knowledge/standards/delivery/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.general.STANDARD.md",
       "path": "knowledge/standards/general/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.go.STANDARD.md",
       "path": "knowledge/standards/go/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
+    },
+    {
+      "id": "standards.messaging.STANDARD.md",
+      "path": "knowledge/standards/messaging/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.observability.STANDARD.md",
       "path": "knowledge/standards/observability/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.security.STANDARD.md",
       "path": "knowledge/standards/security/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.testing.STANDARD.md",
       "path": "knowledge/standards/testing/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.typescript.STANDARD.md",
       "path": "knowledge/standards/typescript/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
     },
     {
       "id": "standards.code-review.STANDARD.md",
       "path": "knowledge/standards/code-review/STANDARD.md",
-      "kind": "standards"
+      "kind": "standards",
+      "load": "bootstrap"
+    },
+    {
+      "id": "references.go.REFERENCE.md",
+      "path": "knowledge/references/go/REFERENCE.md",
+      "kind": "references",
+      "load": "on-demand"
+    },
+    {
+      "id": "references.backend-data.REFERENCE.md",
+      "path": "knowledge/references/backend-data/REFERENCE.md",
+      "kind": "references",
+      "load": "on-demand"
     }
   ]
 }
