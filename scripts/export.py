@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KINDS = {"engineering", "lesson", "roles", "skills", "standards", "references"}
+KINDS = {"engineering", "lesson", "roles", "skills", "standards", "references", "guides"}
 LOADS = {"bootstrap", "on-demand"}
 BOOTSTRAP_BUDGET_BYTES = 24_000  # total for entries loaded at agent start
 ENTRY_WARN_BYTES = 3_500  # bootstrap entries above this deserve a split

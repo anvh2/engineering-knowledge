@@ -3,6 +3,7 @@ Portable, agent-neutral engineering knowledge. Version 0.3.0 is a draft: the ind
 
 ## Layout
 - `knowledge/ENGINEERING.md`, `roles/`, `standards/` — compact rules loaded at agent bootstrap (`load: bootstrap` in manifest.json, budget 24 KB in total).
+- `knowledge/guides/` — team handbooks. `guides/go-service/` covers layout, entry points, handlers, services, persistence, errors and logging, messaging and jobs, concurrency, testing and delivery, each practice tagged Keep, Adopt, Avoid or Decide.
 - `knowledge/references/`, `skills/`, `lessons/` — detail, examples and procedures loaded on demand (`load: on-demand`).
 - `research/` — sources, methodology, sanitized calibration summary and open decisions. `research/private/` is git-ignored and holds confidential evidence and the confidentiality denylist; never commit or export it.
 

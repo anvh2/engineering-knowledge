@@ -136,6 +136,72 @@
       "path": "knowledge/references/backend-data/REFERENCE.md",
       "kind": "references",
       "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.README.md",
+      "path": "knowledge/guides/go-service/README.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.01-layout.md",
+      "path": "knowledge/guides/go-service/01-layout.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.02-entrypoints-config.md",
+      "path": "knowledge/guides/go-service/02-entrypoints-config.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.03-handlers.md",
+      "path": "knowledge/guides/go-service/03-handlers.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.04-services.md",
+      "path": "knowledge/guides/go-service/04-services.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.05-persistence.md",
+      "path": "knowledge/guides/go-service/05-persistence.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.06-errors-logging.md",
+      "path": "knowledge/guides/go-service/06-errors-logging.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.07-async-jobs.md",
+      "path": "knowledge/guides/go-service/07-async-jobs.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.08-concurrency.md",
+      "path": "knowledge/guides/go-service/08-concurrency.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.09-testing.md",
+      "path": "knowledge/guides/go-service/09-testing.md",
+      "kind": "guides",
+      "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.10-delivery.md",
+      "path": "knowledge/guides/go-service/10-delivery.md",
+      "kind": "guides",
+      "load": "on-demand"
     }
   ]
 }

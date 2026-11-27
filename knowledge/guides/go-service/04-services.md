@@ -1,0 +1,98 @@
+# 4. Services
+
+## Shape (Keep)
+```go
+// Package enrollment owns who is enrolled in which course and what that unlocks.
+package enrollment
+
+type Service struct {
+    cfg   Config      // only the section this service needs
+    log   logr.Logger
+    store store.Store
+    cache cache.Cache
+    clock func() time.Time
+}
+
+func NewService(cfg Config, log logr.Logger, st store.Store, c cache.Cache) *Service {
+    return &Service{cfg: cfg, log: log.WithName("enrollment"), store: st, cache: c, clock: time.Now}
+}
+```
+- One exported `Service` per domain package, built in one wiring function (`service.NewService`). The wiring groups services by module in dependency order.
+- Pass the config **section**, not the whole `*Config`, so a reader can see which settings a service depends on.
+- **Decide D-02**: one service exposes every service as an exported interface with a single implementation; the other returns concrete `*Service`. Interim default: return `*Service`, and let consumers declare small unexported interfaces when they need substitution (GO-03).
+- **Avoid** type aliases kept "for backward compatibility" (`type BookService = Service`) once callers have moved. Delete them.
+- Constructors with more than about six dependencies (GO-14) usually mean the service does two jobs. Split it, or group cohesive dependencies (`Deps struct{...}`).
+
+## Inputs and results (Adopt)
+Methods with more than three parameters take an input struct with its own validation, and return a result struct when they return more than one thing:
+```go
+type EnrollInput struct {
+    ProfileID  uint64
+    CourseCode string
+    Source     string // idempotency scope
+    Ref        string // idempotency key within Source
+}
+
+func (in EnrollInput) validate() error {
+    switch {
+    case in.ProfileID == 0:
+        return errs.InvalidArgumentf("profile_id is required")
+    case in.CourseCode == "":
+        return errs.InvalidArgumentf("course_code is required")
+    case in.Ref == "" || len(in.Ref) > MaxRefLength:
+        return errs.InvalidArgumentf("ref is required (max %d)", MaxRefLength)
+    }
+    return nil
+}
+```
+Give result types nil-safe getters (`func (r *Result) GetOrder() *Order`) when handlers chain them.
+
+## Idempotent creates (Adopt, DB-05)
+The pattern used for orders, worth copying for any create that clients may retry:
+1. Look up by the business key `(source, ref)`. If found, compare the immutable fields: equal means return the existing record; different means a conflict error.
+2. Insert. The unique index on `(source, ref)` settles races.
+3. On a duplicate-key error, read the winner and apply step 1 again.
+
+## Errors from services (Keep)
+- Return catalog errors (`errs.ErrOrderNotOpen`) for outcomes the client can act on.
+- Wrap everything else with context (`fmt.Errorf("load enrollment %d: %w", id, err)`) and return it; the boundary hides it (chapter 6).
+- Translate store sentinels (`store.ErrNotFound`) into catalog errors in the service, not the handler.
+
+## Caching (Keep, with fixes)
+The cache-aside pattern is used for catalog data that changes only on publish:
+```go
+func (s *Service) CourseLessons(ctx context.Context, course string) ([]*model.Lesson, error) {
+    key := fmt.Sprintf(keys.CourseLessons, course) // keys live in internal/constant/cache.go
+    var lessons []*model.Lesson
+    switch err := s.cache.Get(ctx, key, &lessons); {
+    case err == nil:
+        return lessons, nil
+    case !errors.Is(err, cache.ErrMiss):
+        s.log.Error(err, "cache get", "key", key) // a cache failure degrades to the database
+    }
+    lessons, err := s.store.Lessons().FindAll(ctx, model.NewLessonFilters().CourseEq(course))
+    if err != nil {
+        return nil, fmt.Errorf("find lessons for %s: %w", course, err)
+    }
+    if err := s.cache.Set(ctx, key, lessons, s.cfg.CatalogTTL); err != nil {
+        s.log.Error(err, "cache set", "key", key)
+    }
+    return lessons, nil
+}
+```
+- **Keep**: all key formats in one constants file, each with a comment naming its placeholders; a `:v2` suffix when the cached shape changes; TTL from config; the service-name key prefix set once at startup.
+- **Adopt**: decide hit or miss by the error, not by `len(result) == 0`, which turns every empty list into a database query.
+- **Avoid**: failing a read because `Set` failed, as some functions do today while others ignore Set errors with `_ =`. Pick the degrade-and-log behaviour above everywhere.
+- **Avoid**: personal data (email addresses) in cache keys. Use internal IDs.
+- Invalidate on publish (`DelByPattern` on the course prefix) in the same code path that changes the data, and test that path.
+
+## Module rules (Keep)
+- A service may call services in earlier modules only (chapter 1).
+- Exactly one service writes each aggregate table (ARC-07). Others ask it to refresh; they never update its rows.
+- Per-programme behaviour goes through a resolver (`program.FamilyOf(code)`, a `Policy` per family), not string checks spread over services.
+
+## Checklist
+- [ ] New logic is in a service method with a test.
+- [ ] Inputs are validated; errors are catalog errors or wrapped.
+- [ ] A cache read degrades on cache failure, and its key is in the constants file.
+- [ ] No import from a later module; no second writer for an aggregate.

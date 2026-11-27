@@ -9,7 +9,9 @@ Date: 2026-11-28. Pinned revisions, paths, file lists and confidential findings 
 
 Both use a shared CI template that is not in the repository. Lint configuration was therefore not inspectable.
 
-Coverage of the review: entry points, config, persistence layer, state machine, transaction and lock code, callback and consumer paths, error boundary, selected services, test layout, documentation, commit history. Not reviewed in depth: most of Service B's domain services, large importer and exporter files, generated code, migration bodies.
+Coverage of the review, first pass: entry points, config, persistence layer, state machine, transaction and lock code, callback and consumer paths, error boundary, selected services, test layout, documentation, commit history.
+
+Second pass (same revisions), to write the team guide: every layer of Service B was sampled with exemplar files read in full (CLI and job flags, handler wiring, handlers, error catalog, services and caching, models, store and transactions, external clients, config, migrations, per-programme rules, backfill jobs, golden tests), and conventions were counted across all handler and test files. Examples: about 195 responses carry error codes in an HTTP 200 body, about 140 embed internal error text, about 110 return status errors, about 150 store calls sit in handlers, and 153 test functions use the standard library only. Not reviewed in depth: importer and exporter internals, most attempt, outcome and practice service code, the question engine, external client implementations.
 
 ## Verification run (read-only)
 - gofmt: A clean; B one file unformatted.

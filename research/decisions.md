@@ -5,7 +5,7 @@ Calibration date: 2026-11-28. Each item is a conflict between the reviewed repos
 | --- | --- | --- | --- | --- |
 | D-01 | Promote the calibrated drafts to approved? | approve all; approve per standard; keep draft | Approve per standard after reading the `cal: gap` rules, which change current practice the most | all standards |
 | D-02 | Where may a shared persistence interface live? | consumer-side only (strict GO-03); allow a producer-side `Store` with `WithTransaction` composed of small interfaces | Allow the store exception; forbid producer-side interfaces for single-implementation services | GO-03 |
-| D-03 | Test doubles: hand-written fakes or generated mocks? | fakes by default; mocks by default; both, by boundary width | Fakes for narrow consumer interfaces with semantics (locks, leases, copies); generated mocks only for wide stores | TST-08 |
+| D-03 | Test doubles: hand-written fakes or generated mocks? | fakes by default; mocks by default; both, by boundary width | Fakes by default. Second-pass evidence: a test file states that no mocking library is used, and the generated store mock has no users. Delete unused mocks | TST-08 |
 | D-04 | Migrations: forward-only or paired up/down? | forward-only plus restore plan; paired up/down | Forward-only with a written rollback plan for risky changes; down files are optional and rarely tested | DB-06 |
 | D-05 | Keep size thresholds (about 6 dependencies, about 1000 lines)? | keep as review prompts; drop; enforce via lint (cyclop, funlen) | Keep as prompts only; enforce complexity via the existing lint where configured | GO-14 |
 | D-06 | Commit message convention | conventional prefix; tracker ID prefix; both; free form | Tracker ID where the team uses one, imperative subject, body that states why | DEL-05 |
@@ -13,6 +13,10 @@ Calibration date: 2026-11-28. Each item is a conflict between the reviewed repos
 | D-08 | Strictness of SEC-05 for sandbox and test credentials | ban all literals in tracked config; allow public vendor-documented sandbox values with a comment | Ban all; inject sandbox values the same way as production ones | SEC-05 |
 | D-09 | Log-and-return is widespread; how strictly to enforce GO-11? | blocker on new code; suggestion only | Blocker for new code; no mass rewrite of existing code | GO-11, OBS-05 |
 | D-10 | Database and TypeScript drafts | enrich now; defer | Database enriched in this pass; TypeScript deferred (no TypeScript in the reviewed services) | database, typescript |
+| D-11 | Handler error contract: errors returned as gRPC status, or error codes inside an HTTP 200 body? | status errors; in-body codes; keep both | Status errors for new handlers, which matches recently changed handlers. Migrate old handlers only with client owners, since this changes what clients see | guide ch. 3, GO-13 |
+| D-12 | Error code scheme: numeric domain ranges, or HTTP-like numbers plus a string key? | domain ranges; HTTP-like; keep per service | Keep per service; never mix in one service; add a uniqueness test either way | guide ch. 6 |
+| D-13 | May handlers call the store directly? | never; for read-only lookups; allowed | Never in new code; move logic when touching old handlers | ARC-08, guide ch. 3 |
+| D-14 | Per-user Redis mutexes serialize attempt start, submit and end without a database check | keep; add conditional updates or row locks behind them | Keep the mutex for contention, and add database-level guards on status writes | DB-09, guide ch. 8 |
 
 Candidate lessons (not promoted):
 - L-01 A documented dependency rule without an automated check was violated (ARC-05).
