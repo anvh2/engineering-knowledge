@@ -1,0 +1,25 @@
+Normalization là quá trình thiết kế cơ sở dữ liệu để loại bỏ các phụ thuộc phi chức năng và giảm thiểu 
+sự trùng lặp dữ liệu. Mục tiêu của việc normalization là tạo ra một cơ sở dữ liệu có cấu trúc tốt, 
+linh hoạt và dễ dàng bảo trì.
+
+- 1NF (First Normal Form) Rules
+    Each table cell should contain a single value.
+    Each record needs to be unique.
+    Đảm bảo rằng mỗi ô trong bảng chứa giá trị nguyên tử, không có giá trị lặp lại và không có mảng hay tập hợp dữ liệu trong một ô.
+
+- 2NF (Second Normal Form) Rules
+    Rule 1- Be in 1NF
+    Rule 2- Single Column Primary Key that does not functionally dependant on any subset of candidate key relation
+    Đảm bảo rằng mỗi non-key attribute (thuộc tính không phải khóa) phụ thuộc hoàn toàn vào cả khóa chính và không phụ thuộc vào các thuộc tính khác.
+
+- 3NF (Third Normal Form) Rules
+    Rule 1- Be in 2NF
+    Rule 2- Has no transitive functional dependencies
+    Đảm bảo rằng không có phụ thuộc trực tiếp giữa các non-key attribute (thuộc tính không phải khóa) trong bảng.
+
+Ngoài ra, còn có các hình thức normalization cao hơn như Fourth Normal Form (4NF) và Fifth Normal Form (5NF) được sử dụng để xử lý các vấn đề phụ thuộc đa giá trị và phụ thuộc xác định.
+
+Quá trình normalization giúp tăng tính nhất quán, hiệu suất và dễ quản lý của cơ sở dữ liệu. 
+Tuy nhiên, việc áp dụng quá mức normalization cũng có thể làm tăng độ phức tạp và khó khăn trong việc 
+truy vấn dữ liệu. Do đó, việc thiết kế cơ sở dữ liệu cần cân nhắc để đạt được sự cân bằng 
+giữa việc normalization và hiệu suất truy vấn.

@@ -1,0 +1,53 @@
+- B-Tree Indexing: B-Tree (Balanced Tree) là một cấu trúc dữ liệu cây cân bằng được sử dụng rộng rãi trong indexing. 
+B-Tree index được sắp xếp theo giá trị khóa và cho phép truy cập ngẫu nhiên và tìm kiếm theo giá trị khóa.
+
+- Hash Indexing: Hash indexing sử dụng hàm băm (hash function) để ánh xạ giá trị khóa vào một vị trí trong bộ nhớ. 
+Hash index hỗ trợ truy cập nhanh theo giá trị khóa, nhưng không hỗ trợ truy vấn phạm vi hoặc sắp xếp dữ liệu.
+
+- Bitmap Indexing: Bitmap indexing sử dụng các bitmap (bit vectors) để xác định sự hiện diện hoặc vắng mặt 
+của một giá trị trong một cột. Mỗi bit trong bitmap tương ứng với một giá trị duy nhất và có thể được sử dụng 
+để thực hiện các phép toán logic như AND, OR, NOT để tìm kiếm nhanh chóng các bản ghi.
+
+- Spatial Indexing (Giải thuật tìm kiếm không gian): Các giải thuật tìm kiếm không gian được sử dụng trong 
+cơ sở dữ liệu địa lý hoặc cơ sở dữ liệu đối tượng địa lý. Các loại indexing như R-Tree, Quadtree và KD-Tree 
+được sử dụng để lưu trữ và truy vấn dữ liệu không gian.
+
+- Full-Text Indexing (Inverted index) : Full-Text indexing được sử dụng để tìm kiếm và truy xuất dữ liệu dựa trên nội dung văn bản. 
+Nó cho phép tìm kiếm từ khóa hoặc cụm từ trong văn bản và hỗ trợ các toán tử tìm kiếm phức tạp như tìm kiếm 
+gần đồng nghĩa, tìm kiếm fuzzy, và tìm kiếm với các quy tắc ngữ pháp.
+
+------------------------------------------------------------------------------------------------------------------------
+- Slow index:
+Example:
+select *
+from users 
+where sex='M' and name='demtv'
+
+Với câu query này và trong bảng users lớn và chỉ chứa 90% là sex='M' điều này sẽ khiến query này nếu dùng index
+sẽ chậm hơn với việc scan toàn bộ bảng.
+Lý do khiến câu query trên chậm mặc dù đã sử dụng index là vì khi database sử dụng index trên thì nó sẽ nhận được
+các địa chỉ ngẫu nhiên không nằm cạnh nhau trong bảng. Tiếp đó nó sẽ phải lân lượt đi vào từng địa chỉ này để lọc ra dữ liệu.
+Điều này sẽ là chậm hơn rất nhiều việc scan bảng từ đầu đến cuối vì việc scan sẽ chỉ là đọc các bản ghi liên tiếp nhau.
+
+Như vậy lúc này ta cần dùng bitmap index:
+    Phù hợp với các column low cardinality.
+    Lưu bit cho mỗi giá trị nên giảm dung lượng lưu trữ cần dùng.
+    Chỉ hiệu quả với tìm kiếm full match value.
+    Kết hợp với nhiều index khác để tăng tốc độ với OR, AND.
+Tuy nhiên:
+    Nếu thêm hoặc bớt một giá trị cần build lại toàn bộ index table. Với B-Tree index chỉ cần re-balance tree.
+    Riêng với PostgreSQL, bitmap index được lưu trên memory vì size của nó khá nhỏ, từ đó tăng tốc độ truy vấn. 
+    Vì vậy khi restart nó cần build lại toàn bộ bitmap index. Để tránh nhược điểm này, trong thực tế sẽ sử dụng
+    kết hợp với column khác tạo thành composite index.
+
+- Join index: đánh index trên trường dùng để join sẽ khiến cho câu join query sẽ nhanh hơn. -- lý do?
+Việc database sử dụng thuật toán Nested Loop Join thì chúng ta chỉ cần đánh index cho bảng nằm bên phải mà thôi.
+Ví dụ Khi thực hiện join bảng A,B bằng trường c thì ta chỉ cần đánh index trên trường c của bảng B mà thôi.
+
+-- Ref: https://topdev.vn/blog/toi-uu-truy-van-sql
+
+------------------------------------------------------------------------------------------------------------------------
+Từ đó, rút ra vài chú ý khi sử dụng B-Tree index:
+
+Không có tác dụng khi tìm kiếm text sử dụng điều kiện LIKE '%%'. Index nữa index mãi thì tốc độ tìm kiếm.. không thay đổi mà tốc độ insert còn tăng lên.
+Với composite index, WHERE condition cần match full value hoặc match mostleft column để đạt hiệu quả tối đa.

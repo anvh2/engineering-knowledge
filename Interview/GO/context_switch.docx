@@ -1,0 +1,6 @@
+context switch ở GO nhanh hơn ở OS gấp ~5-8 lần
+OS: a context switch can cost ~1000-1500 ns, ~12k instructions
+GO: a context switch can cost ~200 ns, ~2.4k instructions
+(on average 12 instructions per nanosecond per core)
+- ability to turn IO/Blocking work into CPU-bound work by Go context switch. 
+This is why you don’t need more OS Threads than you have virtual cores

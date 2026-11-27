@@ -1,0 +1,17 @@
+HTTP 1.0:
+Trong HTTP 1.0, mỗi yêu cầu HTTP tạo một kết nối mới đến máy chủ. Sau khi phản hồi được gửi, kết nối sẽ đóng.
+Không hỗ trợ keep-alive connections, nghĩa là mỗi yêu cầu phải thiết lập một kết nối mới, dẫn đến hiệu suất kém.
+Không hỗ trợ nén dữ liệu, dẫn đến tốn kém băng thông và thời gian tải trang chậm.
+
+HTTP 1.1:
+HTTP 1.1 hỗ trợ keep-alive connections, cho phép nhiều yêu cầu được thực hiện trên cùng một kết nối TCP.
+Hỗ trợ nén dữ liệu bằng cách sử dụng HTTP compression, giúp giảm tải băng thông và tăng tốc độ truyền tải.
+Hỗ trợ chuẩn hoá Host header, cho phép một máy chủ chứa nhiều trang web khác nhau trên cùng một địa chỉ IP.
+Hỗ trợ phạm vi (range) header, cho phép tải xuống một phần của tài liệu, hữu ích cho việc tải dữ liệu lớn.
+
+HTTP 2.0:
+HTTP 2.0 sử dụng mô hình multiplexing, cho phép gửi đồng thời nhiều yêu cầu và phản hồi trên cùng một kết nối.
+Hỗ trợ nén header fields, giảm tải băng thông và giúp tăng tốc độ truyền tải.
+Sử dụng server push, cho phép máy chủ gửi các tài nguyên liên quan đến trang được yêu cầu trước khi trình duyệt yêu cầu chúng.
+Hỗ trợ hợp ngữ (stream prioritization), cho phép ưu tiên xử lý yêu cầu quan trọng hơn.
+Hỗ trợ mã hóa dữ liệu bằng giao thức TLS (Transport Layer Security) mặc định.

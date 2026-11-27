@@ -1,0 +1,19 @@
+Giới thiệu về hệ điều hành: Mục này giới thiệu về khái niệm cơ bản về hệ điều hành, vai trò của nó và lịch sử phát triển của các hệ điều hành khác nhau.
+
+Quản lý tiến trình: Chương này tập trung vào quản lý tiến trình, bao gồm khái niệm về tiến trình, bảng quản lý tiến trình, lập lịch tiến trình, quản lý bộ nhớ và quản lý tài nguyên.
+
+Quản lý bộ nhớ: Mục này trình bày về quản lý bộ nhớ trong hệ điều hành, bao gồm phân đoạn, phân trang, bộ nhớ ảo và các thuật toán quản lý bộ nhớ.
+
+Quản lý tài nguyên: Chương này tập trung vào việc quản lý tài nguyên hệ thống, bao gồm quản lý tài nguyên CPU, quản lý tài nguyên I/O và quản lý tài nguyên mạng.
+
+Hệ tập tin: Mục này trình bày về cấu trúc và quản lý hệ tập tin trong hệ điều hành, bao gồm các khái niệm về tập tin, thư mục, quyền truy cập và các phương pháp tổ chức tập tin.
+
+Giao tiếp và đồng bộ hóa: Chương này tập trung vào các cơ chế giao tiếp và đồng bộ hóa giữa các tiến trình, bao gồm bộ nhớ chia sẻ, cơ chế gửi nhận thông điệp, và các cơ chế đồng bộ hóa như semaphore và mutex.
+
+Mạng và phân tán: Mục này trình bày về các khái niệm cơ bản về mạng và hệ thống phân tán, bao gồm giao thức mạng, quản lý tài nguyên phân tán và bảo mật mạng.
+
+Hiệu suất và điều chỉnh: Chương này tập trung vào tối ưu hóa hiệu suất hệ điều hành, bao gồm các phương pháp đo lường hiệu suất, tối ưu hóa mã nguồn và cách điều chỉnh hệ điều hành để đáp ứng yêu cầu hiệu suất.
+
+Hệ điều hành đặc biệt: Mục này trình bày về các loại hệ điều hành đặc biệt như hệ điều hành nhúng, hệ điều hành thời gian thực và hệ điều hành đám mây.
+
+Bảo mật và quản lý nguồn: Chương này tập trung vào các vấn đề liên quan đến bảo mật hệ điều hành, bao gồm quản lý quyền truy cập, cơ chế bảo mật và quản lý nguồn.
