@@ -19,6 +19,8 @@ Calibration date: 2026-11-28. Each item is a conflict between the reviewed repos
 | D-14 | Per-user Redis mutexes serialize attempt start, submit and end without a database check | keep; add conditional updates or row locks behind them | Keep the mutex for contention, and add database-level guards on status writes | DB-09, guide ch. 8 |
 | D-15 | The shared kit's gRPC client retries `NotFound`, `Aborted` and `Internal` (not `Unavailable`) for every method, sets no deadline, and skips certificate checks when TLS is on | change kit defaults; override per service; accept | Change the kit, which the kit owners must agree: retry only `Unavailable` and `ResourceExhausted` with jittered backoff, add a default deadline, verify certificates. Until then, services pass call options (guide ch. 11) | GO-15, SEC-06, DB-10 |
 | D-16 | Answer streak counters that affect scoring live only in Redis and are incremented before the database commit | accept loss and document; increment after commit with a TTL; derive from persisted answers | Increment after commit with a TTL now; derive from persisted answers if scoring must be exact | guide ch. 8 |
+| D-17 | Answer normalization differs by question type (gap fill: case, apostrophes and whitespace; unscramble: case only) | one shared normalization for all text answers; keep per type and document it | One shared function. Product decides whether punctuation and inner whitespace count, and each rule gets a test | guide ch. 4 |
+| D-18 | A second importer for an old file format has no production caller but is still edited in parallel with the live importer | delete; keep | Delete it and its skipped tests; recover it from history if the format returns | ARC-10 |
 
 Candidate lessons (not promoted):
 - L-01 A documented dependency rule without an automated check was violated (ARC-05).
@@ -28,3 +30,5 @@ Candidate lessons (not promoted):
 - L-05 A remote write inside a database transaction, combined with a transport that retries `Internal`, can apply a side effect twice or leave it without a local record (DB-10, GO-15).
 - L-06 A cache keyed without the caller's entitlement serves one user's filtered view to others (guide ch. 4).
 - L-07 Replace-style imports that delete before validating lose data when validation fails (guide ch. 5).
+- L-08 A startup singleton that keeps per-request maps crashes the process under concurrent use (`concurrent map writes` cannot be recovered) and mixes users' data (GO-16).
+- L-09 Dead parallel code is not free: every one of the last six changes to an unused importer had to be repeated in the live one (ARC-10).

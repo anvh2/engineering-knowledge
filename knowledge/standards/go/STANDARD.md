@@ -16,6 +16,7 @@ Status: draft; industry baseline calibrated against two production Go services (
 - GO-13 MUST translate errors at the public API boundary in one place: known domain errors to stable codes, all others to a generic internal error without internal text. Recover panics in the outermost interceptor. [Local proposed policy] (cal: established)
 - GO-14 SHOULD treat more than about six constructor dependencies, or a file over about 1000 lines, as a prompt to split responsibilities, not a hard limit; owner decision D-05. [Local preference] (cal: gap)
 - GO-15 MUST give every outbound call a deadline from configuration; transport retries apply only to idempotent calls on transient codes (unavailable, overloaded), with capped backoff and jitter. [A1, A2] (cal: gap)
+- GO-16 MUST keep objects shared across requests (services, processors, handlers) free of per-request mutable state; per-call state lives in a value created for that call, and shared mutable state is synchronized. [Local proposed policy] (cal: gap)
 
 Prefer a consumer-specific dependency to a generic service interface:
 ```go

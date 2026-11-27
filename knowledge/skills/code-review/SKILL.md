@@ -15,5 +15,6 @@ Backend risk pass (REV-04), ask for each changed path:
 8. Docs: do README commands, routes and paths still exist? (ARC-06)
 9. Outbound calls: is there a deadline? Is any remote write or publish inside a transaction? Does the write carry an idempotency key, and are retries limited to transient codes? (GO-15, DB-10)
 10. Caches and untrusted files: does each cache key include every input that changes the result, including the caller's scope? Are downloads and archives bounded? (SEC-09)
+11. Shared objects: does any service, processor or handler built at startup write to its own fields during a request? (GO-16)
 
 Report what you could not verify. Mark local preferences (GO-14, DEL-05) as suggestions, not blockers.

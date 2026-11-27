@@ -72,6 +72,10 @@ An alternative with no new dependency: run `go list -f '{{.ImportPath}} {{join .
 - Files: one concept per file. Handler files are named after the RPC in snake case (`get_unit_progress.go`).
 - Generated files carry a `generated` or `.gen.go` suffix and are never edited by hand. Regenerate with `go generate ./...`.
 - Mocks are generated only when a test uses them (chapter 9). Delete unused generated mocks.
+- Never put `_test` inside the name of a non-test file. A file such as `placement_test_unlock.go`, about a "placement test" feature, is easily mistaken for a test file: `grep -v _test`, glob patterns and reviewers all misread it. Prefer `placementtest_unlock.go` or `ladder_unlock.go`.
+
+## One implementation per behaviour (Adopt, ARC-10)
+Delete dead code instead of keeping it "just in case". A second importer for an old file format, with no production caller, was still edited alongside the live importer in every one of its last six commits. Each fix was paid for twice, and its tests mostly skip. When two formats really are needed, share the row model and the persistence code, and keep only the parsing separate.
 
 ## Checklist
 - [ ] New code sits in the layer the table names.

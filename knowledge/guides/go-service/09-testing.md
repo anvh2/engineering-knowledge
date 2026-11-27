@@ -13,6 +13,9 @@
 
 A service that moves money and has no tests at all is the largest gap found in this calibration. Start with its pure functions: the transition tables and result verification need no database.
 
+## Shape code for testing (Keep)
+The best-tested service splits each decision into a pure function and a thin method that loads data and writes results. For example: how many tests the attended topics have earned, which sequences to grant, and the order of attended topics with a deterministic tie-break. The pure functions get table tests without fakes; the thin method gets one test with a fake store. Copy this split whenever logic and I/O meet.
+
 ## Unit test style (Keep)
 - Standard library `testing` only. The reviewed repositories use no assertion library; keep it that way unless D-03 changes it.
 - Table tests with `t.Run` and descriptive case names:

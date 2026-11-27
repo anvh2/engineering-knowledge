@@ -37,3 +37,4 @@ Status: draft, from the 2026-11-28 calibration of two production services; owner
 10. When you change a command, route or package, update the README and architecture document in the same change (10).
 11. Never call another service, or publish, from inside a database transaction. Every remote write has a deadline and an idempotency key (11).
 12. A cache key encodes every input that changes the result, including who is asking (4).
+13. Shared services hold no per-request state; create a per-call value instead (4).

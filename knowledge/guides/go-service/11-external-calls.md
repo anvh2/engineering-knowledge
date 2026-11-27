@@ -81,7 +81,7 @@ A function that receives a transaction store must pass `tx` down. It must not ca
 **Keep** the pattern the attempt service uses for `End(ctx, st store.Store, ...)`: methods that take part in a caller's transaction accept the store as a parameter.
 
 ## HTTP clients and downloads (Adopt, SEC-09)
-**Avoid** `http.Get(url)`. It uses the default client, which has no timeout. Use one client per purpose with explicit limits:
+**Avoid** `http.Get(url)`. It uses the default client, which has no timeout. **Keep** the payment provider client as the model: a timeout from config, `http.NewRequestWithContext`, and the response read through `io.LimitReader` with a 1 MB cap. Use one client per purpose with explicit limits:
 ```go
 var downloadClient = &http.Client{Timeout: 2 * time.Minute}
 

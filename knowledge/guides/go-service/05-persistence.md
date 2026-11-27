@@ -56,6 +56,14 @@ When a transition depends on the current row, either lock the row first or use a
 - Bound every list query: pass a limit, or page by key. `FindAll` with only filters is acceptable only on small reference tables.
 - Name fields after what they hold. **Avoid** a field named `activityRewardClaim` that holds the activity-progress repository.
 
+## Unique keys as the backstop (Keep)
+Read-then-create code ("unlock the test if no progress row exists") races when two events arrive together. A unique key on the natural identity (`profile_id, profile_type, activity_id`) turns the race into a duplicate-key error. The event is redelivered, the second run sees the row, and both converge. Every read-then-create needs such a key.
+
+Soft delete conflicts with unique keys: a soft-deleted row still occupies the key, so the entity cannot be created again. Choose per table, and write the choice in the migration:
+- hard delete;
+- a unique key that includes a deletion marker (for example a generated column that is NULL while the row is live);
+- restore instead of recreate.
+
 ## Transactions (Keep, with a fix)
 ```go
 err := s.store.WithTransaction(ctx, func(tx store.Store) error {

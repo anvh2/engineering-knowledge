@@ -10,5 +10,6 @@ Status: draft; calibrated against two production Go services (2026-11-28); owner
 - ARC-07 SHOULD give each persisted aggregate a single writer and explicit state transitions owned by the domain model; MUST enforce a declared transition table on every status write. [Local proposed policy] (cal: mixed)
 - ARC-08 SHOULD keep transport handlers thin: decode, authorize, call one service method, encode. Business rules, store access and worker pools live in services. [Local proposed policy] (cal: gap)
 - ARC-09 MUST use one error contract per API: errors leave as catalog codes through one boundary, never as internal text in a response body. [Local proposed policy] (cal: gap)
+- ARC-10 SHOULD delete dead code and parallel implementations; one implementation per behaviour, with only the format-specific parsing separate. [Local proposed policy] (cal: gap)
 
 Verification: explain why the chosen boundary is needed and compare the simplest viable alternative. Run every command a changed document names. Avoid introducing network services solely to organize code. How-to: knowledge/guides/go-service/.
