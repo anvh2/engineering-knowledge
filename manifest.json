@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-knowledge",
+  "version": "0.1.0",
+  "status": "draft",
+  "language": "en",
+  "entries": [
+    {
+      "id": "ENGINEERING.md",
+      "path": "knowledge/ENGINEERING.md",
+      "kind": "engineering"
+    },
+    {
+      "id": "lessons.README.md",
+      "path": "knowledge/lessons/README.md",
+      "kind": "lesson"
+    },
+    {
+      "id": "roles.architect.ROLE.md",
+      "path": "knowledge/roles/architect/ROLE.md",
+      "kind": "roles"
+    },
+    {
+      "id": "roles.developer.ROLE.md",
+      "path": "knowledge/roles/developer/ROLE.md",
+      "kind": "roles"
+    },
+    {
+      "id": "roles.lead.ROLE.md",
+      "path": "knowledge/roles/lead/ROLE.md",
+      "kind": "roles"
+    },
+    {
+      "id": "roles.reviewer.ROLE.md",
+      "path": "knowledge/roles/reviewer/ROLE.md",
+      "kind": "roles"
+    },
+    {
+      "id": "skills.code-review.SKILL.md",
+      "path": "knowledge/skills/code-review/SKILL.md",
+      "kind": "skills"
+    },
+    {
+      "id": "skills.debugging.SKILL.md",
+      "path": "knowledge/skills/debugging/SKILL.md",
+      "kind": "skills"
+    },
+    {
+      "id": "skills.technical-design.SKILL.md",
+      "path": "knowledge/skills/technical-design/SKILL.md",
+      "kind": "skills"
+    },
+    {
+      "id": "standards.architecture.STANDARD.md",
+      "path": "knowledge/standards/architecture/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.database.STANDARD.md",
+      "path": "knowledge/standards/database/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.delivery.STANDARD.md",
+      "path": "knowledge/standards/delivery/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.general.STANDARD.md",
+      "path": "knowledge/standards/general/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.go.STANDARD.md",
+      "path": "knowledge/standards/go/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.observability.STANDARD.md",
+      "path": "knowledge/standards/observability/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.security.STANDARD.md",
+      "path": "knowledge/standards/security/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.testing.STANDARD.md",
+      "path": "knowledge/standards/testing/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.typescript.STANDARD.md",
+      "path": "knowledge/standards/typescript/STANDARD.md",
+      "kind": "standards"
+    }
+  ]
+}

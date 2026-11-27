@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-knowledge",
+  "version": "0.1.0",
+  "status": "draft",
+  "language": "en",
+  "entries": [
+    {
+      "id": "ENGINEERING.md",
+      "path": "knowledge/ENGINEERING.md",
+      "kind": "engineering",
+      "content": "# Engineering DNA (draft)\n- Optimize for correctness, clarity and maintainability before cleverness.\n- Prefer the simplest adequate design; justify complexity with evidence.\n- Respect existing boundaries, user intent and native agent tools.\n- Verify claims with tests or reproducible evidence; disclose gaps.\n- Make small, reversible changes; protect data and credentials.\n- Load role fundamentals at bootstrap; load specialized references when relevant.\n",
+      "sha256": "7983cde3aa63156042a60834936aaa97fb21dd1fcfd9f73c97bf55704a9fa78c"
+    },
+    {
+      "id": "lessons.README.md",
+      "path": "knowledge/lessons/README.md",
+      "kind": "lesson",
+      "content": "Record validated lessons with scope, evidence, corrective action and approval status. Do not include confidential examples in distributable documents.\n",
+      "sha256": "613c298a4775f70f0d853d048ee070ab52992a85bb18b2ecc3d2ccdd5c7773cf"
+    },
+    {
+      "id": "roles.architect.ROLE.md",
+      "path": "knowledge/roles/architect/ROLE.md",
+      "kind": "roles",
+      "content": "# Architect (draft)\nEvaluate requirements, boundaries and alternatives; record tradeoffs and avoid speculative complexity.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "728a696e8ec2a2d12bb7da07b034832f094adddf492d60fe1f32f51b6ddb1979"
+    },
+    {
+      "id": "roles.developer.ROLE.md",
+      "path": "knowledge/roles/developer/ROLE.md",
+      "kind": "roles",
+      "content": "# Developer (draft)\nImplement scoped changes, test behavior, report evidence and unresolved risks.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "80111b5940a6007d2e208387ad26082aa86d9c9a1bc228596d767fb436924aa3"
+    },
+    {
+      "id": "roles.lead.ROLE.md",
+      "path": "knowledge/roles/lead/ROLE.md",
+      "kind": "roles",
+      "content": "# Lead (draft)\nCoordinate objectives and ownership when assigned; do not replace human governance.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "478b59b54b334bd4546804b4776b422f084daa8f910d6e27a13a5fc99d511343"
+    },
+    {
+      "id": "roles.reviewer.ROLE.md",
+      "path": "knowledge/roles/reviewer/ROLE.md",
+      "kind": "roles",
+      "content": "# Reviewer (draft)\nIndependently examine correctness, security, maintainability and test evidence. Distinguish blocking defects from preferences.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "ae7b12aad6e309ecd7866fbd68c5f7fd451a0f011028488ad3881b7ebe4b5e81"
+    },
+    {
+      "id": "skills.code-review.SKILL.md",
+      "path": "knowledge/skills/code-review/SKILL.md",
+      "kind": "skills",
+      "content": "---\nname: code-review\ndescription: Draft guidance for code review.\n---\nInspect diff and relevant context; verify behavior, tests, risks and documentation; report findings with file references.\n",
+      "sha256": "4cbbc3a5915e19eede4c17dc95d80154af35d9a2f191d0506ab154b7bc10163f"
+    },
+    {
+      "id": "skills.debugging.SKILL.md",
+      "path": "knowledge/skills/debugging/SKILL.md",
+      "kind": "skills",
+      "content": "---\nname: debugging\ndescription: Draft guidance for debugging.\n---\nReproduce, isolate, test hypotheses, fix root cause, add regression coverage.\n",
+      "sha256": "1f992e13435797d6cc7de6c0e2d3380ec416d4de70affd6950c8ce6082dfa1f2"
+    },
+    {
+      "id": "skills.technical-design.SKILL.md",
+      "path": "knowledge/skills/technical-design/SKILL.md",
+      "kind": "skills",
+      "content": "---\nname: technical-design\ndescription: Draft guidance for technical design.\n---\nClarify constraints, compare alternatives, decide and document tradeoffs.\n",
+      "sha256": "b3d12d1bed7bcd87d4b52a0ad4c693557658272bf27318a60f8cd27cb18f128a"
+    },
+    {
+      "id": "standards.architecture.STANDARD.md",
+      "path": "knowledge/standards/architecture/STANDARD.md",
+      "kind": "standards",
+      "content": "# Architecture standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nFavor cohesive modules and explicit dependencies. Document consequential tradeoffs. Do not introduce infrastructure without a demonstrated need.\n\n## Sources to validate\nG1,G3 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "9cb1692e85b0ae085e85944f20181bc6bc2238c8aadff5af1e395d0474c02554"
+    },
+    {
+      "id": "standards.database.STANDARD.md",
+      "path": "knowledge/standards/database/STANDARD.md",
+      "kind": "standards",
+      "content": "# Database standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nUse parameterized queries, transactions for atomic invariants, and versioned migrations. Test rollback and restart behavior.\n\n## Sources to validate\nD1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "9109f03aa0dc13260f57f5c03aabb89efda6d9beb7afb43d9b93ca703ae3ac5a"
+    },
+    {
+      "id": "standards.delivery.STANDARD.md",
+      "path": "knowledge/standards/delivery/STANDARD.md",
+      "kind": "standards",
+      "content": "# Delivery standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nKeep diffs reviewable. Follow repository CI and branch rules. Do not bypass failing checks or merge without authority.\n\n## Sources to validate\nG3 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "8e2df42d6aa6492c694b026ece87c0dcf9f4163fda52b0249d1dcde975a8752c"
+    },
+    {
+      "id": "standards.general.STANDARD.md",
+      "path": "knowledge/standards/general/STANDARD.md",
+      "kind": "standards",
+      "content": "# General standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nKeep changes focused. Prefer descriptive names and explicit invariants. Avoid speculative abstractions.\n\n## Sources to validate\nG1,G3 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "39185c55c2d5ae967858e2b615795e8acc72398fe859bc96d2bd59ea04e7bcbe"
+    },
+    {
+      "id": "standards.go.STANDARD.md",
+      "path": "knowledge/standards/go/STANDARD.md",
+      "kind": "standards",
+      "content": "# Go standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nFormat with gofmt. Pass context explicitly for cancellable operations. Return errors for expected failures; preserve meaningful error identity. Prefer small consumer-owned interfaces where useful. Manage goroutine termination and resource cleanup. Check repository-pinned toolchain and lint configuration.\n\n## Sources to validate\nG1,U1,L1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "12ea7ae751032a933933e0262bd1dd9853275f4c143ec4e5edf227720d86a8c0"
+    },
+    {
+      "id": "standards.observability.STANDARD.md",
+      "path": "knowledge/standards/observability/STANDARD.md",
+      "kind": "standards",
+      "content": "# Observability standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nUse structured diagnostics, meaningful correlation and redaction. Distinguish measurements from estimates.\n\n## Sources to validate\nR1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "5924a1ab78177ceb0fbe85610c924137fe8556227abb227a2ac38d648a24d891"
+    },
+    {
+      "id": "standards.security.STANDARD.md",
+      "path": "knowledge/standards/security/STANDARD.md",
+      "kind": "standards",
+      "content": "# Security standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nValidate trust boundaries, enforce authorization server-side, and avoid exposing credentials in logs or artifacts.\n\n## Sources to validate\nS1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "73ba445cf101a3efa865c63678e52a7baad5d22d9cadf76b8e1a3ecbc145f9ee"
+    },
+    {
+      "id": "standards.testing.STANDARD.md",
+      "path": "knowledge/standards/testing/STANDARD.md",
+      "kind": "standards",
+      "content": "# Testing standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nTest behavior, failure paths and regressions. Prefer deterministic tests; report actual results and limitations.\n\n## Sources to validate\nG3,L1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "628afec331813d5258fff60ffd9fa9309594d1a1b2950a4f7d00c5d64a46c77c"
+    },
+    {
+      "id": "standards.typescript.STANDARD.md",
+      "path": "knowledge/standards/typescript/STANDARD.md",
+      "kind": "standards",
+      "content": "# Typescript standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nPrefer explicit domain types and reusable components. Avoid unvalidated external data and unnecessary any.\n\n## Sources to validate\nT1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "de74140a51a4c55c6d5e42d203fd14479e7ceb3b1601eb49c7d849c2f81400fa"
+    }
+  ]
+}
