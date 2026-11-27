@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "engineering-knowledge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "language": "en",
   "entries": [
@@ -72,8 +72,8 @@
       "id": "standards.architecture.STANDARD.md",
       "path": "knowledge/standards/architecture/STANDARD.md",
       "kind": "standards",
-      "content": "# Architecture standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nFavor cohesive modules and explicit dependencies. Document consequential tradeoffs. Do not introduce infrastructure without a demonstrated need.\n\n## Sources to validate\nG1,G3 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "9cb1692e85b0ae085e85944f20181bc6bc2238c8aadff5af1e395d0474c02554"
+      "content": "# Architecture standard\nStatus: draft industry baseline.\n\n- ARC-01 SHOULD evaluate design in the context of the existing system before introducing new modules or services. [G3]\n- ARC-02 SHOULD defer speculative extensibility until a concrete requirement exists. [G3]\n- ARC-03 SHOULD make responsibilities, ownership and dependency boundaries clear. [Local proposed policy]\n- ARC-04 MUST document consequential tradeoffs, migration risks and failure behavior. [Local proposed policy]\n\nVerification: explain why the chosen boundary is needed and compare the simplest viable alternative. Avoid introducing network services solely to organize code.\n",
+      "sha256": "87869c2735e1ae94e1bd106ebd32adfc70069f712373a7967e08e8b0761f4c84"
     },
     {
       "id": "standards.database.STANDARD.md",
@@ -86,43 +86,43 @@
       "id": "standards.delivery.STANDARD.md",
       "path": "knowledge/standards/delivery/STANDARD.md",
       "kind": "standards",
-      "content": "# Delivery standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nKeep diffs reviewable. Follow repository CI and branch rules. Do not bypass failing checks or merge without authority.\n\n## Sources to validate\nG3 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "8e2df42d6aa6492c694b026ece87c0dcf9f4163fda52b0249d1dcde975a8752c"
+      "content": "# Delivery standard\nStatus: draft industry baseline.\n\n- DEL-01 SHOULD keep changes focused and reviewable; review design, behavior and complexity. [G3]\n- DEL-02 MUST preserve unrelated user changes and respect repository authorization for publishing or merging. [Local proposed policy]\n- DEL-03 MUST record verification evidence and remaining risks in the delivery report. [Local proposed policy]\n\nVerification: inspect final diff and CI results; document rollout and rollback for risky changes.\n",
+      "sha256": "8baf273d1716924a2a9097a4e9af2e2f0b94b5eca0ebb524d84976289ddcb026"
     },
     {
       "id": "standards.general.STANDARD.md",
       "path": "knowledge/standards/general/STANDARD.md",
       "kind": "standards",
-      "content": "# General standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nKeep changes focused. Prefer descriptive names and explicit invariants. Avoid speculative abstractions.\n\n## Sources to validate\nG1,G3 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "39185c55c2d5ae967858e2b615795e8acc72398fe859bc96d2bd59ea04e7bcbe"
+      "content": "# General engineering standard\nStatus: draft industry baseline. Owner calibration pending.\n\n- GEN-01 SHOULD favor understandable, direct solutions over clever or speculative abstractions. Explain unusual tradeoffs. [G1,G3]\n- GEN-02 MUST establish intended behavior and relevant failure cases before declaring completion. [G3]\n- GEN-03 SHOULD follow established conventions unless a documented improvement warrants divergence. [G1]\n- GEN-04 MUST distinguish verified results from assumptions and disclose skipped checks. [Local proposed policy]\n\nVerification: inspect the diff against requirements; run repository checks. Avoid adding generic extension points for hypothetical consumers.\n",
+      "sha256": "5ef2a0e10cf232bebecd92d500babd42901f2de4ad019422e484bd6b39e1e450"
     },
     {
       "id": "standards.go.STANDARD.md",
       "path": "knowledge/standards/go/STANDARD.md",
       "kind": "standards",
-      "content": "# Go standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nFormat with gofmt. Pass context explicitly for cancellable operations. Return errors for expected failures; preserve meaningful error identity. Prefer small consumer-owned interfaces where useful. Manage goroutine termination and resource cleanup. Check repository-pinned toolchain and lint configuration.\n\n## Sources to validate\nG1,U1,L1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "12ea7ae751032a933933e0262bd1dd9853275f4c143ec4e5edf227720d86a8c0"
+      "content": "# Go engineering standard\nStatus: draft industry baseline; owner calibration pending.\n\n- GO-01 MUST format Go changes with gofmt; use the repository's import and lint configuration. [L1]\n- GO-02 SHOULD choose short lowercase package names and clear identifiers; avoid redundant package-name prefixes. [G2]\n- GO-03 SHOULD introduce interfaces at the consuming boundary when substitution is useful; return concrete types where appropriate. [L1]\n- GO-04 MUST handle meaningful errors; preserve error identity when callers need classification. Avoid panic for ordinary failures. [U1]\n- GO-05 SHOULD pass context explicitly as the first parameter for cancellable operations; never pass nil context. [L1]\n- GO-06 MUST define ownership and termination of spawned goroutines; synchronize shared mutation. [U1]\n- GO-07 SHOULD avoid exposing mutable internal slices/maps without an explicit ownership contract. [U1]\n- GO-08 SHOULD keep the normal execution path readable, returning early on failures. [L1]\n- GO-09 SHOULD use consistent receiver names and receiver types; avoid copying synchronization primitives. [G2]\n- GO-10 MUST use the repository-pinned toolchain and verify tests, vet and configured lint; run race checks for concurrent changes when supported. [Local proposed policy]\n\n## Original example\nPrefer a consumer-specific dependency to a large generic service interface:\n```go\ntype itemFinder interface {\n    Find(ctx context.Context, id string) (Item, error)\n}\n``\nAvoid creating an interface merely to mirror every method on a concrete implementation. Exceptions: externally defined contracts and genuinely shared abstractions.\n",
+      "sha256": "48b7b96afca1b1a79d862ad5e6799113c437e08df5c38b9ce9fb9c6c28c711c8"
     },
     {
       "id": "standards.observability.STANDARD.md",
       "path": "knowledge/standards/observability/STANDARD.md",
       "kind": "standards",
-      "content": "# Observability standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nUse structured diagnostics, meaningful correlation and redaction. Distinguish measurements from estimates.\n\n## Sources to validate\nR1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "5924a1ab78177ceb0fbe85610c924137fe8556227abb227a2ac38d648a24d891"
+      "content": "# Observability standard\nStatus: draft industry baseline.\n\n- OBS-01 SHOULD monitor user-visible latency, demand, failures and resource pressure where applicable. [R1]\n- OBS-02 SHOULD alert on actionable symptoms rather than indiscriminately paging for internal events. [R1]\n- OBS-03 SHOULD distinguish internal instrumentation from externally observable behavior. [R1]\n- OBS-04 MUST exclude sensitive values from diagnostic output. [Local proposed policy]\n\nVerification: demonstrate that failures can be diagnosed and that alerts have a meaningful response. Scale instrumentation to system complexity.\n",
+      "sha256": "bc9fa177cb429bf16da451a2d9b05621ed9eb2bb088e817b7b416b4c9e8c8482"
     },
     {
       "id": "standards.security.STANDARD.md",
       "path": "knowledge/standards/security/STANDARD.md",
       "kind": "standards",
-      "content": "# Security standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nValidate trust boundaries, enforce authorization server-side, and avoid exposing credentials in logs or artifacts.\n\n## Sources to validate\nS1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "73ba445cf101a3efa865c63678e52a7baad5d22d9cadf76b8e1a3ecbc145f9ee"
+      "content": "# Security standard\nStatus: draft industry baseline.\n\n- SEC-01 MUST restrict privileges to required operations and deny unauthorized access by default. [S1]\n- SEC-02 MUST enforce authorization at the trusted boundary for every protected request, including object access. [S1]\n- SEC-03 MUST test permitted and forbidden access paths, including cross-project or cross-organization access where relevant. [S1]\n- SEC-04 MUST keep credentials and private data out of logs, commits and distributable knowledge. [Local proposed policy]\n\nVerification: inspect enforcement points, test unauthorized access and audit secret handling. Authentication alone is not authorization.\n",
+      "sha256": "7dbe1ef644cd7b676e7dd3e7cc13616c8991b8d0b2c38ec76bf418aa9c30e192"
     },
     {
       "id": "standards.testing.STANDARD.md",
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
-      "content": "# Testing standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nTest behavior, failure paths and regressions. Prefer deterministic tests; report actual results and limitations.\n\n## Sources to validate\nG3,L1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "628afec331813d5258fff60ffd9fa9309594d1a1b2950a4f7d00c5d64a46c77c"
+      "content": "# Testing standard\nStatus: draft industry baseline.\n\n- TST-01 SHOULD cover changed behavior with appropriate tests, including relevant edge cases. [G3]\n- TST-02 SHOULD verify assertions actually detect the defect or regression they target. [G3]\n- TST-03 SHOULD favor deterministic tests and behavior-focused assertions over implementation coupling. [Local proposed policy]\n- TST-04 MUST disclose incomplete, skipped or failing verification; never present an unexecuted check as passing. [Local proposed policy]\n\nVerification: run relevant unit/integration checks using project instructions; add a regression case for bug fixes where feasible.\n",
+      "sha256": "15757a97fb4f24b0087717ec3960cef2d0c4972ac92228319d1d8592e0ad24a1"
     },
     {
       "id": "standards.typescript.STANDARD.md",
@@ -130,6 +130,13 @@
       "kind": "standards",
       "content": "# Typescript standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nPrefer explicit domain types and reusable components. Avoid unvalidated external data and unnecessary any.\n\n## Sources to validate\nT1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
       "sha256": "de74140a51a4c55c6d5e42d203fd14479e7ceb3b1601eb49c7d849c2f81400fa"
+    },
+    {
+      "id": "standards.code-review.STANDARD.md",
+      "path": "knowledge/standards/code-review/STANDARD.md",
+      "kind": "standards",
+      "content": "# Code review standard\nStatus: draft industry baseline.\n\n- REV-01 SHOULD assess design fit, functional correctness, complexity and test effectiveness before stylistic preferences. [G3]\n- REV-02 SHOULD examine concurrency risks and request demonstrations for behavior difficult to verify from the diff. [G3]\n- REV-03 MUST identify actionable findings with evidence, impact and location; distinguish blockers from suggestions. [Local proposed policy]\n\nVerification: inspect surrounding code, not only changed lines; state unverified behavior explicitly.\n",
+      "sha256": "8a5dff162239967b9f596847e11e37dabd06957ef6fee604ac60266ec193bf5a"
     }
   ]
 }

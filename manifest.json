@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "engineering-knowledge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "language": "en",
   "entries": [
@@ -93,6 +93,11 @@
     {
       "id": "standards.typescript.STANDARD.md",
       "path": "knowledge/standards/typescript/STANDARD.md",
+      "kind": "standards"
+    },
+    {
+      "id": "standards.code-review.STANDARD.md",
+      "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards"
     }
   ]

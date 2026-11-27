@@ -1,16 +1,12 @@
 # Source registry
-Opened during bootstrap (2026-11-28; initial excerpts, not exhaustive review):
-- G1 Google Go Style Guide: https://google.github.io/styleguide/go/guide — readability, simplicity, maintenance.
-- U1 Uber Go Style Guide: https://github.com/uber-go/guide/blob/master/style.md — Go conventions, errors, concurrency, cleanup.
-- G3 Google Engineering Practices: https://google.github.io/eng-practices/review/ — review scope and quality.
-- L1 Go Code Review Comments: https://go.dev/wiki/CodeReviewComments — formatting, context, errors and idioms.
+Baseline consultation: 2026-11-28. Original synthesis, not a reproduction or exhaustive audit.
 
-Candidates for Claude to inspect and verify (not reviewed in bootstrap):
-- G2 https://google.github.io/styleguide/go/decisions and https://google.github.io/styleguide/go/best-practices
-- L2 https://go.dev/doc/effective_go and https://go.dev/doc/security/
-- S1 https://cheatsheetseries.owasp.org/
-- R1 https://sre.google/books/
-- D1 https://www.sqlite.org/lang_transaction.html and https://www.postgresql.org/docs/current/
-- T1 https://www.typescriptlang.org/docs/handbook/intro.html
-- Additional candidates: https://aws.amazon.com/builders-library/ and https://google.github.io/eng-practices/review/reviewer/
-Record revision, section, access date, applicability and license before adopting or redistributing material.
+- G1 https://google.github.io/styleguide/go/guide — Style principles.
+- G2 https://google.github.io/styleguide/go/decisions — Naming, receiver guidance.
+- U1 https://github.com/uber-go/guide/blob/master/style.md — Go design and resource ownership guidance.
+- L1 https://go.dev/wiki/CodeReviewComments — Go conventions.
+- G3 https://google.github.io/eng-practices/review/reviewer/looking-for.html — Design, functionality, complexity, tests.
+- S1 https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html — Least privilege, deny by default, request checks, tests.
+- R1 https://sre.google/sre-book/monitoring-distributed-systems/ — Monitoring and actionable alerts.
+
+Further research candidates, not claimed as reviewed: Google Go best practices, Effective Go, AWS Builders' Library, SQLite and PostgreSQL documentation, TypeScript handbook, additional OWASP and SRE chapters. Record exact versions and license before redistributing upstream text. Local proposed policy identifies synthesized owner-review candidates, not external mandates.
