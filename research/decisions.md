@@ -17,9 +17,14 @@ Calibration date: 2026-11-28. Each item is a conflict between the reviewed repos
 | D-12 | Error code scheme: numeric domain ranges, or HTTP-like numbers plus a string key? | domain ranges; HTTP-like; keep per service | Keep per service; never mix in one service; add a uniqueness test either way | guide ch. 6 |
 | D-13 | May handlers call the store directly? | never; for read-only lookups; allowed | Never in new code; move logic when touching old handlers | ARC-08, guide ch. 3 |
 | D-14 | Per-user Redis mutexes serialize attempt start, submit and end without a database check | keep; add conditional updates or row locks behind them | Keep the mutex for contention, and add database-level guards on status writes | DB-09, guide ch. 8 |
+| D-15 | The shared kit's gRPC client retries `NotFound`, `Aborted` and `Internal` (not `Unavailable`) for every method, sets no deadline, and skips certificate checks when TLS is on | change kit defaults; override per service; accept | Change the kit, which the kit owners must agree: retry only `Unavailable` and `ResourceExhausted` with jittered backoff, add a default deadline, verify certificates. Until then, services pass call options (guide ch. 11) | GO-15, SEC-06, DB-10 |
+| D-16 | Answer streak counters that affect scoring live only in Redis and are incremented before the database commit | accept loss and document; increment after commit with a TTL; derive from persisted answers | Increment after commit with a TTL now; derive from persisted answers if scoring must be exact | guide ch. 8 |
 
 Candidate lessons (not promoted):
 - L-01 A documented dependency rule without an automated check was violated (ARC-05).
 - L-02 Skipping failing tests to unblock a release left at least eight skips without issues, including one in an authorization package (TST-05).
 - L-03 READMEs described commands and adapters that the binary did not contain (ARC-06).
 - L-04 Disabling TLS verification and committing credentials happened in one-line "chore" config commits; config changes need the same review as code (SEC-05, SEC-06).
+- L-05 A remote write inside a database transaction, combined with a transport that retries `Internal`, can apply a side effect twice or leave it without a local record (DB-10, GO-15).
+- L-06 A cache keyed without the caller's entitlement serves one user's filtered view to others (guide ch. 4).
+- L-07 Replace-style imports that delete before validating lose data when validation fails (guide ch. 5).

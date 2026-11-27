@@ -22,8 +22,9 @@ Status: draft, from the 2026-11-28 calibration of two production services; owner
 8. [Concurrency](08-concurrency.md): goroutines, locks, context.
 9. [Testing](09-testing.md): unit, fakes, SQL tests, integration, golden tests, skips.
 10. [Delivery](10-delivery.md): commits, merge requests, CI, rollout, the review checklist.
+11. [Calling other services and handling files](11-external-calls.md): deadlines, retry policy, idempotency keys, no remote calls inside transactions, bounded downloads and archives.
 
-## The ten rules new members break most often
+## The rules new members break most often
 1. Errors leave a handler one way: as a catalog error. Never put `err.Error()` in a response (chapters 3 and 6).
 2. Log or return an error, not both (6).
 3. Handlers stay thin: business rules and store queries live in services (3, 4).
@@ -34,3 +35,5 @@ Status: draft, from the 2026-11-28 calibration of two production services; owner
 8. Tracked config holds no secrets and no `skip_*_verify: true` (2).
 9. No `t.Skip` without a reason and a ticket. Tests that touch real infrastructure sit behind a build tag (9).
 10. When you change a command, route or package, update the README and architecture document in the same change (10).
+11. Never call another service, or publish, from inside a database transaction. Every remote write has a deadline and an idempotency key (11).
+12. A cache key encodes every input that changes the result, including who is asking (4).

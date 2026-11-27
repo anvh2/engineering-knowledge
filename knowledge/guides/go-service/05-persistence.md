@@ -75,7 +75,15 @@ err := s.store.WithTransaction(ctx, func(tx store.Store) error {
 - Use only `tx` inside the callback. Using `s.store` inside it writes outside the transaction.
 - The transactional store must carry every dependency of the normal store. **Avoid** building it with a constructor that drops clients set later (for example a `WithXClient` setter that the transaction copy does not receive): such code panics on nil only inside transactions.
 - Wrap the transaction error once. `WithTransaction` should not add a prefix that callers add again.
-- Keep slow work (provider calls, uploads) outside the transaction. Commit a claim or a draft, call out, then reopen a transaction to record the outcome (chapter 7).
+- Keep slow work (provider calls, uploads) outside the transaction. Commit a claim or a draft, call out, then reopen a transaction to record the outcome (chapters 7 and 11).
+- Methods that take part in a caller's transaction take the store as a parameter (`End(ctx, st, ...)`). They never open their own transaction on `s.store`, which would create a second, independent transaction (chapter 11).
+
+## Processing records (Adopt)
+Rows that track long work (imports, exports, generation jobs) move NEW or READY -> PROCESSING -> SUCCESS or FAILED:
+- Every exit path sets a terminal status, including early "rejected" exits. **Avoid** today's import path that records an error message but leaves the status at PROCESSING.
+- PROCESSING carries `started_at` (or a heartbeat). A reaper job returns rows stuck longer than the maximum run time to READY or FAILED. Otherwise a crash leaves the row stuck forever, because redelivery skips anything that is not READY.
+- "Replace" operations validate the new input completely first, then delete and insert in **one** transaction per unit of replacement. **Avoid** soft-deleting the old rows before validation: a failed validation then leaves the unit empty.
+- Per-sheet or per-batch transactions are acceptable only if the status reports partial success and a rerun is idempotent.
 
 ## Locks (Keep, DB-03, DB-04, DB-09)
 - Lock order: parent row, then child rows sorted by ID. Every writer of the aggregate uses the same order.

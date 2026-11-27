@@ -85,6 +85,23 @@ func (s *Service) CourseLessons(ctx context.Context, course string) ([]*model.Le
 - **Avoid**: failing a read because `Set` failed, as some functions do today while others ignore Set errors with `_ =`. Pick the degrade-and-log behaviour above everywhere.
 - **Avoid**: personal data (email addresses) in cache keys. Use internal IDs.
 - Invalidate on publish (`DelByPattern` on the course prefix) in the same code path that changes the data, and test that path.
+- **The key must encode every input that changes the result.** Never cache a result filtered by the caller's entitlement under a key that does not identify the caller. **Avoid** today's unit-activities cache: it keys on course, unit and activity types, but filters by a list of book configs that callers pass in, and one caller passes the student's allowed units. Whoever fills the cache first decides what everyone else sees until the TTL expires. Fix it by caching the unfiltered catalog data and applying the filter after the read.
+
+## Request-scoped memo (Keep)
+Within one request, the same read is often needed by several helpers: bookings, unit sets, attempts. `reader.Do(ctx, key, load)` memoizes it for the life of the context. It is not a cache: nothing is shared between requests and nothing expires.
+- Install it once where the request or job item begins: `ctx = reader.With(ctx)`. Without it, `Do` simply loads.
+- Concurrent callers of the same key wait for the first load. Errors are memoized too, so a failing dependency is called once per request, not once per helper.
+- Build keys with the provided key builders, which include every input (profile, course, sorted IDs).
+- Do not use it across a write you need to read back in the same request.
+
+## Strategies and registries (Keep)
+Behaviour that varies by type goes behind an interface with one implementation per type, looked up in a registry built once at startup:
+- question types (evaluate, build answer, retry policy) embed a base type with defaults and override only what differs;
+- programme kinds (curriculum, booking, schedule) implement one `Provider` interface.
+
+Assert conformance at compile time: `var _ Provider = (*booking.Provider)(nil)`. A registry lookup for an unknown key returns an explicit fallback or an error. It must never return a nil interface the caller then calls.
+
+**Avoid** disabling behaviour by commenting it out (a streak bonus is commented out inside the score calculation, while the streak counters still run). Delete it, or put it behind a named config flag with a test for each setting.
 
 ## Module rules (Keep)
 - A service may call services in earlier modules only (chapter 1).

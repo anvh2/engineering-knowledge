@@ -15,6 +15,7 @@ Status: draft; industry baseline calibrated against two production Go services (
 - GO-12 SHOULD avoid mutable package-level state; inject config, loggers and clients. Only `main` exits, once, via a `run() error`. [U1, G4] (cal: mixed)
 - GO-13 MUST translate errors at the public API boundary in one place: known domain errors to stable codes, all others to a generic internal error without internal text. Recover panics in the outermost interceptor. [Local proposed policy] (cal: established)
 - GO-14 SHOULD treat more than about six constructor dependencies, or a file over about 1000 lines, as a prompt to split responsibilities, not a hard limit; owner decision D-05. [Local preference] (cal: gap)
+- GO-15 MUST give every outbound call a deadline from configuration; transport retries apply only to idempotent calls on transient codes (unavailable, overloaded), with capped backoff and jitter. [A1, A2] (cal: gap)
 
 Prefer a consumer-specific dependency to a generic service interface:
 ```go

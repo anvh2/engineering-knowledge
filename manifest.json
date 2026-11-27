@@ -202,6 +202,12 @@
       "path": "knowledge/guides/go-service/10-delivery.md",
       "kind": "guides",
       "load": "on-demand"
+    },
+    {
+      "id": "guides.go-service.11-external-calls.md",
+      "path": "knowledge/guides/go-service/11-external-calls.md",
+      "kind": "guides",
+      "load": "on-demand"
     }
   ]
 }

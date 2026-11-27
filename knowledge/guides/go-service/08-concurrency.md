@@ -30,6 +30,13 @@ Rules:
 - Bound work under a lease with `context.WithTimeout` shorter than the lease TTL, as the aggregate builder does.
 - Keep lock scopes and TTLs as named constants next to the code that takes them.
 
+## Business state in Redis (Decide D-16)
+Redis is a cache and a lock service. When a counter in Redis changes what the user is awarded (answer streaks that grant bonus points), then:
+- an eviction, flush or failover silently changes results;
+- an increment made before the database commit is not rolled back when the commit fails, so a retried submission counts twice.
+
+Interim default: increment such counters only after the database commit, give them a TTL, and document that loss is acceptable. If loss is not acceptable, derive the value from the persisted answers instead.
+
 ## Shared state (Keep)
 - Protect maps and counters shared by goroutines with a mutex, or use `atomic` types. Run `go test -race` on every package that starts goroutines.
 - Never copy a struct that contains a `sync.Mutex`. Pass pointers.

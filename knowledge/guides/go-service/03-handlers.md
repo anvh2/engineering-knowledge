@@ -45,6 +45,8 @@ Changing an existing handler's style changes what clients see: HTTP status, gRPC
 - The caller comes from trusted gateway metadata in the context (`FromContext`), never from a request field. A request that carries a profile ID is valid only on internal or back-office APIs that are authorized separately.
 - Object-level checks belong in the service: "does this caller own or have access to this course, order or unit?" Return not-found for objects the caller must not know about.
 - Back-office permissions resolve to an identity with explicit grants. An empty grant means no access (fail closed).
+- **Authorize before answering.** Load the parent object (attempt, order), check ownership, and only then return anything that depends on its children. **Avoid** today's order in one submit handler, which returns "already answered" for a question before checking that the attempt belongs to the caller. That tells any caller whether another user's attempt has a correct answer.
+- Check the `found` result of every single-row read. `FindOne` returning `(nil, false, nil)` followed by a field access is a panic waiting for a deleted row.
 
 ## Validation (Adopt)
 - Validate shape at the edge: required fields, lengths, enums, ID formats. Return `errs.InvalidArgumentf("lesson_code is required")`, which names the field.

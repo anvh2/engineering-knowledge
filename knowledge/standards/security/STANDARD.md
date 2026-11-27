@@ -9,5 +9,6 @@ Status: draft; calibrated against two production Go services (2026-11-28); owner
 - SEC-06 MUST keep TLS certificate and message-signature verification enabled outside local development; config validation rejects insecure flags in other environments. [Local proposed policy] (cal: mixed)
 - SEC-07 MUST treat third-party callbacks and browser returns as untrusted: verify signatures with constant-time comparison, match reference, account, amount and currency to stored state, and use an unverified message only as a trigger to query the provider. [Local proposed policy] (cal: established)
 - SEC-08 MUST redirect only to a server-stored or allow-listed destination, never one taken from the request. [Local proposed policy] (cal: established)
+- SEC-09 MUST bound untrusted input: request bodies, downloads (size and timeout), and archives (entry count, per-entry and total uncompressed size, paths confined to the target directory). [Local proposed policy] (cal: mixed)
 
 Verification: inspect enforcement points, test unauthorized access and audit secret handling (`git grep` for key, secret, password, token in tracked config). Authentication alone is not authorization.

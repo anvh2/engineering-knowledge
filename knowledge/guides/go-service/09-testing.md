@@ -6,7 +6,10 @@
 - Authorization: allowed caller, foreign caller, empty grant (fail closed).
 - Idempotency: the same input twice gives one row; the same key with different data gives a conflict.
 - Verification of external results: every mismatch case (reference, account, amount, currency).
-- Every bug fix: a test that fails before the fix.
+- Every bug fix: a test that fails before the fix. A one-character filter change (`==` to `!=`) in a "fix" commit, with no test, is how a selection bug ships.
+- Every strategy in a registry: one table per type for evaluate and retry policy. Nine question-type strategies and the score calculation currently have no tests.
+- Config lookups that feed calculations: a missing entry must be an error or an explicit default with a test. **Avoid** reading a multiplier map by retry count, where a count beyond the configured keys silently yields 0 points.
+- Cache behaviour for scoped data: two callers with different entitlements must not see each other's results.
 
 A service that moves money and has no tests at all is the largest gap found in this calibration. Start with its pure functions: the transition tables and result verification need no database.
 

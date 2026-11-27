@@ -10,5 +10,6 @@ Status: draft; calibrated against two production MySQL-backed Go services (2026-
 - DB-07 SHOULD set connection pool limits (open, idle, lifetime) from configuration with a stated rationale. [L3] (cal: gap)
 - DB-08 SHOULD store money as integer minor units with an explicit currency. [Local proposed policy] (cal: established)
 - DB-09 MUST treat cache or Redis locks as advisory: correctness relies on a database row lock or conditional write that rejects a stale writer. A lease check before commit narrows the race but does not close it. [Local proposed policy] (cal: mixed)
+- DB-10 MUST NOT call another service or publish a message inside a database transaction: record intent in the transaction, make the call with an idempotency key, record the outcome, and reconcile ambiguous results. [M1, A2] (cal: gap)
 
 Verification: name the transaction boundary and lock order for each write path; show the unique constraint behind each idempotency key; apply migrations to an empty database in CI or locally.
