@@ -1,6 +1,8 @@
 ---
 title: Go service guide
 description: Index of the Go service guide with its chapters, the rules it applies most and the code style.
+group: development
+capabilities: backend, go-service
 ---
 
 # Go Service Guide

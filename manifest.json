@@ -4,6 +4,44 @@
   "version": "1.0.0",
   "status": "approved",
   "language": "en",
+  "groups": [
+    {
+      "id": "fundamentals",
+      "title": "Engineering Fundamentals"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture & Design"
+    },
+    {
+      "id": "development",
+      "title": "Software Development"
+    },
+    {
+      "id": "data",
+      "title": "Data Engineering"
+    },
+    {
+      "id": "integration",
+      "title": "Integration & Communication"
+    },
+    {
+      "id": "quality",
+      "title": "Quality Engineering"
+    },
+    {
+      "id": "security",
+      "title": "Security & Compliance"
+    },
+    {
+      "id": "operations",
+      "title": "Platform & Operations"
+    },
+    {
+      "id": "learning",
+      "title": "Continuous Learning"
+    }
+  ],
   "entries": [
     {
       "id": "ENGINEERING.md",
@@ -12,7 +50,11 @@
       "path": "knowledge/ENGINEERING.md",
       "kind": "engineering",
       "load": "bootstrap",
-      "status": "draft"
+      "status": "draft",
+      "group": "fundamentals",
+      "capabilities": [
+        "fundamentals"
+      ]
     },
     {
       "id": "roles.architect.ROLE.md",
@@ -24,6 +66,10 @@
       "status": "draft",
       "roles": [
         "architect"
+      ],
+      "group": "fundamentals",
+      "capabilities": [
+        "fundamentals"
       ]
     },
     {
@@ -36,6 +82,10 @@
       "status": "draft",
       "roles": [
         "developer"
+      ],
+      "group": "fundamentals",
+      "capabilities": [
+        "fundamentals"
       ]
     },
     {
@@ -48,6 +98,10 @@
       "status": "draft",
       "roles": [
         "lead"
+      ],
+      "group": "fundamentals",
+      "capabilities": [
+        "fundamentals"
       ]
     },
     {
@@ -60,6 +114,10 @@
       "status": "draft",
       "roles": [
         "reviewer"
+      ],
+      "group": "fundamentals",
+      "capabilities": [
+        "fundamentals"
       ]
     },
     {
@@ -69,7 +127,11 @@
       "path": "knowledge/standards/general/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft"
+      "status": "draft",
+      "group": "fundamentals",
+      "capabilities": [
+        "fundamentals"
+      ]
     },
     {
       "id": "standards.autonomy.STANDARD.md",
@@ -78,7 +140,11 @@
       "path": "knowledge/standards/autonomy/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "approved"
+      "status": "approved",
+      "group": "fundamentals",
+      "capabilities": [
+        "fundamentals"
+      ]
     },
     {
       "id": "standards.security.STANDARD.md",
@@ -87,7 +153,11 @@
       "path": "knowledge/standards/security/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft"
+      "status": "draft",
+      "group": "security",
+      "capabilities": [
+        "security"
+      ]
     },
     {
       "id": "standards.delivery.STANDARD.md",
@@ -95,8 +165,13 @@
       "description": "Rules for focused changes, verification evidence, CI configuration, commit messages and vulnerability and secret scans.",
       "path": "knowledge/standards/delivery/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
-      "status": "draft"
+      "load": "on-demand",
+      "status": "draft",
+      "group": "operations",
+      "capabilities": [
+        "ci-cd",
+        "delivery"
+      ]
     },
     {
       "id": "standards.architecture.STANDARD.md",
@@ -104,12 +179,16 @@
       "description": "Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers and error contracts.",
       "path": "knowledge/standards/architecture/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture"
       ]
     },
     {
@@ -118,12 +197,16 @@
       "description": "Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls.",
       "path": "knowledge/standards/database/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data"
       ]
     },
     {
@@ -132,12 +215,16 @@
       "description": "Rules for durable acknowledgement, outbox publishing, idempotent consumers, retries, consumer lifecycle and reconciliation.",
       "path": "knowledge/standards/messaging/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "integration",
+      "capabilities": [
+        "integration"
       ]
     },
     {
@@ -146,12 +233,16 @@
       "description": "Rules for monitoring, actionable alerts, safe log content, logging each error once and trace propagation.",
       "path": "knowledge/standards/observability/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "operations",
+      "capabilities": [
+        "observability"
       ]
     },
     {
@@ -160,11 +251,15 @@
       "description": "Rules for test coverage, verification evidence, skipped tests, integration build tags, mocks, race detection and error codes.",
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "developer",
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -173,10 +268,14 @@
       "description": "Rules for review priorities, concurrency scrutiny, actionable findings with evidence and the backend risk pass.",
       "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -185,7 +284,7 @@
       "description": "Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.",
       "path": "knowledge/standards/go/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
@@ -194,6 +293,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "backend",
+        "coding-standards"
       ]
     },
     {
@@ -202,7 +306,7 @@
       "description": "Uncalibrated TypeScript draft that favours explicit domain types and validated external data.",
       "path": "knowledge/standards/typescript/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
@@ -211,6 +315,11 @@
       ],
       "languages": [
         "typescript"
+      ],
+      "group": "development",
+      "capabilities": [
+        "frontend",
+        "coding-standards"
       ]
     },
     {
@@ -224,6 +333,10 @@
       "roles": [
         "developer",
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -237,6 +350,10 @@
       "roles": [
         "developer",
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -251,6 +368,23 @@
         "architect",
         "developer",
         "lead"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture"
+      ]
+    },
+    {
+      "id": "skills.knowledge-contribution.SKILL.md",
+      "title": "Knowledge contribution skill",
+      "description": "Turn reusable owner feedback and verified experience into small reviewed knowledge contributions without growing bootstrap context unnecessarily.",
+      "path": "knowledge/skills/knowledge-contribution/SKILL.md",
+      "kind": "skills",
+      "load": "on-demand",
+      "status": "draft",
+      "group": "learning",
+      "capabilities": [
+        "learning"
       ]
     },
     {
@@ -260,7 +394,11 @@
       "path": "knowledge/lessons/README.md",
       "kind": "lesson",
       "load": "on-demand",
-      "status": "approved"
+      "status": "approved",
+      "group": "learning",
+      "capabilities": [
+        "learning"
+      ]
     },
     {
       "id": "references.go.REFERENCE.md",
@@ -277,6 +415,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "backend",
+        "go-service"
       ]
     },
     {
@@ -291,6 +434,10 @@
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data"
       ]
     },
     {
@@ -308,6 +455,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "backend",
+        "go-service"
       ]
     },
     {
@@ -325,6 +477,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "backend",
+        "go-service"
       ]
     },
     {
@@ -342,6 +499,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture"
       ]
     },
     {
@@ -359,6 +520,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "backend",
+        "configuration"
       ]
     },
     {
@@ -376,6 +542,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "integration",
+      "capabilities": [
+        "api",
+        "handlers"
       ]
     },
     {
@@ -393,6 +564,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "backend",
+        "service-design"
       ]
     },
     {
@@ -410,6 +586,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data"
       ]
     },
     {
@@ -427,6 +607,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data"
       ]
     },
     {
@@ -444,6 +628,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "error-handling",
+        "logging"
       ]
     },
     {
@@ -461,6 +650,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "integration",
+      "capabilities": [
+        "async-jobs",
+        "messaging"
       ]
     },
     {
@@ -478,6 +672,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "data",
+      "capabilities": [
+        "reconciliation",
+        "data-integrity"
       ]
     },
     {
@@ -495,6 +694,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "development",
+      "capabilities": [
+        "concurrency"
       ]
     },
     {
@@ -512,6 +715,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -529,6 +736,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -546,6 +757,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "operations",
+      "capabilities": [
+        "ci-cd",
+        "delivery"
       ]
     },
     {
@@ -563,6 +779,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "integration",
+      "capabilities": [
+        "api",
+        "external-integration"
       ]
     },
     {
@@ -580,6 +801,11 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "integration",
+      "capabilities": [
+        "api",
+        "external-integration"
       ]
     }
   ]

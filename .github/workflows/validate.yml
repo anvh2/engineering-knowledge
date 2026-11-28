@@ -14,6 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate sources, document metadata, manifest and pack
-        run: python3 scripts/export.py --check
+        run: |
+          if ! python3 scripts/export.py --check; then
+            python3 scripts/export.py
+            git diff -- manifest.json dist/knowledge-pack.json | head -200 || true
+            exit 1
+          fi
       - name: Test the exporter and metadata contract
         run: python3 -m unittest discover -s scripts -p 'test_*.py'

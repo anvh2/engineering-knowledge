@@ -1,6 +1,8 @@
 ---
 title: HTTP clients and file handling
 description: Outbound HTTP client rules, bounded downloads, safe archive extraction and the temporary file lifecycle.
+group: integration
+capabilities: api, external-integration
 ---
 # 11b. HTTP Clients and File Handling
 

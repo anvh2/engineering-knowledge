@@ -1,6 +1,8 @@
 ---
 title: Concurrency
 description: Context propagation, goroutine ownership, background workers, locks, business state in Redis and shared state.
+group: development
+capabilities: concurrency
 ---
 # 8. Concurrency
 

@@ -1,6 +1,8 @@
 ---
 title: Errors and logging
 description: The error catalog, where errors are translated and logged, external call outcomes, the error boundary and logging practice.
+group: development
+capabilities: error-handling, logging
 ---
 # 6. Errors and Logging
 

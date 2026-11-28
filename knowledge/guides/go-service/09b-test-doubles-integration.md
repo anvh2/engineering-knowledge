@@ -1,6 +1,8 @@
 ---
 title: "Testing: test doubles, integration and E2E"
 description: Generated mocks and how to use them, SQL shape tests, build-tagged integration tests, and E2E and golden tests.
+group: quality
+capabilities: quality
 ---
 # 9b. Testing: Test Doubles, Integration and E2E
 

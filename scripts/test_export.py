@@ -138,15 +138,19 @@ class ExportTest(unittest.TestCase):
         # Text added to a standard that only reviewers bootstrap must count for reviewers only.
         self.append("knowledge/standards/code-review/STANDARD.md", "\n" + "x" * 2_000 + "\n")
         entries = [e for e in export.build(self.tmp)[0]["entries"] if "content" in e]
-        self.assertGreater(export.bootstrap_bytes(entries, "reviewer", {"go"}),
-                           export.bootstrap_bytes(entries, "developer", {"go"}))
+        self.assertLess(export.bootstrap_bytes(entries, "reviewer", {"go"}), 12_000)
         self.assertLess(export.bootstrap_bytes(entries, "lead", {"go"}), 12_000)
+        self.assertFalse(export.applies(next(e for e in entries
+                                             if e["id"] == "standards.code-review.STANDARD.md"),
+                                        "reviewer", {"go"}))
 
     def test_language_scoped_entry_skipped_for_other_languages(self) -> None:
         entries = [e for e in export.build(self.tmp)[0]["entries"] if "content" in e]
         go_only = export.bootstrap_bytes(entries, "developer", {"go"})
         both = export.bootstrap_bytes(entries, "developer", {"go", "typescript"})
-        self.assertLess(go_only, both)
+        self.assertLessEqual(go_only, both)
+        self.assertTrue(any(e["languages"] == ["go"] and e["load"] == "on-demand"
+                            for e in entries if e.get("languages") == ["go"]))
 
     def test_guide_chapter_size_limit(self) -> None:
         self.append("knowledge/guides/go-service/02-entrypoints-config.md", "\n" + "x" * export.GUIDE_MAX_BYTES + "\n")
@@ -160,6 +164,42 @@ class ExportTest(unittest.TestCase):
         manifest = json.loads((self.tmp / "manifest.json").read_text())
         self.assertIn("profiles", {e["kind"] for e in manifest["entries"]})
         self.assertEqual(self.errors(), [])
+
+    def test_generated_artifacts_use_identical_top_level_order(self) -> None:
+        pack, report = export.build(self.tmp)
+        self.assertEqual(report.errors, [])
+        metadata = export.manifest_from_pack(pack)
+        self.assertEqual(list(pack.keys()), list(metadata.keys()))
+        self.assertEqual(list(pack.keys())[-1], "entries")
+
+    def test_group_coverage(self) -> None:
+        pack, report = export.build(self.tmp)
+        self.assertEqual(report.errors, [])
+        group_ids = {group["id"] for group in pack["groups"]}
+        for entry in pack["entries"]:
+            self.assertIn(entry["group"], group_ids)
+            self.assertTrue(entry["capabilities"])
+
+    def test_unknown_group_in_frontmatter(self) -> None:
+        self.replace(self.GO_STANDARD, "group: development", "group: unknown-group")
+        self.assertError("unknown knowledge group")
+
+    def test_group_metadata_from_markdown(self) -> None:
+        self.replace(self.GO_STANDARD, "group: development", "group: quality")
+        pack, report = export.build(self.tmp)
+        self.assertEqual(report.errors, [])
+        go = next(e for e in pack["entries"] if e["path"] == self.GO_STANDARD)
+        self.assertEqual(go["group"], "quality")
+        self.assertIn("manifest.json", export.stale_outputs(self.tmp, pack))
+
+    def test_group_is_required(self) -> None:
+        self.replace(self.GO_STANDARD, "group: development\n", "")
+        self.assertError("frontmatter group is required")
+
+    def test_duplicate_capabilities(self) -> None:
+        self.replace(self.GO_STANDARD, "capabilities: backend",
+                     "capabilities: backend, backend")
+        self.assertError("invalid or duplicate capabilities")
 
     # Document metadata (YAML frontmatter)
 

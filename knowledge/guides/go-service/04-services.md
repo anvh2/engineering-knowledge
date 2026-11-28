@@ -1,6 +1,8 @@
 ---
 title: Services
 description: Service structure, inputs, data access, error translation, idempotent creates, caching, strategies and method naming.
+group: development
+capabilities: backend, service-design
 ---
 # 4. Services
 

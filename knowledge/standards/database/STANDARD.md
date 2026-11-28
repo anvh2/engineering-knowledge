@@ -1,6 +1,8 @@
 ---
 title: Database standard
 description: Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls.
+group: data
+capabilities: data
 ---
 # Database standard
 Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md. Details: knowledge/references/backend-data/REFERENCE.md.

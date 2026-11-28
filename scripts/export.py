@@ -27,14 +27,14 @@ GUIDE_WARN_BYTES = 6_500  # guide chapters should stay around 6 KB
 GUIDE_MAX_BYTES = 7_500  # split a guide chapter before it grows past this
 
 # Document metadata contract: YAML frontmatter at the top of every knowledge document.
-META_KEYS = {"title", "description", "name"}  # `name` is kept for skills that harnesses load
-META_REQUIRED = ("title", "description")
+META_KEYS = {"title", "description", "name", "group", "capabilities"}  # `name` is kept for skills that harnesses load
+META_REQUIRED = ("title", "description", "group", "capabilities")
 META_LINE = re.compile(r"^([a-z][a-z_]*):[ \t]*(.*)$")
 UNSAFE_PLAIN = re.compile(r": | #|:$|^[-?:,\[\]{}#&*!|>'%@`]")
 TITLE_MAX = 80
 DESCRIPTION_MIN, DESCRIPTION_MAX = 20, 200
 # Key order of a manifest entry; metadata keys are generated from frontmatter by this script.
-ENTRY_KEYS = ("id", "title", "description", "path", "kind", "load", "status", "roles", "languages")
+ENTRY_KEYS = ("id", "title", "description", "path", "kind", "load", "status", "roles", "languages", "group", "capabilities")
 
 # Rule prefix expected in each standard directory.
 PREFIX = {
@@ -257,6 +257,11 @@ def manifest_from_pack(pack: dict) -> dict:
 def build(root: Path = ROOT) -> tuple[dict, Report]:
     report = Report()
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    # Canonicalize top-level ordering before generating either artifact.
+    # Otherwise an added top-level field can cause an endless stale-output diff.
+    if "entries" in manifest:
+        entries = manifest.pop("entries")
+        manifest["entries"] = entries
     sources = set(SOURCE_DEF.findall((root / "research/sources.md").read_text(encoding="utf-8")))
     decisions_path = root / "research/decisions.md"
     decisions = set(DECISION_REF.findall(decisions_path.read_text(encoding="utf-8"))) \
@@ -267,6 +272,13 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
             report.error(f"manifest.json: missing {key}")
     if manifest.get("status") not in {"draft", "approved"}:
         report.error("manifest.json: status must be draft or approved")
+
+    groups = manifest.get("groups", [])
+    group_ids = [g.get("id") for g in groups]
+    if not groups or len(set(group_ids)) != len(group_ids) or any(not g for g in group_ids):
+        report.error("manifest.json: invalid or duplicate group IDs")
+    if any(not g.get("title") for g in groups):
+        report.error("manifest.json: missing group title")
 
     knowledge = (root / "knowledge").resolve()
     ids: set[str] = set()
@@ -298,10 +310,24 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
         text = path.read_text(encoding="utf-8")
         texts[rel] = text
         meta = parse_metadata(rel, text, report)
-        for key in META_REQUIRED:
-            entry.pop(key, None)  # always regenerated from the Markdown frontmatter
+        for key in ("title", "description"):
+            entry.pop(key, None)  # always regenerated from Markdown
             if meta.get(key):
                 entry[key] = meta[key]
+        entry.pop("group", None)
+        entry.pop("capabilities", None)
+        group = meta.get("group")
+        if group:
+            entry["group"] = group
+            if group not in group_ids:
+                report.error(f"{rel}: unknown knowledge group {group!r}")
+        raw_capabilities = meta.get("capabilities")
+        if raw_capabilities:
+            tags = [tag.strip() for tag in raw_capabilities.split(",")]
+            if any(not tag for tag in tags) or len(tags) != len(set(tags)):
+                report.error(f"{rel}: invalid or duplicate capabilities")
+            else:
+                entry["capabilities"] = tags
         title = meta.get("title", "").lower()
         if title and title in titles:
             report.error(f"{rel}: title {meta['title']!r} is already used by {titles[title]}")

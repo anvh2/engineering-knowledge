@@ -1,6 +1,8 @@
 ---
 title: Handlers
 description: Handler structure and pattern, the business error contract, caller identity and authorization, validation and logging.
+group: integration
+capabilities: api, handlers
 ---
 # 3. Handlers
 

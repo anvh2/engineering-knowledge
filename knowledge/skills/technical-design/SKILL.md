@@ -2,6 +2,8 @@
 name: technical-design
 title: Technical design skill
 description: Produce a reviewable technical design that states constraints, compares alternatives, decides, and names data ownership, failure behaviour, rollout and verification.
+group: architecture
+capabilities: architecture
 ---
 Write the design before implementing anything non-trivial. Keep it as short as the decision allows.
 

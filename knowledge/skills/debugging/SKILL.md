@@ -2,6 +2,8 @@
 name: debugging
 title: Debugging skill
 description: Find and fix the root cause of a defect or incident with evidence, a regression test and a verified fix, using read-only inspection by default.
+group: quality
+capabilities: quality
 ---
 Work in this order and keep notes of each observation with its source (command, log query, file and line).
 

@@ -1,6 +1,8 @@
 ---
 title: Layout and dependencies
 description: Repository layout, dependency direction, recommended database tools, naming and verification commands for Go services.
+group: architecture
+capabilities: architecture
 ---
 # 1. Layout and Dependencies
 

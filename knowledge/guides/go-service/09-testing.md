@@ -1,6 +1,8 @@
 ---
 title: "Testing: coverage, unit tests and verification"
 description: Required test coverage, testable design, table-driven unit tests, skipped tests and verification commands.
+group: quality
+capabilities: quality
 ---
 # 9. Testing: Coverage, Unit Tests and Verification
 
