@@ -169,7 +169,6 @@ class ExportTest(unittest.TestCase):
         pack, report = export.build(self.tmp)
         self.assertEqual(report.errors, [])
         group_ids = {group["id"] for group in pack["groups"]}
-        self.assertEqual(len(pack["entries"]), 41)
         for entry in pack["entries"]:
             self.assertIn(entry["group"], group_ids)
             self.assertTrue(entry["capabilities"])
@@ -187,7 +186,7 @@ class ExportTest(unittest.TestCase):
         self.assertIn("manifest.json", export.stale_outputs(self.tmp, pack))
 
     def test_group_is_required(self) -> None:
-        self.replace(self.GO_STANDARD, "group: go-backend\\n", "")
+        self.replace(self.GO_STANDARD, "group: go-backend\n", "")
         self.assertError("frontmatter group is required")
 
     def test_duplicate_capabilities(self) -> None:

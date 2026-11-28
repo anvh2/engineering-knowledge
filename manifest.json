@@ -335,6 +335,8 @@
     },
     {
       "id": "skills.knowledge-contribution.SKILL.md",
+      "title": "Knowledge contribution skill",
+      "description": "Turn reusable owner feedback and verified experience into small reviewed knowledge contributions without growing bootstrap context unnecessarily.",
       "path": "knowledge/skills/knowledge-contribution/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
@@ -524,7 +526,7 @@
     },
     {
       "id": "guides.go-service.05-persistence.md",
-      "title": "Persistence: models, stores and state machines",
+      "title": "\"Persistence: models, stores and state machines\"",
       "description": "Persisted models, store interfaces, transition tables and database uniqueness constraints.",
       "path": "knowledge/guides/go-service/05-persistence.md",
       "kind": "guides",
@@ -545,7 +547,7 @@
     },
     {
       "id": "guides.go-service.05b-transactions-migrations.md",
-      "title": "Persistence: transactions, locks and migrations",
+      "title": "\"Persistence: transactions, locks and migrations\"",
       "description": "Transaction boundaries, lock ordering, leased processing records and migration rules.",
       "path": "knowledge/guides/go-service/05b-transactions-migrations.md",
       "kind": "guides",
@@ -650,7 +652,7 @@
     },
     {
       "id": "guides.go-service.09-testing.md",
-      "title": "Testing: coverage, unit tests and verification",
+      "title": "\"Testing: coverage, unit tests and verification\"",
       "description": "Required test coverage, testable design, table-driven unit tests, skipped tests and verification commands.",
       "path": "knowledge/guides/go-service/09-testing.md",
       "kind": "guides",
@@ -671,7 +673,7 @@
     },
     {
       "id": "guides.go-service.09b-test-doubles-integration.md",
-      "title": "Testing: test doubles, integration and E2E",
+      "title": "\"Testing: test doubles, integration and E2E\"",
       "description": "Generated mocks and how to use them, SQL shape tests, build-tagged integration tests, and E2E and golden tests.",
       "path": "knowledge/guides/go-service/09b-test-doubles-integration.md",
       "kind": "guides",
