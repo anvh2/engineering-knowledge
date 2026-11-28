@@ -1,8 +1,8 @@
 ---
 title: "Persistence: models, stores and state machines"
 description: Persisted models, store interfaces, transition tables and database uniqueness constraints.
-group: persistence
-capabilities: persistence
+group: data
+capabilities: data
 ---
 # 5. Persistence: Models, Stores and State Machines
 

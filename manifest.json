@@ -6,32 +6,36 @@
   "language": "en",
   "groups": [
     {
-      "id": "core",
-      "title": "Core Engineering"
+      "id": "fundamentals",
+      "title": "Engineering Fundamentals"
     },
     {
       "id": "architecture",
       "title": "Architecture & Design"
     },
     {
-      "id": "go-backend",
-      "title": "Go Backend"
+      "id": "development",
+      "title": "Software Development"
     },
     {
-      "id": "frontend",
-      "title": "Frontend"
+      "id": "data",
+      "title": "Data Engineering"
     },
     {
-      "id": "persistence",
-      "title": "Data & Persistence"
-    },
-    {
-      "id": "messaging",
-      "title": "Messaging & Concurrency"
+      "id": "integration",
+      "title": "Integration & Communication"
     },
     {
       "id": "quality",
-      "title": "Quality & Observability"
+      "title": "Quality Engineering"
+    },
+    {
+      "id": "security",
+      "title": "Security & Compliance"
+    },
+    {
+      "id": "operations",
+      "title": "Platform & Operations"
     },
     {
       "id": "learning",
@@ -47,9 +51,9 @@
       "kind": "engineering",
       "load": "bootstrap",
       "status": "draft",
-      "group": "core",
+      "group": "fundamentals",
       "capabilities": [
-        "core"
+        "fundamentals"
       ]
     },
     {
@@ -63,9 +67,9 @@
       "roles": [
         "architect"
       ],
-      "group": "core",
+      "group": "fundamentals",
       "capabilities": [
-        "core"
+        "fundamentals"
       ]
     },
     {
@@ -79,9 +83,9 @@
       "roles": [
         "developer"
       ],
-      "group": "core",
+      "group": "fundamentals",
       "capabilities": [
-        "core"
+        "fundamentals"
       ]
     },
     {
@@ -95,9 +99,9 @@
       "roles": [
         "lead"
       ],
-      "group": "core",
+      "group": "fundamentals",
       "capabilities": [
-        "core"
+        "fundamentals"
       ]
     },
     {
@@ -111,9 +115,9 @@
       "roles": [
         "reviewer"
       ],
-      "group": "core",
+      "group": "fundamentals",
       "capabilities": [
-        "core"
+        "fundamentals"
       ]
     },
     {
@@ -124,9 +128,9 @@
       "kind": "standards",
       "load": "bootstrap",
       "status": "draft",
-      "group": "core",
+      "group": "fundamentals",
       "capabilities": [
-        "core"
+        "fundamentals"
       ]
     },
     {
@@ -137,9 +141,9 @@
       "kind": "standards",
       "load": "bootstrap",
       "status": "approved",
-      "group": "core",
+      "group": "fundamentals",
       "capabilities": [
-        "core"
+        "fundamentals"
       ]
     },
     {
@@ -150,9 +154,9 @@
       "kind": "standards",
       "load": "bootstrap",
       "status": "draft",
-      "group": "core",
+      "group": "security",
       "capabilities": [
-        "core"
+        "security"
       ]
     },
     {
@@ -163,9 +167,10 @@
       "kind": "standards",
       "load": "on-demand",
       "status": "draft",
-      "group": "quality",
+      "group": "operations",
       "capabilities": [
-        "quality"
+        "ci-cd",
+        "delivery"
       ]
     },
     {
@@ -199,9 +204,9 @@
         "developer",
         "reviewer"
       ],
-      "group": "persistence",
+      "group": "data",
       "capabilities": [
-        "persistence"
+        "data"
       ]
     },
     {
@@ -217,9 +222,9 @@
         "developer",
         "reviewer"
       ],
-      "group": "messaging",
+      "group": "integration",
       "capabilities": [
-        "messaging"
+        "integration"
       ]
     },
     {
@@ -235,9 +240,9 @@
         "developer",
         "reviewer"
       ],
-      "group": "quality",
+      "group": "operations",
       "capabilities": [
-        "quality"
+        "observability"
       ]
     },
     {
@@ -289,9 +294,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "development",
       "capabilities": [
-        "go-backend"
+        "backend",
+        "coding-standards"
       ]
     },
     {
@@ -310,9 +316,10 @@
       "languages": [
         "typescript"
       ],
-      "group": "frontend",
+      "group": "development",
       "capabilities": [
-        "frontend"
+        "frontend",
+        "coding-standards"
       ]
     },
     {
@@ -409,9 +416,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "development",
       "capabilities": [
-        "go-backend"
+        "backend",
+        "go-service"
       ]
     },
     {
@@ -427,9 +435,9 @@
         "developer",
         "reviewer"
       ],
-      "group": "persistence",
+      "group": "data",
       "capabilities": [
-        "persistence"
+        "data"
       ]
     },
     {
@@ -448,9 +456,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "development",
       "capabilities": [
-        "go-backend"
+        "backend",
+        "go-service"
       ]
     },
     {
@@ -469,9 +478,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "development",
       "capabilities": [
-        "go-backend"
+        "backend",
+        "go-service"
       ]
     },
     {
@@ -511,9 +521,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "development",
       "capabilities": [
-        "go-backend"
+        "backend",
+        "configuration"
       ]
     },
     {
@@ -532,9 +543,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "integration",
       "capabilities": [
-        "go-backend"
+        "api",
+        "handlers"
       ]
     },
     {
@@ -553,9 +565,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "development",
       "capabilities": [
-        "go-backend"
+        "backend",
+        "service-design"
       ]
     },
     {
@@ -574,9 +587,9 @@
       "languages": [
         "go"
       ],
-      "group": "persistence",
+      "group": "data",
       "capabilities": [
-        "persistence"
+        "data"
       ]
     },
     {
@@ -595,9 +608,9 @@
       "languages": [
         "go"
       ],
-      "group": "persistence",
+      "group": "data",
       "capabilities": [
-        "persistence"
+        "data"
       ]
     },
     {
@@ -616,9 +629,10 @@
       "languages": [
         "go"
       ],
-      "group": "quality",
+      "group": "development",
       "capabilities": [
-        "quality"
+        "error-handling",
+        "logging"
       ]
     },
     {
@@ -637,8 +651,9 @@
       "languages": [
         "go"
       ],
-      "group": "messaging",
+      "group": "integration",
       "capabilities": [
+        "async-jobs",
         "messaging"
       ]
     },
@@ -658,9 +673,10 @@
       "languages": [
         "go"
       ],
-      "group": "messaging",
+      "group": "data",
       "capabilities": [
-        "messaging"
+        "reconciliation",
+        "data-integrity"
       ]
     },
     {
@@ -679,9 +695,9 @@
       "languages": [
         "go"
       ],
-      "group": "messaging",
+      "group": "development",
       "capabilities": [
-        "messaging"
+        "concurrency"
       ]
     },
     {
@@ -742,9 +758,10 @@
       "languages": [
         "go"
       ],
-      "group": "quality",
+      "group": "operations",
       "capabilities": [
-        "quality"
+        "ci-cd",
+        "delivery"
       ]
     },
     {
@@ -763,9 +780,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "integration",
       "capabilities": [
-        "go-backend"
+        "api",
+        "external-integration"
       ]
     },
     {
@@ -784,9 +802,10 @@
       "languages": [
         "go"
       ],
-      "group": "go-backend",
+      "group": "integration",
       "capabilities": [
-        "go-backend"
+        "api",
+        "external-integration"
       ]
     }
   ]

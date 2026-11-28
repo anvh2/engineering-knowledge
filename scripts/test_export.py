@@ -181,11 +181,11 @@ class ExportTest(unittest.TestCase):
             self.assertTrue(entry["capabilities"])
 
     def test_unknown_group_in_frontmatter(self) -> None:
-        self.replace(self.GO_STANDARD, "group: go-backend", "group: unknown-group")
+        self.replace(self.GO_STANDARD, "group: development", "group: unknown-group")
         self.assertError("unknown knowledge group")
 
     def test_group_metadata_from_markdown(self) -> None:
-        self.replace(self.GO_STANDARD, "group: go-backend", "group: quality")
+        self.replace(self.GO_STANDARD, "group: development", "group: quality")
         pack, report = export.build(self.tmp)
         self.assertEqual(report.errors, [])
         go = next(e for e in pack["entries"] if e["path"] == self.GO_STANDARD)
@@ -193,12 +193,12 @@ class ExportTest(unittest.TestCase):
         self.assertIn("manifest.json", export.stale_outputs(self.tmp, pack))
 
     def test_group_is_required(self) -> None:
-        self.replace(self.GO_STANDARD, "group: go-backend\n", "")
+        self.replace(self.GO_STANDARD, "group: development\n", "")
         self.assertError("frontmatter group is required")
 
     def test_duplicate_capabilities(self) -> None:
-        self.replace(self.GO_STANDARD, "capabilities: go-backend",
-                     "capabilities: go-backend, go-backend")
+        self.replace(self.GO_STANDARD, "capabilities: backend",
+                     "capabilities: backend, backend")
         self.assertError("invalid or duplicate capabilities")
 
     # Document metadata (YAML frontmatter)

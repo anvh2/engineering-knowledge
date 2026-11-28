@@ -1,8 +1,8 @@
 ---
 title: Reviewer role
 description: Responsibilities of the reviewer role, covering independent review, the backend risk pass and blocking defects.
-group: core
-capabilities: core
+group: fundamentals
+capabilities: fundamentals
 ---
 # Reviewer (draft)
 Independently examine correctness, security, maintainability and test evidence. Distinguish blocking defects from preferences.

@@ -1,8 +1,8 @@
 ---
 title: "Persistence: transactions, locks and migrations"
 description: Transaction boundaries, lock ordering, leased processing records and migration rules.
-group: persistence
-capabilities: persistence
+group: data
+capabilities: data
 ---
 # 5b. Persistence: Transactions, Locks and Migrations
 

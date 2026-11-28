@@ -74,7 +74,7 @@ Load guides, references, skills, lessons, and project profiles when required by 
 Knowledge grouping is a view and discovery aid, not a bulk-loading permission.
 Each knowledge Markdown file is the **source of truth** for its own primary
 `group` and comma-separated `capabilities` in YAML frontmatter.
-`manifest.json` defines the eight group IDs and display titles;
+`manifest.json` defines the nine group IDs and display titles;
 `scripts/export.py` copies each file's grouping metadata into
 `manifest.json` and `dist/knowledge-pack.json`. Do not hand-edit
 per-document grouping fields in generated outputs.
@@ -91,8 +91,8 @@ Every knowledge document starts with YAML frontmatter, including its group and c
 ---
 title: Go engineering standard
 description: Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.
-group: go-backend
-capabilities: go-backend
+group: development
+capabilities: backend, coding-standards
 ---
 # Go engineering standard
 ```

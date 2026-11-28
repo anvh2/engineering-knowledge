@@ -1,8 +1,8 @@
 ---
 title: Security standard
 description: Rules for authorization, secrets, TLS verification, callbacks, redirects, untrusted input, configuration dumps and security lint.
-group: core
-capabilities: core
+group: security
+capabilities: security
 ---
 # Security standard
 Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.
