@@ -1,6 +1,8 @@
 ---
 title: TypeScript standard
 description: Uncalibrated TypeScript draft that favours explicit domain types and validated external data.
+group: frontend
+capabilities: frontend
 ---
 # Typescript standard
 

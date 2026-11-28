@@ -1,6 +1,8 @@
 ---
 title: Go engineering standard
 description: Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.
+group: go-backend
+capabilities: go-backend
 ---
 # Go engineering standard
 Status: draft; rules citing an approved decision are owner-approved. Examples, exceptions and checks: knowledge/references/go/REFERENCE.md.
