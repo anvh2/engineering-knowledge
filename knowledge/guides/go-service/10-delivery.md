@@ -1,6 +1,8 @@
 ---
 title: Delivery
 description: Commits, pull requests, CI and local verification, documentation upkeep, rollout order and code review.
+group: quality
+capabilities: quality
 ---
 # 10. Delivery
 

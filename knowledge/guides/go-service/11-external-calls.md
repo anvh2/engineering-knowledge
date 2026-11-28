@@ -1,6 +1,8 @@
 ---
 title: External services and side effects
 description: gRPC client policies, idempotent remote writes, side effects kept outside transactions and transaction propagation.
+group: go-backend
+capabilities: go-backend
 ---
 # 11. External Services and Side Effects
 
