@@ -169,7 +169,7 @@ Run validation locally before every commit. CI does not have access to the priva
 
 ## Status
 
-Version 0.4.0 is a draft calibrated against production Go services. Rules that cite "Local approved policy D-xx" are owner-approved; the other rules await promotion (D-01).
+Version 1.0.0 is the owner-approved initial release, calibrated against production Go services. Individual draft entries and unresolved policy decisions retain their existing status; release approval does not imply that every rule is approved. Known review gaps (security CI scope, tooling portability, and runtime loading enforcement) are deferred to subsequent enhancements.
 
 Approved and unresolved engineering decisions are tracked in `research/decisions.md`; the latest independent review is `research/reviews/claude-review.md`.
 
