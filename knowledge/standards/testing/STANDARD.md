@@ -1,3 +1,7 @@
+---
+title: Testing standard
+description: Rules for test coverage, verification evidence, skipped tests, integration build tags, mocks, race detection and error codes.
+---
 # Testing standard
 Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.
 

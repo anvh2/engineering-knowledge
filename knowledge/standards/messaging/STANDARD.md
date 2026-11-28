@@ -1,3 +1,7 @@
+---
+title: Messaging and callbacks standard
+description: Rules for durable acknowledgement, outbox publishing, idempotent consumers, retries, consumer lifecycle and reconciliation.
+---
 # Messaging and callbacks standard
 Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md. Details: knowledge/references/backend-data/REFERENCE.md.
 

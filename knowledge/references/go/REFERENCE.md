@@ -1,3 +1,7 @@
+---
+title: Go reference
+description: Examples, exceptions and checks for the Go standard, covering interfaces, errors, context, goroutines and globals.
+---
 # Go reference: examples, exceptions and checks
 Load on demand when writing or reviewing Go. Rules live in standards/go/STANDARD.md. Examples are original and synthetic; they do not come from any reviewed repository.
 

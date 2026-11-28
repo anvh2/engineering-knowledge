@@ -57,7 +57,7 @@ Load essential engineering principles, the agent's role definition, and the stan
 - `roles` lists the roles an entry applies to; absent means every role.
 - `languages` lists the project languages an entry applies to; absent means language-neutral.
 - `status` is `draft` or `approved` for every entry.
-- Keep bootstrap content compact: at most 24 KB per role, checked with all languages enabled.
+- Keep bootstrap content compact: at most 24 KB of document body per role (frontmatter excluded), checked with all languages enabled.
 - Consumers that ignore `roles` and `languages` load every bootstrap entry, as before; the fields are additive within `schemaVersion` 1.
 
 ### On Demand
@@ -68,6 +68,35 @@ Load guides, references, skills, lessons, and project profiles when required by 
 - Select knowledge based on the role, project, technology, and task.
 - Load only relevant documents or sections.
 - Avoid repeatedly loading unchanged context.
+
+## Document Metadata
+
+Every knowledge document starts with YAML frontmatter. The Markdown file is the single source of truth: `scripts/export.py` copies `title` and `description` into `manifest.json` and `dist/knowledge-pack.json`, and `--check` fails when either file is out of date.
+
+```markdown
+---
+title: Go engineering standard
+description: Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.
+---
+# Go engineering standard
+```
+
+| Key | Required | Rule |
+| --- | --- | --- |
+| `title` | yes | English display name, at most 80 characters, no final period, unique across the knowledge base. |
+| `description` | yes | One English sentence of 20 to 200 characters that says what the document covers, beyond the title. |
+| `name` | skills only, optional | Skill identifier kept for harnesses that load `SKILL.md` files directly. |
+
+- Write one `key: value` per line. Double-quote a value that contains `: ` or ` #`, or starts with a YAML indicator such as `-`, `[` or `*`; quoted values cannot contain `"` or `\`.
+- No other keys are allowed. Identity and loading (`id`, `path`, `kind`, `load`, `status`, `roles`, `languages`) stay in `manifest.json`.
+- `content` in the pack is the whole file, frontmatter included, and `sha256` hashes it, as in earlier packs. Packs exported before metadata existed have no `title` or `description` and remain valid against the schema (`schemaVersion` 1).
+
+### Adding a Document
+
+1. Create the Markdown file under `knowledge/<kind>/...` with the frontmatter above.
+2. Add an entry to `manifest.json` with `id`, `path`, `kind`, `load`, `status`, and `roles` and `languages` when the document does not apply to every role or language. Do not add `title` or `description` by hand; the export writes them.
+3. Run `python3 scripts/export.py` to regenerate `manifest.json` and `dist/knowledge-pack.json`.
+4. Run `python3 scripts/export.py --check` and the unit tests, and commit the Markdown, `manifest.json` and `dist/` together.
 
 ## Agentic Engineering Integration
 
@@ -107,9 +136,9 @@ python3 scripts/export.py --check
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-Use `export.py` to validate and regenerate the knowledge pack.
+Use `export.py` to validate the sources and regenerate the metadata in `manifest.json` and the knowledge pack.
 
-Use `export.py --check` to verify that the committed distribution artifact is up to date.
+Use `export.py --check` to verify that the committed `manifest.json` and distribution artifact are up to date.
 
 ## Validation
 
@@ -120,10 +149,11 @@ Validation covers:
 - Markdown code fences.
 - Rule identifier format and uniqueness.
 - Source citations and decision references.
+- Document metadata: frontmatter present, allowed keys, required `title` and `description`, length limits, unique titles.
 - Entry applicability: `status`, `roles`, `languages`.
 - Per-role bootstrap budget and guide chapter size.
 - Decision references in rule citations.
-- Generated artifact consistency.
+- Generated artifact consistency: `manifest.json` metadata and `dist/knowledge-pack.json`.
 - Generic secret patterns.
 - Local confidentiality denylist, when available.
 

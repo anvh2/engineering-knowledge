@@ -1,3 +1,7 @@
+---
+title: Autonomous engineering permissions standard
+description: What agents inspect and do without asking, what needs approval, and how access controls and sensitive data are respected.
+---
 # Autonomous engineering permissions standard
 Status: owner-approved (D-28). A knowledge-level policy: what an agent should do on its own. What it can do is enforced at runtime (credentials, RBAC, sandbox, harness permissions); this file never grants or overrides access.
 

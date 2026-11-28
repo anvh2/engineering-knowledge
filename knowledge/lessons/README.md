@@ -1,3 +1,7 @@
+---
+title: Engineering lessons
+description: Owner-approved lessons from reviews and incidents, each with its evidence, corrective rule and approval.
+---
 # Engineering lessons
 A lesson records a validated finding with its scope, evidence, corrective action and approval. Examples are sanitized; evidence stays in research/private/. Promote a lesson only when the owner has approved the rule it supports. Candidates awaiting approval are listed in research/decisions.md.
 

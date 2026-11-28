@@ -1,3 +1,7 @@
+---
+title: Handlers
+description: Handler structure and pattern, the business error contract, caller identity and authorization, validation and logging.
+---
 # 3. Handlers
 
 ## Structure

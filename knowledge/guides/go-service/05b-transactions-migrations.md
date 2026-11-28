@@ -1,3 +1,7 @@
+---
+title: "Persistence: transactions, locks and migrations"
+description: Transaction boundaries, lock ordering, leased processing records and migration rules.
+---
 # 5b. Persistence: Transactions, Locks and Migrations
 
 ## Transactions (DB-02, DB-10)

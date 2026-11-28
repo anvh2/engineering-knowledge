@@ -26,6 +26,16 @@ ENTRY_WARN_BYTES = 3_500  # bootstrap entries above this deserve a split
 GUIDE_WARN_BYTES = 6_500  # guide chapters should stay around 6 KB
 GUIDE_MAX_BYTES = 7_500  # split a guide chapter before it grows past this
 
+# Document metadata contract: YAML frontmatter at the top of every knowledge document.
+META_KEYS = {"title", "description", "name"}  # `name` is kept for skills that harnesses load
+META_REQUIRED = ("title", "description")
+META_LINE = re.compile(r"^([a-z][a-z_]*):[ \t]*(.*)$")
+UNSAFE_PLAIN = re.compile(r": | #|:$|^[-?:,\[\]{}#&*!|>'%@`]")
+TITLE_MAX = 80
+DESCRIPTION_MIN, DESCRIPTION_MAX = 20, 200
+# Key order of a manifest entry; metadata keys are generated from frontmatter by this script.
+ENTRY_KEYS = ("id", "title", "description", "path", "kind", "load", "status", "roles", "languages")
+
 # Rule prefix expected in each standard directory.
 PREFIX = {
     "architecture": "ARC", "autonomy": "AUT", "code-review": "REV", "database": "DB",
@@ -180,7 +190,68 @@ def applies(entry: dict, role: str, languages: set[str]) -> bool:
 
 
 def bootstrap_bytes(entries: list[dict], role: str, languages: set[str]) -> int:
-    return sum(len(e["content"].encode("utf-8")) for e in entries if applies(e, role, languages))
+    """Body bytes (frontmatter excluded) of the bootstrap entries a role loads."""
+    return sum(len(split_frontmatter(e["content"])[1].encode("utf-8"))
+               for e in entries if applies(e, role, languages))
+
+
+def split_frontmatter(text: str) -> tuple[list[str] | None, str]:
+    """Return (frontmatter lines, body). Frontmatter is a leading block between two '---' lines."""
+    if not text.startswith("---\n"):
+        return None, text
+    end = text.find("\n---\n", 3)
+    if end == -1:
+        return None, text
+    return text[4:end].split("\n"), text[end + 5:]
+
+
+def parse_metadata(rel: str, text: str, report: Report) -> dict[str, str]:
+    """Parse and validate the YAML frontmatter subset used by knowledge documents:
+    one `key: value` per line, plain or double-quoted scalars, keys from META_KEYS."""
+    lines, _ = split_frontmatter(text)
+    if lines is None:
+        report.error(f"{rel}: missing YAML frontmatter (--- title/description ---) at the top")
+        return {}
+    meta: dict[str, str] = {}
+    for n, line in enumerate(lines, 2):
+        m = META_LINE.match(line)
+        if not m:
+            report.error(f"{rel}:{n}: frontmatter lines must be `key: value`")
+            continue
+        key, value = m.group(1), m.group(2).strip()
+        if key not in META_KEYS:
+            report.error(f"{rel}:{n}: unknown frontmatter key {key!r}; allowed: {', '.join(sorted(META_KEYS))}")
+            continue
+        if key in meta:
+            report.error(f"{rel}:{n}: duplicate frontmatter key {key!r}")
+            continue
+        if value.startswith('"'):
+            if len(value) < 2 or not value.endswith('"') or '"' in value[1:-1] or "\\" in value:
+                report.error(f"{rel}:{n}: {key} must be one double-quoted string without inner quotes")
+                continue
+            value = value[1:-1]
+        elif UNSAFE_PLAIN.search(value):
+            report.error(f"{rel}:{n}: {key} contains ': ', ' #' or a leading YAML indicator; double-quote it")
+            continue
+        meta[key] = value
+    for key in META_REQUIRED:
+        if not meta.get(key):
+            report.error(f"{rel}: frontmatter {key} is required")
+    title, description = meta.get("title", ""), meta.get("description", "")
+    if title and (len(title) > TITLE_MAX or title.endswith(".") or title != title.strip()):
+        report.error(f"{rel}: title must be at most {TITLE_MAX} characters, trimmed, without a final period")
+    if description and not DESCRIPTION_MIN <= len(description) <= DESCRIPTION_MAX:
+        report.error(f"{rel}: description must be {DESCRIPTION_MIN} to {DESCRIPTION_MAX} characters")
+    if title and description and title.lower() == description.lower():
+        report.error(f"{rel}: description must add information beyond the title")
+    return meta
+
+
+def manifest_from_pack(pack: dict) -> dict:
+    """The manifest as stored in manifest.json: pack entries without generated content."""
+    manifest = {k: v for k, v in pack.items() if k != "entries"}
+    manifest["entries"] = [{k: e[k] for k in ENTRY_KEYS if k in e} for e in pack.get("entries", [])]
+    return manifest
 
 
 def build(root: Path = ROOT) -> tuple[dict, Report]:
@@ -202,6 +273,7 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
     paths: set[str] = set()
     rules: dict[str, str] = {}
     texts: dict[str, str] = {}
+    titles: dict[str, str] = {}
     for entry in manifest.get("entries", []):
         for key in ("id", "path", "kind", "load"):
             if key not in entry:
@@ -225,10 +297,20 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
             continue
         text = path.read_text(encoding="utf-8")
         texts[rel] = text
-        entry["content"] = text
+        meta = parse_metadata(rel, text, report)
+        for key in META_REQUIRED:
+            entry.pop(key, None)  # always regenerated from the Markdown frontmatter
+            if meta.get(key):
+                entry[key] = meta[key]
+        title = meta.get("title", "").lower()
+        if title and title in titles:
+            report.error(f"{rel}: title {meta['title']!r} is already used by {titles[title]}")
+        titles.setdefault(title, rel)
+        entry["content"] = text  # the whole file, unchanged, as in earlier packs
         entry["sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
-        check_markdown(rel, text, report)
-        check_rules(rel, text, sources, rules, report)
+        body = split_frontmatter(text)[1]
+        check_markdown(rel, body, report)
+        check_rules(rel, body, sources, rules, report)
 
     for f in sorted(knowledge.rglob("*.md")):
         rel = f.relative_to(root.resolve()).as_posix()
@@ -250,7 +332,7 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
             report.error(f"bootstrap entries total {total} bytes for role {role} with all languages, "
                          f"budget {BOOTSTRAP_BUDGET_BYTES}")
     for e in entries:
-        size = len(e["content"].encode("utf-8"))
+        size = len(split_frontmatter(e["content"])[1].encode("utf-8"))
         if e.get("load") == "bootstrap" and size > ENTRY_WARN_BYTES:
             report.warn(f"{e['path']}: {size} bytes at bootstrap; consider moving detail to references/")
         if e.get("kind") == "guides" and size > GUIDE_MAX_BYTES:
@@ -258,9 +340,24 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
         elif e.get("kind") == "guides" and size > GUIDE_WARN_BYTES:
             report.warn(f"{e['path']}: {size} bytes; guide chapters should stay near 6 KB")
 
+    order = ENTRY_KEYS + ("content", "sha256")
+    manifest["entries"] = [{k: e[k] for k in order if k in e}
+                           | {k: v for k, v in e.items() if k not in order}
+                           for e in manifest.get("entries", [])]
     check_confidentiality(root, report)
     validate_schema(root, manifest, report)
     return manifest, report
+
+
+def stale_outputs(root: Path, pack: dict) -> list[str]:
+    """Generated files that differ from what the Markdown sources produce."""
+    stale = []
+    for rel, expected in (("manifest.json", render(manifest_from_pack(pack))),
+                          ("dist/knowledge-pack.json", render(pack))):
+        path = root / rel
+        if not path.exists() or path.read_text(encoding="utf-8") != expected:
+            stale.append(rel)
+    return stale
 
 
 def _validate(node: dict, value, where: str, report: Report) -> None:
@@ -304,8 +401,8 @@ def main(argv: list[str]) -> int:
     pack, report = build(ROOT)
     out = ROOT / "dist/knowledge-pack.json"
     if check_only and not report.errors:
-        if not out.exists() or out.read_text(encoding="utf-8") != render(pack):
-            report.error("dist/knowledge-pack.json is stale: run python3 scripts/export.py")
+        for rel in stale_outputs(ROOT, pack):
+            report.error(f"{rel} is stale (metadata or content changed): run python3 scripts/export.py")
     for w in report.warnings:
         print(f"warning: {w}", file=sys.stderr)
     for e in report.errors:
@@ -313,9 +410,11 @@ def main(argv: list[str]) -> int:
     if report.errors:
         return 1
     if not check_only:
+        (ROOT / "manifest.json").write_text(render(manifest_from_pack(pack)), encoding="utf-8")
         out.parent.mkdir(exist_ok=True)
         out.write_text(render(pack), encoding="utf-8")
-    boot = sum(len(e["content"].encode()) for e in pack["entries"] if e["load"] == "bootstrap")
+    boot = sum(len(split_frontmatter(e["content"])[1].encode())
+               for e in pack["entries"] if e["load"] == "bootstrap")
     per_role = ", ".join(f"{r} {bootstrap_bytes(pack['entries'], r, {'go'})}" for r in sorted(ROLES))
     print(f"ok: {len(pack['entries'])} entries, {boot} bootstrap bytes in all; "
           f"per role for a Go project: {per_role}"

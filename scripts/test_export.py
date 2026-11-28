@@ -161,6 +161,100 @@ class ExportTest(unittest.TestCase):
         self.assertIn("profiles", {e["kind"] for e in manifest["entries"]})
         self.assertEqual(self.errors(), [])
 
+    # Document metadata (YAML frontmatter)
+
+    GO_STANDARD = "knowledge/standards/go/STANDARD.md"
+
+    def replace(self, rel: str, old: str, new: str) -> None:
+        path = self.tmp / rel
+        text = path.read_text()
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new, 1))
+
+    def test_metadata_flows_into_manifest_and_pack(self) -> None:
+        pack, report = export.build(self.tmp)
+        self.assertEqual(report.errors, [])
+        go = next(e for e in pack["entries"] if e["path"] == self.GO_STANDARD)
+        self.assertEqual(go["title"], "Go engineering standard")
+        self.assertTrue(go["description"])
+        listed = export.manifest_from_pack(pack)["entries"]
+        self.assertTrue(all(e["title"] and e["description"] for e in listed))
+        self.assertFalse(any("content" in e or "sha256" in e for e in listed))
+
+    def test_content_keeps_the_whole_file(self) -> None:
+        pack = export.build(self.tmp)[0]
+        go = next(e for e in pack["entries"] if e["path"] == self.GO_STANDARD)
+        self.assertEqual(go["content"], (self.tmp / self.GO_STANDARD).read_text())
+
+    def test_markdown_is_the_source_of_metadata(self) -> None:
+        self.edit_manifest(self.GO_STANDARD, title="Edited in the manifest")
+        go = next(e for e in export.build(self.tmp)[0]["entries"] if e["path"] == self.GO_STANDARD)
+        self.assertEqual(go["title"], "Go engineering standard")
+
+    def test_stale_manifest_is_detected(self) -> None:
+        self.replace(self.GO_STANDARD, "title: Go engineering standard", "title: Go standard")
+        pack, report = export.build(self.tmp)
+        self.assertEqual(report.errors, [])
+        self.assertIn("manifest.json", export.stale_outputs(self.tmp, pack))
+
+    def test_missing_frontmatter(self) -> None:
+        path = self.tmp / self.GO_STANDARD
+        path.write_text(export.split_frontmatter(path.read_text())[1])
+        self.assertError("missing YAML frontmatter")
+
+    def test_missing_description(self) -> None:
+        text = (self.tmp / self.GO_STANDARD).read_text()
+        line = next(l for l in text.splitlines() if l.startswith("description:"))
+        self.replace(self.GO_STANDARD, line + "\n", "")
+        self.assertError("frontmatter description is required")
+
+    def test_unknown_frontmatter_key(self) -> None:
+        self.replace(self.GO_STANDARD, "title: Go engineering standard", "title: Go engineering standard\nowner: someone")
+        self.assertError("unknown frontmatter key 'owner'")
+
+    def test_title_limits(self) -> None:
+        self.replace(self.GO_STANDARD, "title: Go engineering standard", "title: " + "x" * (export.TITLE_MAX + 1))
+        self.assertError("title must be at most")
+
+    def test_description_limits(self) -> None:
+        text = (self.tmp / self.GO_STANDARD).read_text()
+        line = next(l for l in text.splitlines() if l.startswith("description:"))
+        self.replace(self.GO_STANDARD, line, "description: Too short")
+        self.assertError("description must be")
+
+    def test_duplicate_title(self) -> None:
+        self.replace("knowledge/standards/general/STANDARD.md", "title: General engineering standard",
+                     "title: Go engineering standard")
+        self.assertError("is already used by")
+
+    def test_unsafe_plain_value_is_rejected(self) -> None:
+        for title in ("Go: engineering standard", "Go engineering standard:", "- Go standard", "Go #standard"):
+            with self.subTest(title=title):
+                self.tearDown()
+                self.setUp()
+                self.replace(self.GO_STANDARD, "title: Go engineering standard", f"title: {title}")
+                self.assertError("double-quote it")
+
+    def test_quoted_title_is_accepted(self) -> None:
+        self.replace(self.GO_STANDARD, "title: Go engineering standard", 'title: "Go: engineering standard"')
+        go = next(e for e in export.build(self.tmp)[0]["entries"] if e["path"] == self.GO_STANDARD)
+        self.assertEqual(go["title"], "Go: engineering standard")
+        self.assertEqual(self.errors(), [])
+
+    def test_old_pack_without_metadata_is_valid(self) -> None:
+        pack = export.build(self.tmp)[0]
+        for e in pack["entries"]:
+            e.pop("title")
+            e.pop("description")
+        report = export.Report()
+        export.validate_schema(self.tmp, pack, report)
+        self.assertEqual(report.errors, [])
+
+    def test_committed_manifest_is_current(self) -> None:
+        pack, report = export.build(REPO)
+        self.assertEqual(report.errors, [])
+        self.assertNotIn("manifest.json", export.stale_outputs(REPO, pack))
+
     def test_committed_pack_is_current(self) -> None:
         pack, report = export.build(REPO)
         self.assertEqual(report.errors, [])

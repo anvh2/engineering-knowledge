@@ -1,3 +1,7 @@
+---
+title: Messaging and callbacks
+description: Transactional outbox publishing, idempotent consumers with retries and dead letters, and third-party callbacks.
+---
 # 7. Messaging and Callbacks
 
 Reconciliation and batch jobs: chapter 7b. Broker and CDC stack: project profile.

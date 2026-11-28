@@ -1,3 +1,7 @@
+---
+title: Delivery
+description: Commits, pull requests, CI and local verification, documentation upkeep, rollout order and code review.
+---
 # 10. Delivery
 
 Branch names, commit format and merge request template: project profile (DEL-05, D-06).

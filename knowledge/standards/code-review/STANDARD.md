@@ -1,3 +1,7 @@
+---
+title: Code review standard
+description: Rules for review priorities, concurrency scrutiny, actionable findings with evidence and the backend risk pass.
+---
 # Code review standard
 Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.
 

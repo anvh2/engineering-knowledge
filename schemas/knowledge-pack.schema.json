@@ -45,6 +45,14 @@
           "id": {
             "type": "string"
           },
+          "title": {
+            "type": "string",
+            "description": "display name from the document's YAML frontmatter; optional for packs exported before metadata existed"
+          },
+          "description": {
+            "type": "string",
+            "description": "one-sentence summary from the document's YAML frontmatter; optional for packs exported before metadata existed"
+          },
           "path": {
             "type": "string"
           },

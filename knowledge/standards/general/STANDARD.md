@@ -1,3 +1,7 @@
+---
+title: General engineering standard
+description: Baseline rules for direct designs, verified completion, conventions, code generation and changes to legacy code.
+---
 # General engineering standard
 Status: draft industry baseline. Owner calibration pending except where a rule cites an approved decision.
 

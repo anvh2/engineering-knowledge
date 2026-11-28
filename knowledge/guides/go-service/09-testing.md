@@ -1,3 +1,7 @@
+---
+title: "Testing: coverage, unit tests and verification"
+description: Required test coverage, testable design, table-driven unit tests, skipped tests and verification commands.
+---
 # 9. Testing: Coverage, Unit Tests and Verification
 
 Test doubles, SQL shape, integration, golden and E2E tests: chapter 9b.

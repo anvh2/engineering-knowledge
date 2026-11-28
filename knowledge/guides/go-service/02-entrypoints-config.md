@@ -1,3 +1,7 @@
+---
+title: Entry points and configuration
+description: Process entry points, CLI commands, configuration validation, secret handling and dependency lifecycle.
+---
 # 2. Entry Points and Configuration
 
 ## Entry Points

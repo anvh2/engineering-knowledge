@@ -1,5 +1,6 @@
 ---
 name: code-review
+title: Code review skill
 description: Review a diff for correctness, security, tests and maintainability, with a backend risk pass for Go services.
 ---
 Inspect the diff and the code around it; verify behavior, tests, risks and documentation; report findings with file references, impact and severity (REV-03). Judge legacy code against its own conventions and new code against this knowledge and the project profile (GEN-06).

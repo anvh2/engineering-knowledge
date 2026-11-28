@@ -1,3 +1,7 @@
+---
+title: "Persistence: models, stores and state machines"
+description: Persisted models, store interfaces, transition tables and database uniqueness constraints.
+---
 # 5. Persistence: Models, Stores and State Machines
 
 Transactions, locks, processing records and migrations: chapter 5b. Query and migration tools: project profile (D-21).

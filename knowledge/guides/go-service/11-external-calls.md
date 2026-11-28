@@ -1,3 +1,7 @@
+---
+title: External services and side effects
+description: gRPC client policies, idempotent remote writes, side effects kept outside transactions and transaction propagation.
+---
 # 11. External Services and Side Effects
 
 HTTP clients, downloads, archives and temporary files: chapter 11b.
