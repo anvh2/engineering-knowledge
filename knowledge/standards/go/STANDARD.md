@@ -1,22 +1,25 @@
+---
+title: Go engineering standard
+description: Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.
+---
 # Go engineering standard
-Status: draft industry baseline; owner calibration pending.
+Status: draft; rules citing an approved decision are owner-approved. Examples, exceptions and checks: knowledge/references/go/REFERENCE.md.
 
-- GO-01 MUST format Go changes with gofmt; use the repository's import and lint configuration. [L1]
-- GO-02 SHOULD choose short lowercase package names and clear identifiers; avoid redundant package-name prefixes. [G2]
-- GO-03 SHOULD introduce interfaces at the consuming boundary when substitution is useful; return concrete types where appropriate. [L1]
-- GO-04 MUST handle meaningful errors; preserve error identity when callers need classification. Avoid panic for ordinary failures. [U1]
-- GO-05 SHOULD pass context explicitly as the first parameter for cancellable operations; never pass nil context. [L1]
-- GO-06 MUST define ownership and termination of spawned goroutines; synchronize shared mutation. [U1]
-- GO-07 SHOULD avoid exposing mutable internal slices/maps without an explicit ownership contract. [U1]
-- GO-08 SHOULD keep the normal execution path readable, returning early on failures. [L1]
-- GO-09 SHOULD use consistent receiver names and receiver types; avoid copying synchronization primitives. [G2]
-- GO-10 MUST use the repository-pinned toolchain and verify tests, vet and configured lint; run race checks for concurrent changes when supported. [Local proposed policy]
-
-## Original example
-Prefer a consumer-specific dependency to a large generic service interface:
-```go
-type itemFinder interface {
-    Find(ctx context.Context, id string) (Item, error)
-}
-``
-Avoid creating an interface merely to mirror every method on a concrete implementation. Exceptions: externally defined contracts and genuinely shared abstractions.
+- GO-01 MUST format with gofmt and pass the repository lint configuration; SHOULD make that configuration runnable locally. [L1] (cal: mixed)
+- GO-02 SHOULD use short lowercase package names and clear identifiers; avoid stutter and variables that shadow imported packages. [G2] (cal: mixed)
+- GO-03 SHOULD define interfaces in the consuming package with only the methods it uses; return concrete types. Exception pending D-02: a shared transactional store. [L1, G4] (cal: mixed)
+- GO-04 MUST check every returned error; wrap with `%w` and context when callers classify it; discard only documented best-effort cleanup; panic only for programmer errors or failed startup invariants. [L1, U1] (cal: mixed)
+- GO-05 MUST pass `ctx` first and derive request and message work from the caller or consumer session, never `context.Background()`. Use `context.WithoutCancel` only for work that must outlive cancellation, commented. [L1] (cal: mixed)
+- GO-06 MUST give every goroutine an owner, a stop signal and a way to wait for exit; `Close` stops and joins what `Start` launched. No fire-and-forget goroutines on request paths (use a managed job or consumer), and none for a call awaited immediately. [U1, L1; Local approved policy D-29] (cal: gap)
+- GO-07 SHOULD not expose mutable internal slices or maps without an ownership contract. [U1]
+- GO-08 SHOULD keep the normal path readable, returning early on failure. [L1] (cal: established)
+- GO-09 SHOULD use consistent receiver names and types; never copy synchronization primitives. [G2]
+- GO-10 MUST use the pinned toolchain and run build, vet, `-race` tests and configured lint (TST-11, TST-12). [Local approved policy D-30]
+- GO-11 MUST log each error once, where it originates (a store, external or parsing call made here) or is translated; callers return or map it without logging. A degraded path logs where it handles the error. [U1, G4; Local approved policy D-09] (cal: mixed)
+- GO-12 SHOULD avoid mutable package-level state; inject config, loggers and clients. Only `main` exits, once, via a `run() error`. [U1, G4] (cal: mixed)
+- GO-13 MUST translate errors in the service layer: known failures to catalog errors, others to the generic internal error after logging (GO-11). Handlers pass errors through; one boundary interceptor maps catalog errors to transport codes and, outermost, recovers panics. [Local approved policy D-19] (cal: established)
+- GO-14 SHOULD treat over about six constructor dependencies, or a file over about 1000 lines, as a prompt to split, not a hard limit (D-05). [Local preference] (cal: gap)
+- GO-15 MUST give every outbound call a deadline from configuration; transport retries apply only to idempotent calls on transient codes (unavailable, overloaded), with capped backoff and jitter. [A1, A2] (cal: gap)
+- GO-16 MUST keep objects shared across requests (services, handlers) free of per-request mutable state; per-call state lives in a value created per call; synchronize shared mutable state. [Local proposed policy] (cal: gap)
+- GO-17 SHOULD group related variable declarations in one `var ( ... )` block. [Local approved policy D-29]
+- GO-18 SHOULD handle errors with flat `if` checks, special errors first (`if errors.Is(err, X)`), then `if err != nil`; never `switch` to pick handling, log messages or levels. [Local approved policy D-29]

@@ -36,6 +36,8 @@
           "id",
           "path",
           "kind",
+          "load",
+          "status",
           "content",
           "sha256"
         ],
@@ -43,20 +45,76 @@
           "id": {
             "type": "string"
           },
+          "title": {
+            "type": "string",
+            "description": "display name from the document's YAML frontmatter; optional for packs exported before metadata existed"
+          },
+          "description": {
+            "type": "string",
+            "description": "one-sentence summary from the document's YAML frontmatter; optional for packs exported before metadata existed"
+          },
           "path": {
             "type": "string"
           },
           "kind": {
-            "type": "string"
+            "enum": [
+              "engineering",
+              "lesson",
+              "roles",
+              "skills",
+              "standards",
+              "references",
+              "guides",
+              "profiles"
+            ]
           },
           "content": {
             "type": "string"
           },
           "sha256": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "load": {
+            "enum": [
+              "bootstrap",
+              "on-demand"
+            ],
+            "description": "bootstrap entries are loaded at agent start; on-demand entries only when relevant"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "approved"
+            ],
+            "description": "approval state of this entry; draft entries await owner promotion"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "architect",
+                "developer",
+                "lead",
+                "reviewer"
+              ]
+            },
+            "description": "roles this entry applies to; absent means every role"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "go",
+                "typescript"
+              ]
+            },
+            "description": "project languages this entry applies to; absent means language-neutral"
           }
-        }
+        },
+        "additionalProperties": false
       }
     }
-  }
+  },
+  "additionalProperties": false
 }

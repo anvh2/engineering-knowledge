@@ -1,8 +1,15 @@
+---
+title: Delivery standard
+description: Rules for focused changes, verification evidence, CI configuration, commit messages and vulnerability and secret scans.
+---
 # Delivery standard
-Status: draft industry baseline.
+Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.
 
-- DEL-01 SHOULD keep changes focused and reviewable; review design, behavior and complexity. [G3]
+- DEL-01 SHOULD keep changes focused and reviewable; split large rewrites into increments that each build and pass tests. [G3] (cal: mixed)
 - DEL-02 MUST preserve unrelated user changes and respect repository authorization for publishing or merging. [Local proposed policy]
-- DEL-03 MUST record verification evidence and remaining risks in the delivery report. [Local proposed policy]
+- DEL-03 MUST record verification evidence (commands and actual results) and remaining risks in the delivery report (TST-04). [Local approved policy D-30]
+- DEL-04 SHOULD keep CI-enforced lint and test configuration in the repository, or reproducible locally with one documented command. [Local proposed policy] (cal: gap)
+- DEL-05 SHOULD write commit messages that state why, with a body for non-trivial changes and the tracker ID when the team uses one; the team's exact format is in the project profile. [Local preference] (cal: mixed)
+- DEL-06 MUST run `govulncheck` and a secret scanner in CI and resolve or record each finding before merge. [Local approved policy D-32] (cal: gap)
 
-Verification: inspect final diff and CI results; document rollout and rollback for risky changes.
+Verification: inspect final diff and CI results; document rollout and rollback for risky changes, including config and migration order.

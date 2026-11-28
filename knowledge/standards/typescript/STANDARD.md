@@ -1,3 +1,7 @@
+---
+title: TypeScript standard
+description: Uncalibrated TypeScript draft that favours explicit domain types and validated external data.
+---
 # Typescript standard
 
 Status: draft; not calibrated against owner repositories.
