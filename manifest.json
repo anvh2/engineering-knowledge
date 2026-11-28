@@ -12,7 +12,11 @@
       "path": "knowledge/ENGINEERING.md",
       "kind": "engineering",
       "load": "bootstrap",
-      "status": "draft"
+      "status": "draft",
+      "group": "core",
+      "capabilities": [
+        "core"
+      ]
     },
     {
       "id": "roles.architect.ROLE.md",
@@ -24,6 +28,10 @@
       "status": "draft",
       "roles": [
         "architect"
+      ],
+      "group": "core",
+      "capabilities": [
+        "core"
       ]
     },
     {
@@ -36,6 +44,10 @@
       "status": "draft",
       "roles": [
         "developer"
+      ],
+      "group": "core",
+      "capabilities": [
+        "core"
       ]
     },
     {
@@ -48,6 +60,10 @@
       "status": "draft",
       "roles": [
         "lead"
+      ],
+      "group": "core",
+      "capabilities": [
+        "core"
       ]
     },
     {
@@ -60,6 +76,10 @@
       "status": "draft",
       "roles": [
         "reviewer"
+      ],
+      "group": "core",
+      "capabilities": [
+        "core"
       ]
     },
     {
@@ -69,7 +89,11 @@
       "path": "knowledge/standards/general/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft"
+      "status": "draft",
+      "group": "core",
+      "capabilities": [
+        "core"
+      ]
     },
     {
       "id": "standards.autonomy.STANDARD.md",
@@ -78,7 +102,11 @@
       "path": "knowledge/standards/autonomy/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "approved"
+      "status": "approved",
+      "group": "core",
+      "capabilities": [
+        "core"
+      ]
     },
     {
       "id": "standards.security.STANDARD.md",
@@ -87,7 +115,11 @@
       "path": "knowledge/standards/security/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft"
+      "status": "draft",
+      "group": "core",
+      "capabilities": [
+        "core"
+      ]
     },
     {
       "id": "standards.delivery.STANDARD.md",
@@ -95,8 +127,12 @@
       "description": "Rules for focused changes, verification evidence, CI configuration, commit messages and vulnerability and secret scans.",
       "path": "knowledge/standards/delivery/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
-      "status": "draft"
+      "load": "on-demand",
+      "status": "draft",
+      "group": "quality",
+      "capabilities": [
+        "quality"
+      ]
     },
     {
       "id": "standards.architecture.STANDARD.md",
@@ -104,12 +140,16 @@
       "description": "Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers and error contracts.",
       "path": "knowledge/standards/architecture/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture"
       ]
     },
     {
@@ -118,12 +158,16 @@
       "description": "Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls.",
       "path": "knowledge/standards/database/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "persistence",
+      "capabilities": [
+        "persistence"
       ]
     },
     {
@@ -132,12 +176,16 @@
       "description": "Rules for durable acknowledgement, outbox publishing, idempotent consumers, retries, consumer lifecycle and reconciliation.",
       "path": "knowledge/standards/messaging/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "messaging",
+      "capabilities": [
+        "messaging"
       ]
     },
     {
@@ -146,12 +194,16 @@
       "description": "Rules for monitoring, actionable alerts, safe log content, logging each error once and trace propagation.",
       "path": "knowledge/standards/observability/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -160,11 +212,15 @@
       "description": "Rules for test coverage, verification evidence, skipped tests, integration build tags, mocks, race detection and error codes.",
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "developer",
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -173,10 +229,14 @@
       "description": "Rules for review priorities, concurrency scrutiny, actionable findings with evidence and the backend risk pass.",
       "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -185,7 +245,7 @@
       "description": "Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.",
       "path": "knowledge/standards/go/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
@@ -194,6 +254,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -202,7 +266,7 @@
       "description": "Uncalibrated TypeScript draft that favours explicit domain types and validated external data.",
       "path": "knowledge/standards/typescript/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap",
+      "load": "on-demand",
       "status": "draft",
       "roles": [
         "architect",
@@ -211,6 +275,10 @@
       ],
       "languages": [
         "typescript"
+      ],
+      "group": "frontend",
+      "capabilities": [
+        "frontend"
       ]
     },
     {
@@ -224,6 +292,10 @@
       "roles": [
         "developer",
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -237,6 +309,10 @@
       "roles": [
         "developer",
         "reviewer"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -251,6 +327,10 @@
         "architect",
         "developer",
         "lead"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture"
       ]
     },
     {
@@ -258,7 +338,11 @@
       "path": "knowledge/skills/knowledge-contribution/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft"
+      "status": "draft",
+      "group": "learning",
+      "capabilities": [
+        "learning"
+      ]
     },
     {
       "id": "lessons.README.md",
@@ -267,7 +351,11 @@
       "path": "knowledge/lessons/README.md",
       "kind": "lesson",
       "load": "on-demand",
-      "status": "approved"
+      "status": "approved",
+      "group": "learning",
+      "capabilities": [
+        "learning"
+      ]
     },
     {
       "id": "references.go.REFERENCE.md",
@@ -284,6 +372,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -298,6 +390,10 @@
         "architect",
         "developer",
         "reviewer"
+      ],
+      "group": "persistence",
+      "capabilities": [
+        "persistence"
       ]
     },
     {
@@ -315,6 +411,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -332,6 +432,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -349,6 +453,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture"
       ]
     },
     {
@@ -366,6 +474,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -383,6 +495,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -400,6 +516,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -417,6 +537,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "persistence",
+      "capabilities": [
+        "persistence"
       ]
     },
     {
@@ -434,6 +558,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "persistence",
+      "capabilities": [
+        "persistence"
       ]
     },
     {
@@ -451,6 +579,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -468,6 +600,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "messaging",
+      "capabilities": [
+        "messaging"
       ]
     },
     {
@@ -485,6 +621,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "messaging",
+      "capabilities": [
+        "messaging"
       ]
     },
     {
@@ -502,6 +642,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "messaging",
+      "capabilities": [
+        "messaging"
       ]
     },
     {
@@ -519,6 +663,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -536,6 +684,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -553,6 +705,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "quality",
+      "capabilities": [
+        "quality"
       ]
     },
     {
@@ -570,6 +726,10 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
     },
     {
@@ -587,7 +747,45 @@
       ],
       "languages": [
         "go"
+      ],
+      "group": "go-backend",
+      "capabilities": [
+        "go-backend"
       ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "core",
+      "title": "Core Engineering"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture & Design"
+    },
+    {
+      "id": "go-backend",
+      "title": "Go Backend"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend"
+    },
+    {
+      "id": "persistence",
+      "title": "Data & Persistence"
+    },
+    {
+      "id": "messaging",
+      "title": "Messaging & Concurrency"
+    },
+    {
+      "id": "quality",
+      "title": "Quality & Observability"
+    },
+    {
+      "id": "learning",
+      "title": "Continuous Learning"
     }
   ]
 }
