@@ -16,15 +16,20 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-KINDS = {"engineering", "lesson", "roles", "skills", "standards", "references", "guides"}
+KINDS = {"engineering", "lesson", "roles", "skills", "standards", "references", "guides", "profiles"}
 LOADS = {"bootstrap", "on-demand"}
-BOOTSTRAP_BUDGET_BYTES = 24_000  # total for entries loaded at agent start
+STATUSES = {"draft", "approved"}
+ROLES = {"architect", "developer", "lead", "reviewer"}
+LANGUAGES = {"go", "typescript"}
+BOOTSTRAP_BUDGET_BYTES = 24_000  # per role, for the entries that role loads at agent start
 ENTRY_WARN_BYTES = 3_500  # bootstrap entries above this deserve a split
+GUIDE_WARN_BYTES = 6_500  # guide chapters should stay around 6 KB
+GUIDE_MAX_BYTES = 7_500  # split a guide chapter before it grows past this
 
 # Rule prefix expected in each standard directory.
 PREFIX = {
-    "architecture": "ARC", "code-review": "REV", "database": "DB", "delivery": "DEL",
-    "general": "GEN", "go": "GO", "messaging": "MSG", "observability": "OBS",
+    "architecture": "ARC", "autonomy": "AUT", "code-review": "REV", "database": "DB",
+    "delivery": "DEL", "general": "GEN", "go": "GO", "messaging": "MSG", "observability": "OBS",
     "security": "SEC", "testing": "TST",
 }
 RULE_LINE = re.compile(r"^- ([A-Z]{2,4})-(\d{2}) (MUST|SHOULD|MAY)\b(.*)$")
@@ -140,8 +145,42 @@ def check_rules(rel: str, text: str, sources: set[str], seen: dict[str, str], re
                 if re.fullmatch(r"[A-Z]\d", token):
                     if token not in sources:
                         report.error(f"{rel}:{n}: {rule_id} cites unregistered source {token}")
+                elif DECISION_REF.fullmatch(token):
+                    continue  # decision IDs are checked against research/decisions.md in build()
                 elif not token.startswith("Local"):
                     report.error(f"{rel}:{n}: {rule_id} has unknown citation {token!r}")
+
+
+def check_applicability(rel: str, entry: dict, report: Report) -> None:
+    """Validate status, roles and languages. Absent roles means every role; absent languages means
+    language-neutral. A role definition applies only to its own role."""
+    if entry.get("status") not in STATUSES:
+        report.error(f"{rel}: status must be one of {sorted(STATUSES)}")
+    for key, allowed in (("roles", ROLES), ("languages", LANGUAGES)):
+        if key not in entry:
+            continue
+        values = entry[key]
+        if not isinstance(values, list) or not values:
+            report.error(f"{rel}: {key} must be a non-empty list when present")
+            continue
+        for v in values:
+            if v not in allowed:
+                report.error(f"{rel}: unknown {key[:-1]} {v!r}")
+    parts = rel.split("/")
+    if len(parts) == 4 and parts[1] == "roles" and entry.get("roles") != [parts[2]]:
+        report.error(f"{rel}: a role definition must declare roles [{parts[2]!r}]")
+
+
+def applies(entry: dict, role: str, languages: set[str]) -> bool:
+    if entry.get("load") != "bootstrap":
+        return False
+    if "roles" in entry and role not in entry["roles"]:
+        return False
+    return "languages" not in entry or bool(set(entry["languages"]) & languages)
+
+
+def bootstrap_bytes(entries: list[dict], role: str, languages: set[str]) -> int:
+    return sum(len(e["content"].encode("utf-8")) for e in entries if applies(e, role, languages))
 
 
 def build(root: Path = ROOT) -> tuple[dict, Report]:
@@ -180,6 +219,7 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
             report.error(f"{rel}: unknown kind {entry.get('kind')!r}")
         if entry.get("load") not in LOADS:
             report.error(f"{rel}: unknown load {entry.get('load')!r}")
+        check_applicability(rel, entry, report)
         if not path.exists():
             report.error(f"{rel}: file missing")
             continue
@@ -203,14 +243,20 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
             if ref not in decisions:
                 report.error(f"{rel}: references undefined decision {ref}")
 
-    boot = [(e["path"], len(e["content"].encode("utf-8")))
-            for e in manifest.get("entries", []) if e.get("load") == "bootstrap" and "content" in e]
-    total = sum(size for _, size in boot)
-    if total > BOOTSTRAP_BUDGET_BYTES:
-        report.error(f"bootstrap entries total {total} bytes, budget {BOOTSTRAP_BUDGET_BYTES}")
-    for rel, size in boot:
-        if size > ENTRY_WARN_BYTES:
-            report.warn(f"{rel}: {size} bytes at bootstrap; consider moving detail to references/")
+    entries = [e for e in manifest.get("entries", []) if "content" in e]
+    for role in sorted(ROLES):
+        total = bootstrap_bytes(entries, role, LANGUAGES)
+        if total > BOOTSTRAP_BUDGET_BYTES:
+            report.error(f"bootstrap entries total {total} bytes for role {role} with all languages, "
+                         f"budget {BOOTSTRAP_BUDGET_BYTES}")
+    for e in entries:
+        size = len(e["content"].encode("utf-8"))
+        if e.get("load") == "bootstrap" and size > ENTRY_WARN_BYTES:
+            report.warn(f"{e['path']}: {size} bytes at bootstrap; consider moving detail to references/")
+        if e.get("kind") == "guides" and size > GUIDE_MAX_BYTES:
+            report.error(f"{e['path']}: {size} bytes; split guide chapters above {GUIDE_MAX_BYTES}")
+        elif e.get("kind") == "guides" and size > GUIDE_WARN_BYTES:
+            report.warn(f"{e['path']}: {size} bytes; guide chapters should stay near 6 KB")
 
     check_confidentiality(root, report)
     validate_schema(root, manifest, report)
@@ -270,8 +316,10 @@ def main(argv: list[str]) -> int:
         out.parent.mkdir(exist_ok=True)
         out.write_text(render(pack), encoding="utf-8")
     boot = sum(len(e["content"].encode()) for e in pack["entries"] if e["load"] == "bootstrap")
-    print(f"ok: {len(pack['entries'])} entries, {boot} bootstrap bytes"
-          + (" (pack up to date)" if check_only else f", wrote {out.relative_to(ROOT)}"))
+    per_role = ", ".join(f"{r} {bootstrap_bytes(pack['entries'], r, {'go'})}" for r in sorted(ROLES))
+    print(f"ok: {len(pack['entries'])} entries, {boot} bootstrap bytes in all; "
+          f"per role for a Go project: {per_role}"
+          + (" (pack up to date)" if check_only else f"; wrote {out.relative_to(ROOT)}"))
     return 0
 
 

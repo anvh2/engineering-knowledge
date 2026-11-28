@@ -1,40 +1,60 @@
-# Go service guide
-A team handbook for building and changing Go backend services: gRPC and an HTTP gateway, MySQL, Redis, message consumers and batch jobs, all in one binary. The standards (`knowledge/standards/`) say *what* is required. This guide says *how we do it here*, with examples, exceptions and checklists.
 
-Status: draft, from the 2026-11-28 calibration of two production services; owner approval pending (research/decisions.md). All code is original and synthetic. Package names such as `kit/logx` or `kit/cache` stand for the shared service kit your repositories already use; map them to the real import paths.
+# Go Service Guide
 
-## How to read the tags
-| Tag | Meaning | What you do |
-| --- | --- | --- |
-| **Keep** | Established convention in the reviewed services | Follow it in new code |
-| **Adopt** | Done well in one service, missing in another | Use it in all new code; migrate old code when you touch it |
-| **Avoid** | Exists in the code today and causes defects or confusion | Do not copy it; fix it when you change that code |
-| **Decide** | Practices conflict; owner decision pending | Use the interim default given in the chapter |
+Reusable patterns for building and maintaining Go backend services with gRPC, an HTTP gateway, a relational database, Redis, message consumers, and batch jobs. Status: draft; approved decisions are recorded in research/decisions.md.
+
+The standards (`knowledge/standards/`) say what is required. This guide shows how, with owner-approved examples. The project profile (`knowledge/profiles/team-go-service/PROFILE.md`) names the tools, paths and conventions a project uses; it wins where it is more specific.
+
+## Usage
+
+- Load only the chapters relevant to the current task, plus the project profile.
+- New code follows this guide and the profile; changes to legacy code follow that code's conventions with minimal scope (GEN-06).
+- Prefer the project's generators and existing implementations over new abstractions (GEN-05).
+- Follow repository-specific requirements when they are more restrictive; resolve conflicts before implementation.
+- Treat code examples as reference patterns, not standalone implementations.
+- Use skills in `knowledge/skills/` for execution and verification workflows.
 
 ## Chapters
-1. [Layout and dependencies](01-layout.md): where code goes, package roles, dependency direction.
-2. [Entry points and configuration](02-entrypoints-config.md): `main`, CLI commands, config loading, validation, secrets.
-3. [Handlers](03-handlers.md): one file per RPC, the handler skeleton, authorization, the error contract.
-4. [Services](04-services.md): constructors, input and result types, validation, caching, module rules.
-5. [Persistence](05-persistence.md): models, state machines, the store, transactions, locks, migrations.
-6. [Errors and logging](06-errors-logging.md): the error catalog, translation, what and how to log.
-7. [Messaging, callbacks and jobs](07-async-jobs.md): consumers, third-party callbacks, reconciliation, backfills.
-8. [Concurrency](08-concurrency.md): goroutines, locks, context.
-9. [Testing](09-testing.md): unit, fakes, SQL tests, integration, golden tests, skips.
-10. [Delivery](10-delivery.md): commits, merge requests, CI, rollout, the review checklist.
-11. [Calling other services and handling files](11-external-calls.md): deadlines, retry policy, idempotency keys, no remote calls inside transactions, bounded downloads and archives.
 
-## The rules new members break most often
-1. Errors leave a handler one way: as a catalog error. Never put `err.Error()` in a response (chapters 3 and 6).
-2. Log or return an error, not both (6).
-3. Handlers stay thin: business rules and store queries live in services (3, 4).
-4. A state change is validated against the transition table, under a row lock, in the transaction that writes it (5).
-5. Every message handler must be safe to run twice (7).
-6. Never drop a message with only a log line (7).
-7. No goroutine without an owner, a stop signal and a wait (8).
-8. Tracked config holds no secrets and no `skip_*_verify: true` (2).
-9. No `t.Skip` without a reason and a ticket. Tests that touch real infrastructure sit behind a build tag (9).
-10. When you change a command, route or package, update the README and architecture document in the same change (10).
-11. Never call another service, or publish, from inside a database transaction. Every remote write has a deadline and an idempotency key (11).
-12. A cache key encodes every input that changes the result, including who is asking (4).
-13. Shared services hold no per-request state; create a per-call value instead (4).
+| Chapter | Scope |
+| --- | --- |
+| [01. Layout and Dependencies](01-layout.md) | Package structure, dependency direction, naming. |
+| [02. Entry Points and Configuration](02-entrypoints-config.md) | Lifecycle, CLI commands, configuration, validation, secrets. |
+| [03. Handlers](03-handlers.md) | Handler structure, validation, authorization, error contract. |
+| [04. Services](04-services.md) | Dependency injection, business logic, errors, caching, strategies. |
+| [05. Persistence: Models and Stores](05-persistence.md) | Models, stores, state machines, constraints. |
+| [05b. Transactions, Locks and Migrations](05b-transactions-migrations.md) | Transactions, locks, processing records, migrations. |
+| [06. Errors and Logging](06-errors-logging.md) | Error catalog, where errors are translated and logged, interceptors. |
+| [07. Messaging and Callbacks](07-async-jobs.md) | Outbox, consumers, third-party callbacks. |
+| [07b. Reconciliation and Batch Jobs](07b-reconciliation-jobs.md) | Reconciliation, backfills, job flags. |
+| [08. Concurrency](08-concurrency.md) | Context, goroutine lifecycle, locks, shared state. |
+| [09. Testing](09-testing.md) | Required coverage, unit tests, skips, commands. |
+| [09b. Test Doubles, Integration and E2E](09b-test-doubles-integration.md) | Generated mocks, SQL shape, integration, golden and E2E tests. |
+| [10. Delivery](10-delivery.md) | Pull requests, CI, documentation, rollout. |
+| [11. External Services](11-external-calls.md) | Client policies, idempotency, side effects, transaction propagation. |
+| [11b. HTTP Clients and Files](11b-http-files.md) | HTTP clients, downloads, archives, temporary files. |
+
+## Rules This Guide Applies Most
+
+| Area | Rules |
+| --- | --- |
+| Architecture | Thin handlers, direct single store calls allowed (ARC-08); project error contract, no internal text (ARC-09); single writer (ARC-07) |
+| Errors and logging | Log once at origin or translation (GO-11); translate in services (GO-13); flat `if` checks (GO-18); identifiers only (OBS-04) |
+| Data | One transaction per invariant (DB-02); lock then validate (DB-03); idempotency (DB-05); no remote writes in transactions (DB-10); configurable pools (DB-07); unique, CI-validated migrations (DB-11) |
+| Messaging | Outbox (MSG-02); idempotent consumers (MSG-03); retries and dead letters (MSG-04); lifecycle (MSG-05); shared consumer (MSG-08) |
+| Concurrency | Owned goroutines, none fire-and-forget on request paths (GO-06); caller context (GO-05); no per-request state in shared objects (GO-16) |
+| Security | Authorization (SEC-02); secrets and personal data (SEC-05, SEC-10, SEC-11); TLS (SEC-06); callbacks (SEC-07); bounded input (SEC-09); security lint (SEC-12) |
+| Testing and delivery | Generated mocks (TST-08); stdlib or Testify (TST-10); build-tagged integration (TST-06); race by default (TST-12); evidence (TST-04, DEL-03); govulncheck and secret scan (DEL-06) |
+
+## Code Style
+
+- Follow `gofmt` and the repository's golangci-lint configuration.
+- Prefer clear, idiomatic, and concise Go code.
+- Keep function signatures, method calls, and logger initialization on single lines when readable.
+- Use multiline formatting when required for readability or by the formatter.
+- Group related variable declarations in `var ()` blocks (GO-17).
+- Avoid unnecessary blank lines, comments, and intermediate variables.
+- Use early returns to reduce nesting.
+- Use descriptive names that express business intent.
+- Avoid redundant wrappers, generic frameworks, and premature abstractions.
+- Never manually modify generated code.

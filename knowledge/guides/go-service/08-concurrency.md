@@ -1,47 +1,86 @@
 # 8. Concurrency
 
-## Context (Keep, GO-05)
-- `ctx` is the first parameter of anything that does I/O.
-- Request work uses the request context. Message work uses the consumer session's context. Jobs use the context created in the command.
-- `context.Background()` belongs in `main`, tests and job roots only. Each of the roughly 70 production uses in one service today needs a reason or a fix.
-- Use `context.WithoutCancel(ctx)` only for work that must finish after the caller goes away, with a comment. Examples: recording the outcome of a provider call that was already sent; releasing a lock in a deferred call.
+## Context (GO-05)
 
-## Goroutines (Adopt, GO-06)
-Before writing `go`, answer three questions: who owns it, what stops it, and who waits for it.
-- **Fan-out with a result**: `errgroup.WithContext` with `SetLimit(n)`. The first error cancels the rest.
-- **Worker pool over a list**: the same errgroup, or a fixed pool reading a closed channel with a `sync.WaitGroup`. Size the pool from config, not a literal 20.
-- **Long-running loop**: `Start` derives a cancellable context and starts the loop; `Close` cancels and waits on a `done` channel.
-- **Avoid**: a goroutine that makes one RPC and sends the result on an unbuffered channel the caller reads at once. Call the function directly.
-- **Avoid**: worker pools inside handlers. Move them to a service, or to an async job if the work outlives the request.
+- Accept `context.Context` as the first parameter of operations that perform I/O.
+- Propagate the caller's context through handlers, services, stores, and external clients.
+- Use the request context for requests, the consumer session context for messages, and the command context for jobs.
+- Use `context.Background()` only at application roots and in tests; never replace an existing context with it.
+- Never store request contexts in long-lived structs.
+- Always release derived contexts through their cancellation functions.
+- Use `context.WithoutCancel` only for operations that must complete independently of caller cancellation; bound them with a timeout and document why.
 
-## Locks (Keep, with limits; DB-09; D-14)
-Three kinds of lock are in use:
+```go
+defer func() {
+    ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), lockReleaseTimeout)
+    defer cancel()
 
-| Lock | Used for | Safe because |
-| --- | --- | --- |
-| Row lock (`SELECT ... FOR UPDATE`) in a transaction | state transitions (orders, transactions, aggregate rows) | the database releases it at commit; correctness lives here |
-| Redis lease (`TryLease`, no wait) | "only one refresh of this scope at a time"; busy means redeliver | the write is re-checked under the row lock |
-| Redis per-user mutex with a TTL (`Obtain`, about 5 minutes) | serializing one user's start, submit and end calls | **only while the call finishes inside the TTL**; nothing re-checks it at the database |
+    if err := lease.Release(ctx); err != nil {
+        logger.Error(err, "lock release failed")
+    }
+}()
+```
 
-Rules:
-- Correctness relies on the database: a row lock or a conditional update. A Redis lock alone is advisory.
-- Release locks with `context.WithoutCancel(ctx)` in the defer. A cancelled request context must not leave a lock until its TTL expires.
-- A lock that cannot be obtained is a retryable outcome (`ErrBusy`, or "retry shortly"). It is not a bad request.
-- Bound work under a lease with `context.WithTimeout` shorter than the lease TTL, as the aggregate builder does.
-- Keep lock scopes and TTLs as named constants next to the code that takes them.
+## Goroutines (GO-06)
 
-## Business state in Redis (Decide D-16)
-Redis is a cache and a lock service. When a counter in Redis changes what the user is awarded (answer streaks that grant bonus points), then:
-- an eviction, flush or failover silently changes results;
-- an increment made before the database commit is not rolled back when the commit fails, so a retried submission counts twice.
+```go
+group, ctx := errgroup.WithContext(ctx)
+group.SetLimit(s.cfg.Concurrency)
 
-Interim default: increment such counters only after the database commit, give them a TTL, and document that loss is acceptable. If loss is not acceptable, derive the value from the persisted answers instead.
+for _, id := range ids {
+    group.Go(func() error {
+        return s.processOne(ctx, id)
+    })
+}
 
-## Shared state (Keep)
-- Protect maps and counters shared by goroutines with a mutex, or use `atomic` types. Run `go test -race` on every package that starts goroutines.
-- Never copy a struct that contains a `sync.Mutex`. Pass pointers.
+if err := group.Wait(); err != nil {
+    return err
+}
+```
 
-## Checklist
-- [ ] Every `go` has an owner, a stop signal and a wait.
-- [ ] No `context.Background()` in request or message paths.
-- [ ] Every lock has a named scope and TTL, is released with a non-cancelled context, and is backed by a database check where correctness matters.
+- Define an owner, cancellation mechanism, and completion mechanism for every goroutine.
+- Use `errgroup.WithContext` for concurrent operations that return errors, and `SetLimit` to bound them; use the derived context in every worker.
+- Configure and validate worker limits through configuration or job parameters.
+- Use `sync.WaitGroup` when error propagation is unnecessary; fixed worker pools only for continuous consumption.
+- Handle and propagate errors returned by `Wait`; never drop worker errors silently.
+- Never start a goroutine for an operation that is awaited immediately.
+- Never start fire-and-forget goroutines on request paths; work that outlives the request goes to a managed job or consumer.
+- Keep concurrency orchestration inside services, consumers, and jobs rather than handlers.
+
+## Background Workers
+
+- Derive worker contexts from the application lifecycle context; start loops through explicit lifecycle methods.
+- Cancel and wait for all owned goroutines during shutdown; make shutdown idempotent and prevent duplicate starts.
+- Make retry delays and channel operations interruptible through context cancellation; never use a bare `time.Sleep` in a retry loop.
+- Stop tickers and release owned resources; never implement `Close` without stopping what the component owns.
+
+## Locks (DB-09, D-14)
+
+| Lock | Purpose |
+| --- | --- |
+| Database row lock | Protect transactional state changes. |
+| Conditional database update | Enforce atomic state or version transitions. |
+| Redis lease | Reduce contention across processes. |
+| `sync.Mutex` | Protect shared in-process state. |
+
+- Enforce business consistency through database constraints, row locks, or conditional updates; Redis locks only reduce contention.
+- Follow consistent database lock ordering; define lock scopes and TTLs explicitly with named constants or configuration; centralize key formats.
+- Treat lock contention as retryable, never as an invalid client request.
+- Bound work under a lease with a timeout shorter than its TTL; revalidate database state before protected mutations.
+- Use ownership tokens; never release a lock owned by another process.
+- Release locks with a bounded, non-cancelled context, and handle release errors.
+
+## Business State in Redis (D-16)
+
+- Use Redis for caching, temporary coordination, and advisory locking; keep authoritative state in persistent storage.
+- Never let Redis-only counters decide financial outcomes, rewards, entitlements, or critical transitions; derive them from persisted records or maintain them transactionally.
+- Update derived cache values only after successful commits; make updates idempotent or invalidate keys.
+- Define TTLs for temporary data; ensure eviction or failover cannot corrupt authoritative state; document acceptable loss.
+
+## Shared State
+
+- Prefer immutable data and request-scoped state.
+- Protect shared mutable maps and structs with `sync.Mutex` or `sync.RWMutex`; use atomics for independent counters and flags, a mutex for multi-field invariants.
+- Never copy structs containing mutexes or atomics after first use; use pointer receivers for them.
+- Keep critical sections short; avoid network calls and slow I/O while holding in-process mutexes.
+- Do not introduce mutable package-level state; run race detection for packages that use concurrency (TST-12).

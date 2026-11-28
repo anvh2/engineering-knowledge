@@ -1,122 +1,96 @@
-# 11. Calling other services and handling files
+# 11. External Services and Side Effects
 
-## The shared gRPC client: know its defaults (Decide D-15)
-Every downstream client is built by the kit's `NewConnection(cfg)`. As vendored at the calibration revision, it:
-- retries up to 3 times with a fixed 100 ms linear backoff and no jitter;
-- retries on `NotFound`, `Aborted`, `Internal` and `ResourceExhausted`, but **not** on `Unavailable`;
-- sets no default deadline, so a call waits as long as the caller's context allows;
-- disables certificate verification whenever TLS is turned on;
-- applies the same policy to every method, reads and writes alike.
+HTTP clients, downloads, archives and temporary files: chapter 11b.
 
-Consequences:
-- A write that fails with `Internal` *after* the server applied it is sent again. Without an idempotency key, the effect happens twice: a reward consumed twice, an event published twice.
-- Retrying `NotFound` adds latency and fixes nothing.
-- The one code that means "not sent, safe to retry" (`Unavailable`) is not retried.
+## gRPC Clients (GO-15, D-15)
 
-Until D-15 changes the kit, do this in services (**Adopt**):
+- Build connections with the project's connection factory (profile) once at startup; close them at shutdown; inject clients through constructors.
+- Centralize timeout, retry, tracing, and metrics policies in client interceptors configured from application configuration.
+- Define retry policies per RPC method or operation category; disable retries for unclassified and state-changing methods.
+- Retry read-only operations only on documented transient failures, with bounded exponential backoff and jitter; never retry `NotFound`.
+- Keep all attempts within the original deadline; preserve caller cancellation and shorter deadlines.
+- Enable TLS certificate verification (SEC-06).
+- Keep business idempotency and reconciliation in the service layer; never duplicate interceptor policies at call sites, and override defaults only when an operation requires it.
+- Never assume a transport error proves that a remote operation was not executed.
+
+### Read Operations
+
 ```go
-// reads: bounded and retried on transient codes only
-ctx, cancel := context.WithTimeout(ctx, s.cfg.Downstream.ReadTimeout) // e.g. 2s, from config
-defer cancel()
-resp, err := s.catalog.GetCourse(ctx, req,
-    grpc_retry.WithCodes(codes.Unavailable, codes.ResourceExhausted),
-    grpc_retry.WithBackoff(grpc_retry.BackoffExponentialWithJitter(100*time.Millisecond, 0.2)))
-
-// writes: bounded, never retried by the transport; the caller decides
-ctx, cancel = context.WithTimeout(ctx, s.cfg.Downstream.WriteTimeout)
-defer cancel()
-_, err = s.rewards.ApplyReward(ctx, &rewardpb.ApplyRewardRequest{
-    RewardUserId:   id,
-    IdempotencyKey: fmt.Sprintf("attempt:%d:reward:%d", attemptID, id), // needs server support
-}, grpc_retry.Disable())
+resp, err := s.catalog.GetCourse(ctx, req)
+if err != nil {
+    logger.Error(err, "Catalog.GetCourse")
+    return nil, err
+}
 ```
-If the downstream API has no idempotency key, treat every write error as **ambiguous** (chapter 6) and reconcile; never retry blindly.
 
-## Never call out from inside a database transaction (Adopt, DB-10)
-**Avoid**: today, reward consumption calls the reward service inside `WithTransaction`.
+### Write Operations
+
 ```go
-err := s.store.WithTransaction(ctx, func(tx store.Store) error {
-    if err := tx.RewardUsages().Create(ctx, usage); err != nil {
-        return err
-    }
-    _, err := s.rewards.ApplyReward(ctx, req) // remote side effect inside the tx
-    return err                                // commit may still fail after the remote applied
-})
+req := &rewardpb.ApplyRewardRequest{
+    RewardUserId:   rewardUserID,
+    IdempotencyKey: usage.IdempotencyKey,
+}
+
+resp, err := s.rewards.ApplyReward(ctx, req)
+if err != nil {
+    logger.Error(err, "Rewards.ApplyReward")
+    return nil, err
+}
 ```
-This breaks in both directions:
-- The remote call succeeds and the commit fails: the turn is consumed and there is no local record.
-- The remote call fails after applying: the local row rolls back and the remote change stays.
 
-The transaction also holds a connection and row locks for the duration of a network call.
+- The service that makes an external call logs its failure once there (GO-11); adapters in `internal/external/` return errors with context and do not log.
+- Generate idempotency keys from stable business operation identifiers and persist them before executing the mutation.
+- Reuse the same key across retries and reconciliation; never generate a new key for the same logical operation.
+- Verify that the downstream service enforces idempotency.
+- Classify mutation outcomes per chapter 6; reconcile ambiguous outcomes before creating independent attempts.
 
-**Do**: record intent, call outside the transaction, record the outcome, reconcile the gap.
+## External Side Effects (DB-10)
+
+- Never execute external network calls or publish messages inside database transactions.
+- Persist operation intent, protected by a uniqueness constraint, and commit it before executing the operation.
+- Persist confirmed outcomes through explicit state transitions; keep pending state when the outcome is ambiguous.
+- Reconcile unresolved operations through managed jobs (chapter 7b); make execution and outcome recording safe to retry.
+- Use claim ownership and database constraints to prevent conflicting processing; use a transactional outbox for events.
+
 ```go
-// 1. intent, in the business transaction
-usage := &model.RewardUsage{AttemptID: attemptID, RewardUserID: id, Status: model.UsagePending}
+usage := &models.RewardUsage{
+    AttemptID:      attemptID,
+    RewardUserID:   rewardUserID,
+    IdempotencyKey: idempotencyKey,
+    Status:         models.UsagePending,
+}
+
 err := s.store.WithTransaction(ctx, func(tx store.Store) error {
     if err := tx.Attempts().Create(ctx, attempt); err != nil {
         return err
     }
-    return tx.RewardUsages().Create(ctx, usage) // unique (attempt_id, reward_user_id)
+    return tx.RewardUsages().Create(ctx, usage)
 })
-// 2. side effect, outside, with an idempotency key derived from the usage
-_, callErr := s.rewards.ApplyReward(ctx, applyRequest(usage))
-// 3. outcome
-switch {
-case callErr == nil:
-    s.markUsage(ctx, usage, model.UsageApplied)
-case isRejected(callErr):
-    s.markUsage(ctx, usage, model.UsageFailed)
-default:
-    // ambiguous: leave PENDING; the reconciliation job asks the reward service
+if err != nil {
+    logger.Error(err, "Store.WithTransaction")
+    return err
 }
+
+return s.applyReward(ctx, usage)
 ```
-The same applies to publishing messages: write an outbox row in the transaction and let CDC publish it (chapter 7).
 
-## Nested transactions by accident (Avoid)
-A function that receives a transaction store must pass `tx` down. It must not call a service method that opens its own transaction on `s.store`. Today, a reward helper called inside an attempt transaction opens a second, independent transaction:
-- the request holds two pool connections at once;
-- the two writes commit separately, so they are not atomic.
+The operation must remain recoverable if the process terminates after committing the intent, sending the request, or receiving the response.
 
-**Keep** the pattern the attempt service uses for `End(ctx, st store.Store, ...)`: methods that take part in a caller's transaction accept the store as a parameter.
+## Transaction Propagation
 
-## HTTP clients and downloads (Adopt, SEC-09)
-**Avoid** `http.Get(url)`. It uses the default client, which has no timeout. **Keep** the payment provider client as the model: a timeout from config, `http.NewRequestWithContext`, and the response read through `io.LimitReader` with a 1 MB cap. Use one client per purpose with explicit limits:
+- Follow the transaction ownership rules in chapter 5b; pass transaction-scoped stores explicitly to participating methods.
+- Use the supplied transaction store for every participating operation; never use the root store or open an independent transaction inside the flow.
+- Helpers that run inside a transaction return errors to the transaction owner, which logs once (GO-11); keep them free of external side effects.
+
 ```go
-var downloadClient = &http.Client{Timeout: 2 * time.Minute}
-
-func download(ctx context.Context, url string, maxBytes int64, dst io.Writer) error {
-    req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+func (s *Service) EndAttempt(ctx context.Context, tx store.Store, attemptID uint64) error {
+    attempt, err := tx.Attempts().FindByIDForUpdate(ctx, attemptID)
     if err != nil {
         return err
     }
-    resp, err := downloadClient.Do(req)
-    if err != nil {
-        return fmt.Errorf("download: %w", err)
+    if err := attempt.Transit(models.AttemptEnded); err != nil {
+        return err
     }
-    defer resp.Body.Close()
-    if resp.StatusCode != http.StatusOK {
-        return fmt.Errorf("download: status %s", resp.Status)
-    }
-    n, err := io.Copy(dst, io.LimitReader(resp.Body, maxBytes+1))
-    if err != nil {
-        return fmt.Errorf("download: %w", err)
-    }
-    if n > maxBytes {
-        return fmt.Errorf("download: larger than %d bytes", maxBytes)
-    }
-    return nil
+    return tx.Attempts().UpdateStatus(ctx, attempt.ID, attempt.Status)
 }
 ```
-Archives are untrusted input even when they come from our own storage, because a user uploaded them:
-- **Keep** the zip-slip check: the joined path must stay under the destination directory.
-- **Adopt** limits on entry count, per-entry size and total uncompressed size, checked while copying with `io.LimitReader`, not by trusting the header.
-- **Adopt** cleanup of the directory you created. If the helper returns a subdirectory, the caller must still remove the parent temporary directory. One helper today returns the single root folder, so the `unzip_*` parent is left behind on every import.
-- Write files with fixed permissions (`0o644`, `0o755`), not the mode stored in the archive.
-
-## Checklist
-- [ ] Every outbound call has a deadline from config.
-- [ ] Reads retry only on `Unavailable` and `ResourceExhausted`, with jitter. Writes are not retried by the transport.
-- [ ] Every remote write carries an idempotency key, or its errors are treated as ambiguous and reconciled.
-- [ ] No remote call or publish inside a database transaction.
-- [ ] Downloads and archives are bounded and cleaned up.

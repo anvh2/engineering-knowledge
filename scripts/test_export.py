@@ -1,5 +1,6 @@
 """Tests for scripts/export.py. Run: python3 -m unittest discover -s scripts -p 'test_*.py'"""
 
+import json
 import shutil
 import sys
 import tempfile
@@ -106,6 +107,59 @@ class ExportTest(unittest.TestCase):
         manifest = (self.tmp / "manifest.json").read_text().replace('"on-demand"', '"lazy"', 1)
         (self.tmp / "manifest.json").write_text(manifest)
         self.assertError("unknown load")
+
+    def edit_manifest(self, path: str, **fields) -> None:
+        manifest = json.loads((self.tmp / "manifest.json").read_text())
+        for entry in manifest["entries"]:
+            if entry["path"] == path:
+                entry.update(fields)
+                for key, value in fields.items():
+                    if value is None:
+                        del entry[key]
+        (self.tmp / "manifest.json").write_text(json.dumps(manifest))
+
+    def test_unknown_role(self) -> None:
+        self.edit_manifest("knowledge/standards/go/STANDARD.md", roles=["tester"])
+        self.assertError("unknown role 'tester'")
+
+    def test_unknown_language(self) -> None:
+        self.edit_manifest("knowledge/standards/go/STANDARD.md", languages=["cobol"])
+        self.assertError("unknown language 'cobol'")
+
+    def test_missing_status(self) -> None:
+        self.edit_manifest("knowledge/standards/go/STANDARD.md", status=None)
+        self.assertError("status must be one of")
+
+    def test_role_definition_applies_to_its_role(self) -> None:
+        self.edit_manifest("knowledge/roles/lead/ROLE.md", roles=["developer"])
+        self.assertError("a role definition must declare roles ['lead']")
+
+    def test_budget_is_per_role(self) -> None:
+        # Text added to a standard that only reviewers bootstrap must count for reviewers only.
+        self.append("knowledge/standards/code-review/STANDARD.md", "\n" + "x" * 2_000 + "\n")
+        entries = [e for e in export.build(self.tmp)[0]["entries"] if "content" in e]
+        self.assertGreater(export.bootstrap_bytes(entries, "reviewer", {"go"}),
+                           export.bootstrap_bytes(entries, "developer", {"go"}))
+        self.assertLess(export.bootstrap_bytes(entries, "lead", {"go"}), 12_000)
+
+    def test_language_scoped_entry_skipped_for_other_languages(self) -> None:
+        entries = [e for e in export.build(self.tmp)[0]["entries"] if "content" in e]
+        go_only = export.bootstrap_bytes(entries, "developer", {"go"})
+        both = export.bootstrap_bytes(entries, "developer", {"go", "typescript"})
+        self.assertLess(go_only, both)
+
+    def test_guide_chapter_size_limit(self) -> None:
+        self.append("knowledge/guides/go-service/02-entrypoints-config.md", "\n" + "x" * export.GUIDE_MAX_BYTES + "\n")
+        self.assertError("split guide chapters above")
+
+    def test_decision_citation_must_exist(self) -> None:
+        self.append("knowledge/standards/go/STANDARD.md", "\n- GO-97 SHOULD cite a decision. [Local approved policy D-29, D-98]\n")
+        self.assertError("undefined decision D-98")
+
+    def test_profile_kind_is_accepted(self) -> None:
+        manifest = json.loads((self.tmp / "manifest.json").read_text())
+        self.assertIn("profiles", {e["kind"] for e in manifest["entries"]})
+        self.assertEqual(self.errors(), [])
 
     def test_committed_pack_is_current(self) -> None:
         pack, report = export.build(REPO)

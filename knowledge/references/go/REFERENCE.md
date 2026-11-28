@@ -23,19 +23,25 @@ Exception candidate (D-02): a persistence boundary such as `Store` with `WithTra
 
 Check: `grep -rn "^type .* interface" internal/` and confirm each interface has more than one implementation or a consumer that substitutes it in tests.
 
-## GO-04 and GO-11 errors
-Do: return wrapped errors from inner layers and log once where the error stops travelling.
+## GO-04, GO-11 and GO-13 errors (D-09, D-19)
+Do: log once where the error originates (the store, external or parsing call this function made) or where you translate it; callers return or map it without logging.
 ```go
 func (s *Settler) Settle(ctx context.Context, id string) error {
+    logger := log.WithTracingContextValues(s.log, ctx).WithName("Settler.Settle")
+
     inv, err := s.repo.Invoice(ctx, id)
+    if errors.Is(err, store.ErrNotFound) {
+        return ErrInvoiceNotFound
+    }
     if err != nil {
-        return fmt.Errorf("load invoice %s: %w", id, err)
+        logger.Error(err, "Repo.Invoice")
+        return ErrInternal
     }
     ...
 }
 
-// at the RPC boundary, once
-func errorInterceptor(log logr.Logger) grpc.UnaryServerInterceptor {
+// at the RPC boundary: map catalog errors to transport codes
+func ErrorInterceptor(log logr.Logger) grpc.UnaryServerInterceptor {
     return func(ctx context.Context, req any, info *grpc.UnaryServerInfo, h grpc.UnaryHandler) (any, error) {
         resp, err := h(ctx, req)
         if err == nil {
@@ -45,16 +51,17 @@ func errorInterceptor(log logr.Logger) grpc.UnaryServerInterceptor {
         if errors.As(err, &pub) {
             return nil, pub
         }
+        // Reached only when a service returned an untranslated error (GO-13); the service did not log it.
         log.Error(err, "unhandled error", "method", info.FullMethod)
         return nil, ErrInternal
     }
 }
 ```
-Avoid: `logger.Error(err, "...")` followed by `return err` in the repository, service and handler for the same failure; wrapping the same error twice with an identical prefix; passing a nil error to `logger.Error`.
+Avoid: logging the same failure in the store, the service and the handler; logging an error a callee already logged; wrapping the same error twice with an identical prefix; passing a nil error to `logger.Error`; choosing log messages or levels with `switch` (GO-18).
 
 Exception: a background loop with no caller logs and continues; that is handling the error once.
 
-Check: errcheck clean (`golangci-lint run` with errcheck enabled); review each `log.Error` and confirm the function does not also return the error.
+Check: errcheck clean (`golangci-lint run` with errcheck enabled); for each `logger.Error`, confirm the error came from a call made in that function and that no caller logs it again.
 
 ## GO-05 context
 - Derive from the request, the server, or the consumer session (`session.Context()` for a Kafka consumer group handler).
@@ -98,7 +105,7 @@ Do: `func main() { if err := run(os.Args); err != nil { fmt.Fprintln(os.Stderr, 
 Exception: registries populated once in `init` from constant data (for example a driver dialer) are acceptable when documented and never mutated afterwards.
 
 ## GO-13 error boundary
-- One place maps errors to public codes. Domain packages return typed or sentinel errors; they do not import transport status packages.
+- Services translate errors to catalog errors (D-19); one interceptor maps catalog errors to transport codes. Models and stores return typed or sentinel errors and do not import the catalog or transport packages.
 - Recovery interceptor first in the chain, so a panic in any other interceptor is also recovered.
 - Map "not owned" to not-found for object-level authorization (SEC-02).
 

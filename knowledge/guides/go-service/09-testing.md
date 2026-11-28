@@ -1,83 +1,127 @@
-# 9. Testing
+# 9. Testing: Coverage, Unit Tests and Verification
 
-## What must have tests (Adopt, TST-07)
-- State machines: every allowed and forbidden transition.
-- Money, scoring and grading calculations: boundary values (zero, maximum, rounding).
-- Authorization: allowed caller, foreign caller, empty grant (fail closed).
-- Idempotency: the same input twice gives one row; the same key with different data gives a conflict.
-- Verification of external results: every mismatch case (reference, account, amount, currency).
-- Every bug fix: a test that fails before the fix. A one-character filter change (`==` to `!=`) in a "fix" commit, with no test, is how a selection bug ships.
-- Every strategy in a registry: one table per type for evaluate and retry policy. Nine question-type strategies and the score calculation currently have no tests.
-- Config lookups that feed calculations: a missing entry must be an error or an explicit default with a test. **Avoid** reading a multiplier map by retry count, where a count beyond the configured keys silently yields 0 points.
-- Cache behaviour for scoped data: two callers with different entitlements must not see each other's results.
+Test doubles, SQL shape, integration, golden and E2E tests: chapter 9b.
 
-A service that moves money and has no tests at all is the largest gap found in this calibration. Start with its pure functions: the transition tables and result verification need no database.
+## Required Test Coverage (TST-07)
 
-## Shape code for testing (Keep)
-The best-tested service splits each decision into a pure function and a thin method that loads data and writes results. For example: how many tests the attended topics have earned, which sequences to grant, and the order of attended topics with a deterministic tie-break. The pure functions get table tests without fakes; the thin method gets one test with a fake store. Copy this split whenever logic and I/O meet.
+- Test every allowed and forbidden state transition.
+- Test monetary, scoring, and grading calculations, including zero values, limits, and rounding.
+- Test authorization with permitted callers, unauthorized callers, and missing permissions; update the permission tests in the same change as the rule (SEC-03).
+- Test idempotency with repeated requests and conflicting payloads using the same key.
+- Test external result verification, including reference, account, amount, and currency mismatches.
+- Add regression tests for every bug fix.
+- Test every registered strategy and its evaluation and retry policies.
+- Test missing configuration entries and explicit default values.
+- Test cache isolation between callers with different permissions.
+- Test transaction rollback, concurrent mutations, and database uniqueness constraints.
+- Test duplicate message delivery, retry behavior, and processing claim ownership.
+- Test that error-code numbers and keys are unique (TST-14).
+- Prioritize business-critical behavior over coverage percentages.
 
-## Unit test style (Keep)
-- Standard library `testing` only. The reviewed repositories use no assertion library; keep it that way unless D-03 changes it.
-- Table tests with `t.Run` and descriptive case names:
+## Testable Design
+
+- Separate business decisions from I/O; extract deterministic rules into pure functions.
+- Keep orchestration methods focused on loading data, invoking domain logic, and persisting results.
+- Inject dependencies through constructors and a clock when behavior depends on time.
+- Keep tests independent of execution order; test observable behavior, not implementation details.
+- Avoid production abstractions introduced solely to satisfy tests.
+
+## Unit Tests (TST-09, TST-10)
+
+Prefer the standard library `testing` package; Testify is allowed, one style per file.
 
 ```go
 func TestEnrollmentTransit(t *testing.T) {
-    cases := []struct {
-        from, to model.EnrollmentStatus
-        ok       bool
+    tests := []struct {
+        name    string
+        from    models.EnrollmentStatus
+        to      models.EnrollmentStatus
+        wantErr error
     }{
-        {model.EnrollmentPending, model.EnrollmentActive, true},
-        {model.EnrollmentActive, model.EnrollmentPending, false},
-        {model.EnrollmentEnded, model.EnrollmentActive, false},
+        {
+            name: "pending to active",
+            from: models.EnrollmentPending,
+            to:   models.EnrollmentActive,
+        },
+        {
+            name:    "active to pending",
+            from:    models.EnrollmentActive,
+            to:      models.EnrollmentPending,
+            wantErr: models.ErrInvalidEnrollmentTransition,
+        },
+        {
+            name:    "ended to active",
+            from:    models.EnrollmentEnded,
+            to:      models.EnrollmentActive,
+            wantErr: models.ErrInvalidEnrollmentTransition,
+        },
     }
-    for _, c := range cases {
-        t.Run(fmt.Sprintf("%s->%s", c.from, c.to), func(t *testing.T) {
-            e := &model.Enrollment{Status: c.from}
-            err := e.Transit(c.to)
-            if (err == nil) != c.ok {
-                t.Fatalf("Transit(%s -> %s) error = %v, want ok=%v", c.from, c.to, err, c.ok)
+
+    for _, tt := range tests {
+        t.Run(tt.name, func(t *testing.T) {
+            enrollment := &models.Enrollment{Status: tt.from}
+
+            err := enrollment.Transit(tt.to)
+            if !errors.Is(err, tt.wantErr) {
+                t.Fatalf("Transit() error = %v, want %v", err, tt.wantErr)
+            }
+
+            want := tt.to
+            if tt.wantErr != nil {
+                want = tt.from
+            }
+
+            if enrollment.Status != want {
+                t.Errorf("Status = %s, want %s", enrollment.Status, want)
             }
         })
     }
 }
 ```
-- Failure messages state got and want. Helpers call `t.Helper()` and fail fast with the setup step that failed (TST-09).
-- Use an injected `clock` instead of `time.Now()` when behaviour depends on time.
 
-## Test doubles (Keep; D-03)
-- Hand-written fakes at consumer interfaces are the convention: an in-memory lock with an `expire()` method, a repository that returns deep copies the way a database reload would. They test semantics that mocks cannot (lease loss, concurrent writers, copy-on-read).
-- Generated mocks exist for the wide store interface but no test uses them. Do not add mockgen-based tests without D-03; delete unused generated mocks.
+- Place unit tests alongside the code under test using `*_test.go`.
+- Use table-driven tests with descriptive case names, named fields, and `t.Run`.
+- Use `errors.Is` and `errors.As` for error assertions.
+- Verify returned results and resulting state; verify rejected operations leave state unchanged.
+- Include actual and expected values in failure messages.
+- Use `t.Fatal`/`t.Fatalf` when later assertions depend on success, `t.Error`/`t.Errorf` for independent ones.
+- Call `t.Helper()` in helpers; use `t.Cleanup()`, `t.TempDir()` and `t.Setenv()`.
+- Use `t.Parallel()` only when tests have isolated state and resources.
+- Keep unit tests deterministic and free of external infrastructure; never use real-time sleeps to synchronize.
 
-## SQL shape tests (Keep)
-To check the SQL that the ORM builds without a database, open GORM in dry-run mode with a recording logger and assert on the statements. This is useful for column lists, locking clauses and `WHERE` conditions on custom queries.
+## Skipped Tests (TST-05)
 
-## Integration tests (Keep, TST-06)
-- Live in `test/` with `//go:build integration` on every file, plus an untagged `doc.go` so the package stays lintable.
-- Run with `go test -tags integration ./test/...` against a database you may write to. Say in the file's comment what it writes.
-- Never connect to a database from an untagged test. **Avoid** `config.Load()` plus `AutoMigrate` in unit-test files, even behind `t.Skip()`.
-
-## Golden tests (Keep)
-Out-of-band scripts capture API responses for fixed test accounts and diff them against committed golden files:
-- Read-only by default; `--update` rewrites the goldens; `--with-write` opts in to steps that create data.
-- Capture output goes to an ignored `latest/` directory. Only accepted goldens are committed.
-- Golden fixtures and scripts must not contain credentials. Personal identifiers belong only to dedicated test accounts.
-
-## Skips (Adopt, TST-05)
 ```go
-t.Skip("flaky on CI clock skew; ISSUE-1234 (owner: @team-learning)")
+t.Skip("CI clock skew; ISSUE-1234 (owner: @team-learning)")
 ```
-- No bare `t.Skip()`. The reason names a ticket and an owner.
-- Skipping tests "to unblock the release pipeline" needs explicit approval and a follow-up ticket. One such commit skipped five tests, including tests in the authorization and crypto packages, and they are still skipped.
-- Review skips monthly: `grep -rn 't.Skip' --include='*_test.go' .`
 
-## Commands
+- Every skip states a reason and a tracking issue; temporarily disabled tests also name an owner.
+- Require explicit approval before disabling tests to unblock CI or releases.
+- Never silently disable security, authorization, or business-critical tests.
+- Remove temporary skips when the issue is resolved and review them regularly.
+- Distinguish temporary skips from intentional environment-specific skips.
+
+## Commands (TST-11, TST-12)
+
+Use existing Makefile targets and repository-defined CI commands first. Otherwise:
+
 ```sh
-go build ./... && go vet ./...
-go test -race $(go list ./... | grep -v '/test$')   # unit tests, hermetic
-go test -tags integration ./test/...                # writes to the configured database
+go build ./...
+go vet ./...
+go test -race ./...
+go test -race -tags integration ./tests/...
+golangci-lint run
 ```
 
-## Checklist
-- [ ] New behaviour and every bug fix have a test.
-- [ ] Race detector passes on packages with goroutines.
-- [ ] No new skip without a ticket; no untagged infrastructure test.
+Regenerate mocks when dependency interfaces change:
+
+```sh
+go generate ./...
+```
+
+- Use the Go, mock generator, and golangci-lint versions defined by the repository.
+- Run build, lint and unit tests (with `-race`, the default command) proactively; run affected packages while developing and the full suite before submitting.
+- Run integration tests when persistence or infrastructure behavior changes, and E2E tests in local or authorized QA environments (chapter 9b).
+- Verify generated mocks after changing dependency interfaces.
+- Report commands and actual results; report failed, skipped, and blocked steps explicitly (TST-04).
+- Do not weaken tests or lint configuration to make CI pass.

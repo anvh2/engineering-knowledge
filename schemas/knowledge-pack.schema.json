@@ -36,6 +36,8 @@
           "id",
           "path",
           "kind",
+          "load",
+          "status",
           "content",
           "sha256"
         ],
@@ -54,7 +56,8 @@
               "skills",
               "standards",
               "references",
-              "guides"
+              "guides",
+              "profiles"
             ]
           },
           "content": {
@@ -70,6 +73,35 @@
               "on-demand"
             ],
             "description": "bootstrap entries are loaded at agent start; on-demand entries only when relevant"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "approved"
+            ],
+            "description": "approval state of this entry; draft entries await owner promotion"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "architect",
+                "developer",
+                "lead",
+                "reviewer"
+              ]
+            },
+            "description": "roles this entry applies to; absent means every role"
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "go",
+                "typescript"
+              ]
+            },
+            "description": "project languages this entry applies to; absent means language-neutral"
           }
         },
         "additionalProperties": false

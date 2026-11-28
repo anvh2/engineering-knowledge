@@ -1,75 +1,47 @@
-# 2. Entry points and configuration
+# 2. Entry Points and Configuration
 
-## main and run (Adopt)
-```go
-func main() {
-    if err := run(os.Args); err != nil {
-        fmt.Fprintln(os.Stderr, "error:", err)
-        os.Exit(1)
-    }
-}
+## Entry Points
 
-func run(args []string) error {
-    cfg, err := config.Load()
-    if err != nil {
-        return fmt.Errorf("load config: %w", err)
-    }
-    if err := cfg.Validate(); err != nil {
-        return fmt.Errorf("invalid config: %w", err)
-    }
-    logger := cfg.Log.Build().WithName(cfg.ServiceName)
-    app := newApp(cfg, logger) // commands close over cfg and logger
-    return app.Run(args)       // pass args through, do not re-read os.Args
-}
-```
-**Avoid**:
-- Package-level `var cfg *Config` and `var logger` assigned inside `run`. Pass them to the command constructors instead (GO-12).
-- `panic(err)` in `main`. Print the error and exit 1.
-- `app.Run(os.Args)` when `run` received `args`.
-- Ignoring errors from service registration, for example gateway handler registration that logs and returns nil. A route that fails to register must stop the process.
+- Keep `main()` minimal: call `run(os.Args)`, report errors to stderr, and exit with code 1.
+- `run(args []string) error` owns initialization, execution, and resource cleanup.
+- Pass `args` through; do not re-read `os.Args`.
+- Inject configuration and logger through constructors; avoid mutable globals (GO-12).
+- Return errors instead of panicking. Wrap dependency errors with `%w` and meaningful context.
+- Never silently discard initialization or registration errors.
+- Handle shutdown through context cancellation. Keep deferred cleanup inside `run`, not `main`.
 
-## Commands (Keep)
-- One command per process role: `server`, each consumer, each job. Usage text says what the process does and which side effects it has.
-- Job flags follow one shape (chapter 7): `--dry-run` (on by default for anything that writes), `--batch-size`, `--from-id` (exclusive), `--to-id` (inclusive), `--concurrency` (default 1).
-- Flags are parsed into a `Params` struct in `cmd/` and passed to the job. The job does not read CLI context.
+## Commands
 
-## Config struct (Keep)
-- One `Config` struct, grouped by dependency (`MySQL`, `Redis`, `Kafka`, `Payment`, ...). Tags: `yaml`, `mapstructure`, and `json` where the struct is dumped.
-- Defaults are set in `Load` before reading the file, so a missing key gets a working value. Document each field's unit and default in a comment:
+- One CLI command per process role, with clear usage and side effects.
+- Parse flags into typed parameters and pass them explicitly. Jobs must not depend on CLI context.
+- Job flags and their defaults: chapter 7b.
 
-```go
-type SettleConfig struct {
-    // Interval between passes. Default 1m.
-    Interval time.Duration `yaml:"interval" mapstructure:"interval"`
-    // Batch is the row limit per pass. Default 50.
-    Batch int `yaml:"batch" mapstructure:"batch"`
-}
-```
+## Configuration
 
-## Validate before serving (Adopt)
-Every service has a `Validate()` called at startup. It rejects:
-- non-positive durations, sizes and limits;
-- missing required URLs and identifiers;
-- insecure flags outside local development (SEC-06):
+- Use one root `Config` struct grouped by dependency.
+- Use consistent `yaml`, `mapstructure`, and `json` tags where applicable.
+- Apply defaults before decoding; document units and defaults.
+- Call `Validate()` before initializing dependencies.
+- Reject invalid durations, sizes, limits, and missing required values.
+- Reject insecure settings outside local development (SEC-06).
+- Use typed constants and `time.Duration` instead of magic numbers.
+- Avoid global configuration access and implicit environment lookups outside `config/`.
 
-```go
-if c.Kafka.SkipTLSVerify && c.Env != EnvDev {
-    return errors.New("kafka.skip_tls_verify is allowed only in dev")
-}
-```
+## Secrets (SEC-05, SEC-10, SEC-11)
 
-## Secrets (Adopt, SEC-05)
-- Tracked config files (`config_*.yaml` copied into images) contain only empty values or placeholders. Values come from environment variables or the secret store at deploy time, for example `MYSQL__PASSWORD`.
-- Mark secret fields so they are never printed: `json:"-"`, or a `Secret` type whose `String()` and `MarshalJSON()` return `"***"`.
-- **Avoid** logging the whole config at startup "outside prod". Staging logs are still logs. If you need a dump, provide a `config-dump` command that omits secrets.
-- If a secret was ever committed, rotate it. Removing it in a later commit does not remove it from history.
+- Load secrets from environment variables or secret stores; sandbox and test values too.
+- Never commit credentials or personal data, or embed them in default configuration.
+- Tag secret fields `json:"-"` (or use a redacting type) so no serializer can print them.
+- Never print, log or dump the configuration in any environment when it contains secret fields.
+- Rotate exposed credentials, even after removing them from Git.
 
-## Database and client setup (Keep)
-- Pool sizes come from config (`max_open_conns`, `max_idle_conns`, `conn_max_lifetime`), not literals (DB-07).
-- Ping each dependency at startup and fail fast with a wrapped error that names the dependency (`redis ping: %w`).
-- One client per downstream service, built once at startup and held in `internal/external.Service`. Timeouts and retries are set in that client's config, not per call.
+## Dependency Lifecycle
 
-## Checklist
-- [ ] `run` returns errors; only `main` exits.
-- [ ] New config fields have a default, a unit comment and a validation rule.
-- [ ] No secret literal or insecure flag in any tracked config file.
+- Initialize and reuse one client per downstream dependency.
+- Take connection pool limits, lifetimes, timeouts, and retry policies from configuration (DB-07).
+- Verify required dependencies using context-aware, bounded health checks.
+- Propagate initialization errors with dependency-specific context.
+- Propagate context through database and network operations.
+- Cancel derived contexts and release initialized resources on failure or shutdown.
+- Handle cleanup errors explicitly.
+- Keep external clients in `internal/external/`.

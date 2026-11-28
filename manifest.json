@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "engineering-knowledge",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "draft",
   "language": "en",
   "entries": [
@@ -9,205 +9,498 @@
       "id": "ENGINEERING.md",
       "path": "knowledge/ENGINEERING.md",
       "kind": "engineering",
-      "load": "bootstrap"
-    },
-    {
-      "id": "lessons.README.md",
-      "path": "knowledge/lessons/README.md",
-      "kind": "lesson",
-      "load": "on-demand"
+      "load": "bootstrap",
+      "status": "draft"
     },
     {
       "id": "roles.architect.ROLE.md",
       "path": "knowledge/roles/architect/ROLE.md",
       "kind": "roles",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "architect"
+      ]
     },
     {
       "id": "roles.developer.ROLE.md",
       "path": "knowledge/roles/developer/ROLE.md",
       "kind": "roles",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "developer"
+      ]
     },
     {
       "id": "roles.lead.ROLE.md",
       "path": "knowledge/roles/lead/ROLE.md",
       "kind": "roles",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "lead"
+      ]
     },
     {
       "id": "roles.reviewer.ROLE.md",
       "path": "knowledge/roles/reviewer/ROLE.md",
       "kind": "roles",
-      "load": "bootstrap"
-    },
-    {
-      "id": "skills.code-review.SKILL.md",
-      "path": "knowledge/skills/code-review/SKILL.md",
-      "kind": "skills",
-      "load": "on-demand"
-    },
-    {
-      "id": "skills.debugging.SKILL.md",
-      "path": "knowledge/skills/debugging/SKILL.md",
-      "kind": "skills",
-      "load": "on-demand"
-    },
-    {
-      "id": "skills.technical-design.SKILL.md",
-      "path": "knowledge/skills/technical-design/SKILL.md",
-      "kind": "skills",
-      "load": "on-demand"
-    },
-    {
-      "id": "standards.architecture.STANDARD.md",
-      "path": "knowledge/standards/architecture/STANDARD.md",
-      "kind": "standards",
-      "load": "bootstrap"
-    },
-    {
-      "id": "standards.database.STANDARD.md",
-      "path": "knowledge/standards/database/STANDARD.md",
-      "kind": "standards",
-      "load": "bootstrap"
-    },
-    {
-      "id": "standards.delivery.STANDARD.md",
-      "path": "knowledge/standards/delivery/STANDARD.md",
-      "kind": "standards",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "reviewer"
+      ]
     },
     {
       "id": "standards.general.STANDARD.md",
       "path": "knowledge/standards/general/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft"
     },
     {
-      "id": "standards.go.STANDARD.md",
-      "path": "knowledge/standards/go/STANDARD.md",
+      "id": "standards.autonomy.STANDARD.md",
+      "path": "knowledge/standards/autonomy/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap"
-    },
-    {
-      "id": "standards.messaging.STANDARD.md",
-      "path": "knowledge/standards/messaging/STANDARD.md",
-      "kind": "standards",
-      "load": "bootstrap"
-    },
-    {
-      "id": "standards.observability.STANDARD.md",
-      "path": "knowledge/standards/observability/STANDARD.md",
-      "kind": "standards",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "approved"
     },
     {
       "id": "standards.security.STANDARD.md",
       "path": "knowledge/standards/security/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft"
+    },
+    {
+      "id": "standards.delivery.STANDARD.md",
+      "path": "knowledge/standards/delivery/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap",
+      "status": "draft"
+    },
+    {
+      "id": "standards.architecture.STANDARD.md",
+      "path": "knowledge/standards/architecture/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "standards.database.STANDARD.md",
+      "path": "knowledge/standards/database/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "standards.messaging.STANDARD.md",
+      "path": "knowledge/standards/messaging/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "standards.observability.STANDARD.md",
+      "path": "knowledge/standards/observability/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ]
     },
     {
       "id": "standards.testing.STANDARD.md",
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap"
-    },
-    {
-      "id": "standards.typescript.STANDARD.md",
-      "path": "knowledge/standards/typescript/STANDARD.md",
-      "kind": "standards",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "developer",
+        "reviewer"
+      ]
     },
     {
       "id": "standards.code-review.STANDARD.md",
       "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards",
-      "load": "bootstrap"
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "reviewer"
+      ]
+    },
+    {
+      "id": "standards.go.STANDARD.md",
+      "path": "knowledge/standards/go/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "id": "standards.typescript.STANDARD.md",
+      "path": "knowledge/standards/typescript/STANDARD.md",
+      "kind": "standards",
+      "load": "bootstrap",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "typescript"
+      ]
+    },
+    {
+      "id": "skills.code-review.SKILL.md",
+      "path": "knowledge/skills/code-review/SKILL.md",
+      "kind": "skills",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "developer",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "skills.debugging.SKILL.md",
+      "path": "knowledge/skills/debugging/SKILL.md",
+      "kind": "skills",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "developer",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "skills.technical-design.SKILL.md",
+      "path": "knowledge/skills/technical-design/SKILL.md",
+      "kind": "skills",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "lead"
+      ]
+    },
+    {
+      "id": "lessons.README.md",
+      "path": "knowledge/lessons/README.md",
+      "kind": "lesson",
+      "load": "on-demand",
+      "status": "approved"
     },
     {
       "id": "references.go.REFERENCE.md",
       "path": "knowledge/references/go/REFERENCE.md",
       "kind": "references",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "references.backend-data.REFERENCE.md",
       "path": "knowledge/references/backend-data/REFERENCE.md",
       "kind": "references",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ]
+    },
+    {
+      "id": "profiles.team-go-service.PROFILE.md",
+      "path": "knowledge/profiles/team-go-service/PROFILE.md",
+      "kind": "profiles",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.README.md",
       "path": "knowledge/guides/go-service/README.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.01-layout.md",
       "path": "knowledge/guides/go-service/01-layout.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.02-entrypoints-config.md",
       "path": "knowledge/guides/go-service/02-entrypoints-config.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.03-handlers.md",
       "path": "knowledge/guides/go-service/03-handlers.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.04-services.md",
       "path": "knowledge/guides/go-service/04-services.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.05-persistence.md",
       "path": "knowledge/guides/go-service/05-persistence.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "id": "guides.go-service.05b-transactions-migrations.md",
+      "path": "knowledge/guides/go-service/05b-transactions-migrations.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.06-errors-logging.md",
       "path": "knowledge/guides/go-service/06-errors-logging.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.07-async-jobs.md",
       "path": "knowledge/guides/go-service/07-async-jobs.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "id": "guides.go-service.07b-reconciliation-jobs.md",
+      "path": "knowledge/guides/go-service/07b-reconciliation-jobs.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.08-concurrency.md",
       "path": "knowledge/guides/go-service/08-concurrency.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.09-testing.md",
       "path": "knowledge/guides/go-service/09-testing.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "id": "guides.go-service.09b-test-doubles-integration.md",
+      "path": "knowledge/guides/go-service/09b-test-doubles-integration.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.10-delivery.md",
       "path": "knowledge/guides/go-service/10-delivery.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     },
     {
       "id": "guides.go-service.11-external-calls.md",
       "path": "knowledge/guides/go-service/11-external-calls.md",
       "kind": "guides",
-      "load": "on-demand"
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
+    },
+    {
+      "id": "guides.go-service.11b-http-files.md",
+      "path": "knowledge/guides/go-service/11b-http-files.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ]
     }
   ]
 }

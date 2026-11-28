@@ -1,18 +1,146 @@
+
 # Engineering Knowledge
-Portable, agent-neutral engineering knowledge. Version 0.3.0 is a draft: the industry baseline calibrated against two production Go services, awaiting owner approval (research/decisions.md). Markdown is authoritative; JSON is generated for offline distribution. Agentic Engineering import is not implemented yet.
+
+A portable, reusable, and agent-neutral engineering knowledge base for human engineers and AI agents.
+
+Engineering Knowledge provides standardized knowledge, engineering standards, skills, and reusable knowledge templates for Agentic Engineering and other engineering workflows.
+
+## Goals
+
+- Establish a single source of truth for engineering practices.
+- Enable consistent engineering outcomes across engineers, agents, and projects.
+- Preserve engineering knowledge independently of individuals, repositories, and AI sessions.
+- Improve software quality, reliability, security, and maintainability.
+- Provide reusable knowledge templates for Agentic Engineering.
+- Support selective context loading to reduce unnecessary token consumption.
+- Remain independent of AI providers, agent harnesses, and execution platforms.
+- Continuously improve engineering practices through verified experience and feedback.
+
+## Principles
+
+- Markdown is the authoritative source.
+- JSON is generated for portable distribution and platform integration.
+- Knowledge defines what engineers and agents need to know.
+- Standards define mandatory engineering rules and constraints.
+- Guides define implementation conventions and reference patterns.
+- Skills define execution workflows, commands, and verification procedures.
+- Lessons capture reusable findings from incidents, defects, and engineering experience.
+- Load only the context required for the current role, project, and task.
+- Avoid duplicated knowledge, unnecessary instructions, and provider-specific dependencies.
+- Never distribute confidential evidence, credentials, or private repository data.
 
 ## Layout
-- `knowledge/ENGINEERING.md`, `roles/`, `standards/` — compact rules loaded at agent bootstrap (`load: bootstrap` in manifest.json, budget 24 KB in total).
-- `knowledge/guides/` — team handbooks. `guides/go-service/` covers layout, entry points, handlers, services, persistence, errors and logging, messaging and jobs, concurrency, testing and delivery, each practice tagged Keep, Adopt, Avoid or Decide.
-- `knowledge/references/`, `skills/`, `lessons/` — detail, examples and procedures loaded on demand (`load: on-demand`).
-- `research/` — sources, methodology, sanitized calibration summary and open decisions. `research/private/` is git-ignored and holds confidential evidence and the confidentiality denylist; never commit or export it.
+
+| Path | Responsibility |
+| --- | --- |
+| `knowledge/ENGINEERING.md` | Core engineering principles. |
+| `knowledge/roles/` | Role definitions and responsibilities. |
+| `knowledge/standards/` | Mandatory engineering rules and constraints. |
+| `knowledge/guides/` | Reusable implementation patterns with owner-approved examples. |
+| `knowledge/profiles/` | Project profiles: stacks, tools and conventions of a project or team. |
+| `knowledge/references/` | Technical references and detailed examples. |
+| `knowledge/skills/` | Execution workflows and verification procedures. |
+| `knowledge/lessons/` | Reusable engineering lessons. |
+| `research/` | Sources, methodology, calibration, and engineering decisions. |
+| `scripts/` | Validation, generation, and export tooling. |
+| `dist/` | Generated knowledge distribution artifacts. |
+
+## Context Loading
+
+Knowledge loading behavior is defined in `manifest.json`.
+
+### Bootstrap
+
+Load essential engineering principles, the agent's role definition, and the standards that apply to that role and the project's languages.
+
+- Use `load: bootstrap`.
+- `roles` lists the roles an entry applies to; absent means every role.
+- `languages` lists the project languages an entry applies to; absent means language-neutral.
+- `status` is `draft` or `approved` for every entry.
+- Keep bootstrap content compact: at most 24 KB per role, checked with all languages enabled.
+- Consumers that ignore `roles` and `languages` load every bootstrap entry, as before; the fields are additive within `schemaVersion` 1.
+
+### On Demand
+
+Load guides, references, skills, lessons, and project profiles when required by the current task. Guide chapters stay near 6 KB; larger topics are split into parts (for example `05` and `05b`).
+
+- Use `load: on-demand`.
+- Select knowledge based on the role, project, technology, and task.
+- Load only relevant documents or sections.
+- Avoid repeatedly loading unchanged context.
+
+## Agentic Engineering Integration
+
+This repository serves as a reusable knowledge template source for Agentic Engineering.
+
+The integration is designed to support:
+
+- Importing knowledge from the repository or generated knowledge pack.
+- Managing knowledge independently of agent providers.
+- Associating knowledge with roles, agents, and projects.
+- Loading applicable knowledge during agent initialization and task execution.
+- Updating imported knowledge from versioned sources.
+- Reusing the same knowledge across multiple teams and projects.
+
+Engineering Knowledge owns knowledge content, structure, validation, and distribution.
+
+Agentic Engineering owns knowledge import, management, assignment, context loading, and execution.
+
+Agentic Engineering import is not implemented yet.
+
+## Distribution
+
+Markdown files are the authoritative source.
+
+The generated `dist/knowledge-pack.json` is an offline export of the manifest and Markdown, regenerated by `scripts/export.py`.
+
+- Never manually modify generated distribution artifacts.
+- Regenerate the knowledge pack whenever source content changes.
+- Validate the knowledge pack before distribution.
+- Preserve knowledge identifiers, references, and loading metadata.
 
 ## Commands
+
 ```sh
-python3 scripts/export.py          # validate and regenerate dist/knowledge-pack.json
-python3 scripts/export.py --check  # validate and fail if the committed pack is stale
+python3 scripts/export.py
+python3 scripts/export.py --check
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
-Validation covers manifest and schema, orphan files, code fences, rule ID format and uniqueness, citations against research/sources.md, references to rules and decisions, the bootstrap size budget, generic secret patterns, and the local denylist when present. Run it locally before every commit: CI does not have the private denylist.
 
-See research/sources.md for provenance and research/CLAUDE_TASK.md for calibration. Never distribute private repository evidence or credentials.
+Use `export.py` to validate and regenerate the knowledge pack.
+
+Use `export.py --check` to verify that the committed distribution artifact is up to date.
+
+## Validation
+
+Validation covers:
+
+- Manifest and schema integrity.
+- Orphan files and invalid references.
+- Markdown code fences.
+- Rule identifier format and uniqueness.
+- Source citations and decision references.
+- Entry applicability: `status`, `roles`, `languages`.
+- Per-role bootstrap budget and guide chapter size.
+- Decision references in rule citations.
+- Generated artifact consistency.
+- Generic secret patterns.
+- Local confidentiality denylist, when available.
+
+Run validation locally before every commit. CI does not have access to the private confidentiality denylist.
+
+## Confidentiality
+
+- Keep confidential research evidence in `research/private/`.
+- Never commit or export private research files.
+- Never distribute credentials or confidential repository evidence.
+- Sanitize engineering examples before publication.
+- Maintain source provenance in `research/sources.md`.
+
+## Status
+
+Version 0.4.0 is a draft calibrated against production Go services. Rules that cite "Local approved policy D-xx" are owner-approved; the other rules await promotion (D-01).
+
+Approved and unresolved engineering decisions are tracked in `research/decisions.md`; the latest independent review is `research/reviews/claude-review.md`.
+
+See `research/sources.md` for provenance and `research/CLAUDE_TASK.md` for calibration methodology.
