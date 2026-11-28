@@ -34,7 +34,7 @@ UNSAFE_PLAIN = re.compile(r": | #|:$|^[-?:,\[\]{}#&*!|>'%@`]")
 TITLE_MAX = 80
 DESCRIPTION_MIN, DESCRIPTION_MAX = 20, 200
 # Key order of a manifest entry; metadata keys are generated from frontmatter by this script.
-ENTRY_KEYS = ("id", "title", "description", "path", "kind", "load", "status", "roles", "languages")
+ENTRY_KEYS = ("id", "title", "description", "path", "kind", "load", "status", "roles", "languages", "group", "capabilities")
 
 # Rule prefix expected in each standard directory.
 PREFIX = {
@@ -267,6 +267,17 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
             report.error(f"manifest.json: missing {key}")
     if manifest.get("status") not in {"draft", "approved"}:
         report.error("manifest.json: status must be draft or approved")
+
+    groups = manifest.get("groups", [])
+    group_ids = [g.get("id") for g in groups]
+    if len(set(group_ids)) != len(group_ids) or any(not g for g in group_ids):
+        report.error("manifest.json: invalid or duplicate group IDs")
+    for entry in manifest.get("entries", []):
+        if groups and entry.get("group") not in group_ids:
+            report.error(f"{entry.get('id')}: unknown or missing group")
+        tags = entry.get("capabilities", [])
+        if groups and (not isinstance(tags, list) or not tags or any(not isinstance(t, str) or not t.strip() for t in tags)):
+            report.error(f"{entry.get('id')}: invalid capabilities")
 
     knowledge = (root / "knowledge").resolve()
     ids: set[str] = set()
