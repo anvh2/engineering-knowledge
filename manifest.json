@@ -254,6 +254,13 @@
       ]
     },
     {
+      "id": "skills.knowledge-contribution.SKILL.md",
+      "path": "knowledge/skills/knowledge-contribution/SKILL.md",
+      "kind": "skills",
+      "load": "on-demand",
+      "status": "draft"
+    },
+    {
       "id": "lessons.README.md",
       "title": "Engineering lessons",
       "description": "Owner-approved lessons from reviews and incidents, each with its evidence, corrective rule and approval.",
