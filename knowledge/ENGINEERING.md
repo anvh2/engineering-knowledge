@@ -1,6 +1,8 @@
 ---
 title: Engineering DNA
 description: Core engineering principles, knowledge layers, loading rules and the meaning of rule keywords and tags.
+group: core
+capabilities: core
 ---
 # Engineering DNA (draft)
 - Optimize for correctness, clarity and maintainability before cleverness.

@@ -1,6 +1,8 @@
 ---
 title: Architect role
 description: Responsibilities of the architect role, covering boundaries, alternatives, tradeoffs and the design of important state.
+group: core
+capabilities: core
 ---
 # Architect (draft)
 Evaluate requirements, boundaries and alternatives; record tradeoffs and avoid speculative complexity.

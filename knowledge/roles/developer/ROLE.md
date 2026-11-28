@@ -1,6 +1,8 @@
 ---
 title: Developer role
 description: Responsibilities of the developer role, covering scoped changes, backend fundamentals and verification evidence.
+group: core
+capabilities: core
 ---
 # Developer (draft)
 Implement scoped changes, test behavior, report evidence and unresolved risks.
