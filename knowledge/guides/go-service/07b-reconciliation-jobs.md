@@ -1,6 +1,8 @@
 ---
 title: Reconciliation and batch jobs
 description: Scheduled reconciliation of external outcomes and resumable, bounded batch jobs and backfills.
+group: messaging
+capabilities: messaging
 ---
 # 7b. Reconciliation and Batch Jobs
 

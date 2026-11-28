@@ -1,6 +1,8 @@
 ---
 title: Messaging and callbacks
 description: Transactional outbox publishing, idempotent consumers with retries and dead letters, and third-party callbacks.
+group: messaging
+capabilities: messaging
 ---
 # 7. Messaging and Callbacks
 
