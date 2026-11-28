@@ -4,6 +4,40 @@
   "version": "1.0.0",
   "status": "approved",
   "language": "en",
+  "groups": [
+    {
+      "id": "core",
+      "title": "Core Engineering"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture & Design"
+    },
+    {
+      "id": "go-backend",
+      "title": "Go Backend"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend"
+    },
+    {
+      "id": "persistence",
+      "title": "Data & Persistence"
+    },
+    {
+      "id": "messaging",
+      "title": "Messaging & Concurrency"
+    },
+    {
+      "id": "quality",
+      "title": "Quality & Observability"
+    },
+    {
+      "id": "learning",
+      "title": "Continuous Learning"
+    }
+  ],
   "entries": [
     {
       "id": "ENGINEERING.md",
@@ -754,40 +788,6 @@
       "capabilities": [
         "go-backend"
       ]
-    }
-  ],
-  "groups": [
-    {
-      "id": "core",
-      "title": "Core Engineering"
-    },
-    {
-      "id": "architecture",
-      "title": "Architecture & Design"
-    },
-    {
-      "id": "go-backend",
-      "title": "Go Backend"
-    },
-    {
-      "id": "frontend",
-      "title": "Frontend"
-    },
-    {
-      "id": "persistence",
-      "title": "Data & Persistence"
-    },
-    {
-      "id": "messaging",
-      "title": "Messaging & Concurrency"
-    },
-    {
-      "id": "quality",
-      "title": "Quality & Observability"
-    },
-    {
-      "id": "learning",
-      "title": "Continuous Learning"
     }
   ]
 }
