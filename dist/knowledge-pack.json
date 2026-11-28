@@ -4,6 +4,40 @@
   "version": "1.0.0",
   "status": "approved",
   "language": "en",
+  "groups": [
+    {
+      "id": "core",
+      "title": "Core Engineering"
+    },
+    {
+      "id": "architecture",
+      "title": "Architecture & Design"
+    },
+    {
+      "id": "go-backend",
+      "title": "Go Backend"
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend"
+    },
+    {
+      "id": "persistence",
+      "title": "Data & Persistence"
+    },
+    {
+      "id": "messaging",
+      "title": "Messaging & Concurrency"
+    },
+    {
+      "id": "quality",
+      "title": "Quality & Observability"
+    },
+    {
+      "id": "learning",
+      "title": "Continuous Learning"
+    }
+  ],
   "entries": [
     {
       "id": "ENGINEERING.md",
@@ -836,40 +870,6 @@
       ],
       "content": "---\ntitle: HTTP clients and file handling\ndescription: Outbound HTTP client rules, bounded downloads, safe archive extraction and the temporary file lifecycle.\ngroup: go-backend\ncapabilities: go-backend\n---\n# 11b. HTTP Clients and File Handling\n\n## HTTP Clients (SEC-09, GO-15)\n\n- Initialize reusable HTTP clients through dependency wiring and inject them into external adapters; reuse clients and connection pools.\n- Configure request, connection, TLS handshake, and response header timeouts.\n- Centralize common tracing, metrics, and retry policies in shared transports or client middleware.\n- Never use `http.DefaultClient`, `http.Get`, or `http.Post` for production outbound calls; build requests with `http.NewRequestWithContext`.\n- Validate status codes before processing bodies; always close bodies and handle read and close errors.\n- Bound response body sizes before reading or decoding; never read unbounded bodies into memory.\n- Enable TLS certificate verification (SEC-06).\n- Validate outbound destinations against configured trust boundaries; prevent SSRF when destinations are influenced by user input; enforce restrictions at connection time to prevent DNS rebinding and apply them to redirects.\n- Never forward credentials to untrusted destinations; never log authorization headers, credentials, or sensitive payloads.\n- Apply the retry and idempotency rules in chapter 11; never expose upstream response bodies to clients (ARC-09).\n\n## Downloads\n\n```go\nfunc (c *Client) Download(ctx context.Context, url string, maxBytes int64, dst io.Writer) error {\n    logger := log.WithTracingContextValues(c.log, ctx).WithName(\"Client.Download\")\n\n    if maxBytes <= 0 {\n        return ErrInvalidDownloadLimit\n    }\n\n    req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)\n    if err != nil {\n        return err\n    }\n\n    resp, err := c.httpClient.Do(req)\n    if err != nil {\n        return err\n    }\n    defer func() {\n        if err := resp.Body.Close(); err != nil {\n            logger.Error(err, \"response body close failed\")\n        }\n    }()\n\n    if resp.StatusCode != http.StatusOK {\n        return fmt.Errorf(\"%w: status %d\", ErrUnexpectedHTTPStatus, resp.StatusCode)\n    }\n    if resp.ContentLength > maxBytes {\n        return ErrDownloadTooLarge\n    }\n\n    n, err := io.Copy(dst, io.LimitReader(resp.Body, maxBytes))\n    if err != nil {\n        return err\n    }\n    if n == maxBytes {\n        extra, err := io.Copy(io.Discard, io.LimitReader(resp.Body, 1))\n        if err != nil {\n            return err\n        }\n        if extra > 0 {\n            return ErrDownloadTooLarge\n        }\n    }\n    return nil\n}\n```\n\n- Define reusable download errors in the owning package; the calling service logs a failed download once (GO-11).\n- Configure download timeouts and maximum sizes; validate URLs through the client's security policy.\n- Stream downloads instead of buffering whole files; use `Content-Length` only for early rejection and enforce actual byte limits while streaming.\n- Download into temporary files, remove partial files on failure, and move files to their destination only after validation.\n- Validate expected file types and checksums when available; never trust extensions or content types alone.\n\n## Archive Extraction\n\n- Treat every archive as untrusted, including archives from internal storage; extract into a dedicated temporary directory.\n- Reject absolute paths, paths that escape the extraction directory (zip-slip), symbolic and hard links, unsupported file types, and duplicate destination paths.\n- Configure maximum archive size, entry count, per-entry size, and total extracted size; enforce them on actual copied bytes, never on header declarations alone.\n- Reject nested archives unless explicitly supported with bounded recursion.\n- Use fixed permissions (`0o644` files, `0o755` directories, stricter for sensitive files); never preserve executable bits or ownership from archives.\n- Close readers and file handles promptly; stop when the context is canceled.\n- Validate extracted content before importing or publishing it; remove incomplete output on failure.\n\n## Temporary File Lifecycle\n\n- Create temporary files and directories with `os.CreateTemp` and `os.MkdirTemp`; assign explicit ownership.\n- Register cleanup immediately after creation, for the original temporary directory, not only child paths.\n- Handle cleanup errors per chapter 6; never accumulate temporary files across runs or remove paths outside the operation's directory.\n\n```go\ndir, err := os.MkdirTemp(\"\", \"import_*\")\nif err != nil {\n    return err\n}\ndefer func() {\n    if err := os.RemoveAll(dir); err != nil {\n        logger.Error(err, \"temporary directory cleanup failed\")\n    }\n}()\n\nreturn s.ImportArchive(ctx, archive, dir)\n```\n",
       "sha256": "c2f38c05444c4225bdd7c61ca7322494248b6ec4fa9f1960c898c4fb2bb42acd"
-    }
-  ],
-  "groups": [
-    {
-      "id": "core",
-      "title": "Core Engineering"
-    },
-    {
-      "id": "architecture",
-      "title": "Architecture & Design"
-    },
-    {
-      "id": "go-backend",
-      "title": "Go Backend"
-    },
-    {
-      "id": "frontend",
-      "title": "Frontend"
-    },
-    {
-      "id": "persistence",
-      "title": "Data & Persistence"
-    },
-    {
-      "id": "messaging",
-      "title": "Messaging & Concurrency"
-    },
-    {
-      "id": "quality",
-      "title": "Quality & Observability"
-    },
-    {
-      "id": "learning",
-      "title": "Continuous Learning"
     }
   ]
 }

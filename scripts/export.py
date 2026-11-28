@@ -257,6 +257,11 @@ def manifest_from_pack(pack: dict) -> dict:
 def build(root: Path = ROOT) -> tuple[dict, Report]:
     report = Report()
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    # Canonicalize top-level ordering before generating either artifact.
+    # Otherwise an added top-level field can cause an endless stale-output diff.
+    if "entries" in manifest:
+        entries = manifest.pop("entries")
+        manifest["entries"] = entries
     sources = set(SOURCE_DEF.findall((root / "research/sources.md").read_text(encoding="utf-8")))
     decisions_path = root / "research/decisions.md"
     decisions = set(DECISION_REF.findall(decisions_path.read_text(encoding="utf-8"))) \

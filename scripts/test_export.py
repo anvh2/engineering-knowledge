@@ -165,6 +165,13 @@ class ExportTest(unittest.TestCase):
         self.assertIn("profiles", {e["kind"] for e in manifest["entries"]})
         self.assertEqual(self.errors(), [])
 
+    def test_generated_artifacts_use_identical_top_level_order(self) -> None:
+        pack, report = export.build(self.tmp)
+        self.assertEqual(report.errors, [])
+        metadata = export.manifest_from_pack(pack)
+        self.assertEqual(list(pack.keys()), list(metadata.keys()))
+        self.assertEqual(list(pack.keys())[-1], "entries")
+
     def test_group_coverage(self) -> None:
         pack, report = export.build(self.tmp)
         self.assertEqual(report.errors, [])
