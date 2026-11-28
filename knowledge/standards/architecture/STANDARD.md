@@ -1,6 +1,8 @@
 ---
 title: Architecture standard
 description: Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers and error contracts.
+group: architecture
+capabilities: architecture
 ---
 # Architecture standard
 Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.
