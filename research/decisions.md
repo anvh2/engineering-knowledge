@@ -27,6 +27,9 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-32 | Security: no configuration dumps containing secrets; no credentials or personal data in source; no internal error details to clients; no global disabling of security lint checks; `govulncheck` and secret scanning in CI. | SEC-10 to SEC-12, DEL-06 |
 | D-33 | Token optimization: bootstrap only entries for the agent's role and project languages (manifest `roles`, `languages`, `status`); load guides, references, skills and lessons on demand; replace duplicated text with rule-ID references; keep guide chapters near 6 KB. | manifest, scripts/export.py |
 
+## Release decision (2026-11-28)
+The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.
+
 ## Open for owner review
 Each item is a conflict between the reviewed repositories, between a repository and the industry baseline, or a preference that should not become a rule without approval.
 
