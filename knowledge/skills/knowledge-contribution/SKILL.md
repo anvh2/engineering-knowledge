@@ -2,6 +2,8 @@
 name: knowledge-contribution
 title: Knowledge contribution skill
 description: Turn reusable owner feedback and verified experience into small reviewed knowledge contributions without growing bootstrap context unnecessarily.
+group: learning
+capabilities: learning
 ---
 # Continuous learning
 

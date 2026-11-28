@@ -1,6 +1,8 @@
 ---
 title: Backend data and messaging reference
 description: Examples for locked state transitions, queue claims, idempotency, consumer failures, callbacks and distributed locks.
+group: persistence
+capabilities: persistence
 ---
 # Backend data and messaging reference
 Load on demand when designing or reviewing persistence, state machines, consumers or third-party callbacks. Rules: standards/database, standards/messaging, standards/security (SEC-05 to SEC-08). Examples are original and synthetic.
