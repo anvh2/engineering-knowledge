@@ -13,7 +13,7 @@ description: Core engineering principles, knowledge layers, loading rules and th
 
 Layers (D-25): principles (this file, standards), language standards (standards/go, typescript), reusable patterns (guides, references), project profiles (profiles: stack, tools, conventions). A profile wins over a general pattern; a standard's MUST wins over both. Markdown is authoritative; the JSON pack is an offline export (D-24).
 
-Loading (D-33): bootstrap this file, your role and the standards whose manifest `roles` and `languages` match; load everything else on demand.
+Loading (D-33): bootstrap only entries marked bootstrap whose roles and languages match. Before work, discover and read applicable on-demand standards and guides using the compact index; expand scope when new risks arise. Groups organize discovery, not bulk loading.
 
 On reusable owner feedback or verified findings, evaluate whether knowledge needs correction; load the knowledge-contribution skill only when needed. Respect task permissions and avoid duplicate rules.
 
