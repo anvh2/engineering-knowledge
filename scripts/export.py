@@ -27,8 +27,8 @@ GUIDE_WARN_BYTES = 6_500  # guide chapters should stay around 6 KB
 GUIDE_MAX_BYTES = 7_500  # split a guide chapter before it grows past this
 
 # Document metadata contract: YAML frontmatter at the top of every knowledge document.
-META_KEYS = {"title", "description", "name"}  # `name` is kept for skills that harnesses load
-META_REQUIRED = ("title", "description")
+META_KEYS = {"title", "description", "name", "group", "capabilities"}  # `name` is kept for skills that harnesses load
+META_REQUIRED = ("title", "description", "group", "capabilities")
 META_LINE = re.compile(r"^([a-z][a-z_]*):[ \t]*(.*)$")
 UNSAFE_PLAIN = re.compile(r": | #|:$|^[-?:,\[\]{}#&*!|>'%@`]")
 TITLE_MAX = 80
@@ -270,14 +270,10 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
 
     groups = manifest.get("groups", [])
     group_ids = [g.get("id") for g in groups]
-    if len(set(group_ids)) != len(group_ids) or any(not g for g in group_ids):
+    if not groups or len(set(group_ids)) != len(group_ids) or any(not g for g in group_ids):
         report.error("manifest.json: invalid or duplicate group IDs")
-    for entry in manifest.get("entries", []):
-        if groups and entry.get("group") not in group_ids:
-            report.error(f"{entry.get('id')}: unknown or missing group")
-        tags = entry.get("capabilities", [])
-        if groups and (not isinstance(tags, list) or not tags or any(not isinstance(t, str) or not t.strip() for t in tags)):
-            report.error(f"{entry.get('id')}: invalid capabilities")
+    if any(not g.get("title") for g in groups):
+        report.error("manifest.json: missing group title")
 
     knowledge = (root / "knowledge").resolve()
     ids: set[str] = set()
@@ -309,10 +305,24 @@ def build(root: Path = ROOT) -> tuple[dict, Report]:
         text = path.read_text(encoding="utf-8")
         texts[rel] = text
         meta = parse_metadata(rel, text, report)
-        for key in META_REQUIRED:
-            entry.pop(key, None)  # always regenerated from the Markdown frontmatter
+        for key in ("title", "description"):
+            entry.pop(key, None)  # always regenerated from Markdown
             if meta.get(key):
                 entry[key] = meta[key]
+        entry.pop("group", None)
+        entry.pop("capabilities", None)
+        group = meta.get("group")
+        if group:
+            entry["group"] = group
+            if group not in group_ids:
+                report.error(f"{rel}: unknown knowledge group {group!r}")
+        raw_capabilities = meta.get("capabilities")
+        if raw_capabilities:
+            tags = [tag.strip() for tag in raw_capabilities.split(",")]
+            if any(not tag for tag in tags) or len(tags) != len(set(tags)):
+                report.error(f"{rel}: invalid or duplicate capabilities")
+            else:
+                entry["capabilities"] = tags
         title = meta.get("title", "").lower()
         if title and title in titles:
             report.error(f"{rel}: title {meta['title']!r} is already used by {titles[title]}")

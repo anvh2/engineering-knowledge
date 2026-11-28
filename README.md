@@ -69,14 +69,30 @@ Load guides, references, skills, lessons, and project profiles when required by 
 - Load only relevant documents or sections.
 - Avoid repeatedly loading unchanged context.
 
+## Knowledge Groups
+
+Knowledge grouping is a view and discovery aid, not a bulk-loading permission.
+Each knowledge Markdown file is the **source of truth** for its own primary
+`group` and comma-separated `capabilities` in YAML frontmatter.
+`manifest.json` defines the eight group IDs and display titles;
+`scripts/export.py` copies each file's grouping metadata into
+`manifest.json` and `dist/knowledge-pack.json`. Do not hand-edit
+per-document grouping fields in generated outputs.
+
+Adding knowledge does not automatically expand the bootstrap prompt.
+Group members remain independently selected by role, language, loading policy
+and task need. `Available` is not evidence that an agent read the document.
+
 ## Document Metadata
 
-Every knowledge document starts with YAML frontmatter. The Markdown file is the single source of truth: `scripts/export.py` copies `title` and `description` into `manifest.json` and `dist/knowledge-pack.json`, and `--check` fails when either file is out of date.
+Every knowledge document starts with YAML frontmatter, including its group and capabilities. The Markdown file is the single source of truth: `scripts/export.py` copies `title` and `description` into `manifest.json` and `dist/knowledge-pack.json`, and `--check` fails when either file is out of date.
 
 ```markdown
 ---
 title: Go engineering standard
 description: Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.
+group: go-backend
+capabilities: go-backend
 ---
 # Go engineering standard
 ```
@@ -85,6 +101,8 @@ description: Go rules for formatting, errors, context, goroutines, logging, erro
 | --- | --- | --- |
 | `title` | yes | English display name, at most 80 characters, no final period, unique across the knowledge base. |
 | `description` | yes | One English sentence of 20 to 200 characters that says what the document covers, beyond the title. |
+| `group` | yes | One primary ID from `manifest.json` groups. |
+| `capabilities` | yes | Comma-separated, nonempty, unique discovery tags. |
 | `name` | skills only, optional | Skill identifier kept for harnesses that load `SKILL.md` files directly. |
 
 - Write one `key: value` per line. Double-quote a value that contains `: ` or ` #`, or starts with a YAML indicator such as `-`, `[` or `*`; quoted values cannot contain `"` or `\`.
@@ -94,7 +112,7 @@ description: Go rules for formatting, errors, context, goroutines, logging, erro
 ### Adding a Document
 
 1. Create the Markdown file under `knowledge/<kind>/...` with the frontmatter above.
-2. Add an entry to `manifest.json` with `id`, `path`, `kind`, `load`, `status`, and `roles` and `languages` when the document does not apply to every role or language. Do not add `title` or `description` by hand; the export writes them.
+2. Add an entry to `manifest.json` with `id`, `path`, `kind`, `load`, `status`, and `roles` and `languages` when the document does not apply to every role or language. Do not add `title`, `description`, `group`, or `capabilities` by hand; the export copies them from Markdown.
 3. Run `python3 scripts/export.py` to regenerate `manifest.json` and `dist/knowledge-pack.json`.
 4. Run `python3 scripts/export.py --check` and the unit tests, and commit the Markdown, `manifest.json` and `dist/` together.
 
