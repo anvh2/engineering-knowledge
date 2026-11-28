@@ -117,6 +117,14 @@ Agentic Engineering owns knowledge import, management, assignment, context loadi
 
 Agentic Engineering import is not implemented yet.
 
+## Continuous Learning
+
+Owner feedback is evaluated by the working agent, not automatically added to the knowledge base. The bootstrap trigger points to the on-demand knowledge-contribution skill. Existing rules are corrected or reused before adding new material; project-only decisions stay in their project.
+
+For an authorized contribution, use a separate source checkout, validate and regenerate the pack, then open a dedicated knowledge PR. Owner review controls promotion and release. Active sessions keep their original revision; future sessions use the synchronized revision. This is a skill-driven workflow, not an implemented automatic Agentic Engineering write-back feature.
+
+The 24 KB per-role bootstrap limit remains unchanged. Lessons and benchmark evidence are not bootstrap material; raw evidence remains private. See the skill for the architecture-review example and no-change outcomes.
+
 ## Distribution
 
 Markdown files are the authoritative source.
