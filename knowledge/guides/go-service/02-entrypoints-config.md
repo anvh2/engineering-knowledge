@@ -1,6 +1,8 @@
 ---
 title: Entry points and configuration
 description: Process entry points, CLI commands, configuration validation, secret handling and dependency lifecycle.
+group: go-backend
+capabilities: go-backend
 ---
 # 2. Entry Points and Configuration
 
