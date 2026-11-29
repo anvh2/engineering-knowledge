@@ -51,7 +51,7 @@ type EnrollmentMetadata struct {
 The example uses the go-queryset generator; a project using another query tool annotates models the way its profile says.
 
 - Define persisted models in `internal/models/`.
-- Use typed string constants for statuses.
+- Use typed UPPER_SNAKE_CASE string constants for enums across database, API and logic (DB-20). Follow DB-15 for internal/public IDs and DB-21 for JSON column names.
 - Use `int64` minor units and explicit currencies for monetary values (DB-08).
 - Store timestamps in UTC with consistent precision.
 - Use typed JSON types for structured payloads; raw JSON only for genuinely dynamic data.
