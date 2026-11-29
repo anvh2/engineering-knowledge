@@ -59,6 +59,7 @@ The example uses the go-queryset generator; a project using another query tool a
 - Define explicit column mappings, primary keys and associations (`foreignKey`, `references`).
 - Use pointer fields for optional or unloaded associations.
 - Define column types and foreign key constraints through SQL migrations.
+- Document every changed table, column and explicit index with meaning and synthetic examples; for JSON fields include one valid payload and key meanings (DB-23).
 - Use `omitempty` only when zero-value omission is intentional.
 - Never edit generated query files (GEN-05).
 

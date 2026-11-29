@@ -30,7 +30,7 @@ The standards (`knowledge/standards/`) say what is required. This guide shows ho
 | [04. Services](04-services.md) | Dependency injection, business logic, errors, caching, strategies. |
 | [05. Persistence: Models and Stores](05-persistence.md) | Models, stores, state machines, constraints. |
 | [05b. Transactions, Locks and Migrations](05b-transactions-migrations.md) | Transactions, locks, processing records, migrations. |
-| [05c. Schema Design and Naming](05c-schema-design.md) | Database naming, internal/public IDs, constraints, enums, indexes and engine adaptations. |
+| [05c. Schema Design and Naming](05c-schema-design.md) | Naming, keys, constraints, indexes, engine adaptations and mandatory schema comments/examples (DB-23). |
 | [06. Errors and Logging](06-errors-logging.md) | Error catalog, where errors are translated and logged, interceptors. |
 | [07. Messaging and Callbacks](07-async-jobs.md) | Outbox, consumers, third-party callbacks. |
 | [07b. Reconciliation and Batch Jobs](07b-reconciliation-jobs.md) | Reconciliation, backfills, job flags. |

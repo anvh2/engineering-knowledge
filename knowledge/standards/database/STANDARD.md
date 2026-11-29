@@ -34,7 +34,8 @@ Rules DB-12–DB-14 and DB-16–DB-18 are proposed. Rules DB-15 and DB-19–DB-2
 - DB-20 MUST use UPPER_SNAKE_CASE enum values consistently in database, API and business logic; translate display labels only in UI. [Local approved policy]
 - DB-21 MUST name JSON columns by business meaning without a `_json` suffix. [Local approved policy]
 - DB-22 SHOULD prefer golang-migrate for new Go projects; reuse established migration tooling in existing projects. [Local approved policy]
+- DB-23 MUST document every new or changed table, column, and explicitly defined index in versioned schema changes. Table comments explain the purpose and give a synthetic example record; every column comment explains its meaning and gives an example value, including units or null semantics when relevant; index comments explain the query or constraint and an example predicate. For JSON columns, provide a valid representative JSON value and explain its keys. Prefer native database comments where supported, otherwise use comments in migrations or a version-controlled schema reference. Examples MUST NOT contain real credentials, personal or production data. [Local approved policy D-35]
 
 Examples and engine-specific adaptations: [Schema Design and Naming](../../guides/go-service/05c-schema-design.md).
 
-Verification: identify the primary/public ID strategy, nullability, uniqueness, deletion behavior, and index predicates; name each transaction boundary and lock order; show the unique constraint behind each idempotency key and the CI job that applies migrations to an empty database.
+Verification: inspect table/column/index comments, sample values and JSON examples (DB-23); identify the primary/public ID strategy, nullability, uniqueness, deletion behavior, and index predicates; name each transaction boundary and lock order; show the unique constraint behind each idempotency key and the CI job that applies migrations to an empty database.

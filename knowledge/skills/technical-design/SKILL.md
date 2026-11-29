@@ -16,7 +16,7 @@ Write the design before implementing anything non-trivial. Keep it as short as t
 7. **Interfaces.** API and event contract changes, the business error contract (ARC-09), backward compatibility and versioning.
 8. **Failure behaviour.** Timeouts, retries and their codes, partial failure, ambiguous outcomes, poison messages, cache and lock failure, and what an operator sees (GO-15, MSG-04, OBS-01).
 9. **Security.** Authorization model and object ownership, secrets handling, personal data, untrusted input (SEC-02, SEC-05, SEC-09, SEC-11).
-10. **Rollout.** Migrations (unique versions, empty-database validation), expand, backfill, contract order, feature flags, deployment order of server, consumers and jobs, rollback or forward recovery (DB-11, guide ch. 10).
+10. **Rollout.** Document changed tables, columns, and indexes with synthetic examples (JSON samples for JSON columns; DB-23). Migrations (unique versions, empty-database validation), expand, backfill, contract order, feature flags, deployment order of server, consumers and jobs, rollback or forward recovery (DB-11, guide ch. 10).
 11. **Verification.** Tests by level (unit, integration, E2E), the checks that prove each risk is handled, and the metrics to watch after release (TST-07, TST-11).
 12. **Open questions.** What needs an owner decision, with options and a recommendation.
 

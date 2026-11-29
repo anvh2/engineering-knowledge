@@ -65,7 +65,7 @@ if err != nil {
 - Prefer golang-migrate for new Go projects; reuse existing tooling. Use uniquely versioned files.
 - Follow the repository's up/down policy (D-04 is open).
 - Edit migrations introduced in an unmerged PR directly only if they have not been applied to any shared or official environment; never rewrite migrations already applied there or released to users. Add a new migration when compatibility requires it.
-- Document column meaning, units, and backfill requirements; keep schema qualification consistent.
+- Document purpose and synthetic examples for each changed table, column, and explicit index; include valid representative JSON data and key meanings for JSON columns (DB-23). Document column units and backfill requirements; keep schema qualification consistent.
 - Align application validation limits with database column constraints.
 - Never use ORM auto-migration against shared databases.
 - Apply the full migration set to an empty database in CI, and the actual migration files in integration tests.
