@@ -635,6 +635,28 @@
       ]
     },
     {
+      "id": "guides.go-service.05d-schema-documentation.md",
+      "title": "Schema comments and example data",
+      "description": "Engine-specific SQL examples for documenting tables, columns, indexes and JSON fields.",
+      "path": "knowledge/guides/go-service/05d-schema-documentation.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data",
+        "schema-documentation"
+      ]
+    },
+    {
       "id": "guides.go-service.06-errors-logging.md",
       "title": "Errors and logging",
       "description": "The error catalog, where errors are translated and logged, external call outcomes, the error boundary and logging practice.",
