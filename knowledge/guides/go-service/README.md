@@ -29,9 +29,10 @@ The standards (`knowledge/standards/`) say what is required. This guide shows ho
 | [03. Handlers](03-handlers.md) | Handler structure, validation, authorization, error contract. |
 | [04. Services](04-services.md) | Dependency injection, business logic, errors, caching, strategies. |
 | [05. Persistence: Models and Stores](05-persistence.md) | Models, stores, state machines, constraints. |
-| [05b. Transactions, Locks and Migrations](05b-transactions-migrations.md) | Transactions, locks, processing records, migrations. |
-| [05c. Schema Design and Naming](05c-schema-design.md) | Naming, keys, constraints, indexes and engine adaptations. |
-| [05d. Schema Comments and Example Data](05d-schema-documentation.md) | SQL comment patterns and example data across SQLite, PostgreSQL and MySQL (DB-23). |
+| [05b. Transactions, Locks and Migrations](05b-transactions-migrations.md) | Go transaction-scoped stores. |
+| [Database Transactions and Migrations](../database/transactions-migrations.md) | Shared transaction and migration practices. |
+| [Schema Design and Naming](../database/schema-design.md) | Naming, keys, constraints, indexes and engine adaptations. |
+| [Schema Comments and Example Data](../database/schema-documentation.md) | SQL comment patterns and example data across SQLite, PostgreSQL and MySQL (DB-23). |
 | [06. Errors and Logging](06-errors-logging.md) | Error catalog, where errors are translated and logged, interceptors. |
 | [07. Messaging and Callbacks](07-async-jobs.md) | Outbox, consumers, third-party callbacks. |
 | [07b. Reconciliation and Batch Jobs](07b-reconciliation-jobs.md) | Reconciliation, backfills, job flags. |

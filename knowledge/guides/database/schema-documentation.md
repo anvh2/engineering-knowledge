@@ -4,9 +4,9 @@ description: Engine-specific SQL examples for documenting tables, columns, index
 group: data
 capabilities: data, schema-documentation
 ---
-# 5d. Schema Comments and Example Data
+# Schema Comments and Example Data
 
-Examples for [DB-23](../../standards/database/STANDARD.md); schema design is in [chapter 5c](05c-schema-design.md).
+Examples for [DB-23](../../standards/database/STANDARD.md); schema design is in [Schema Design](schema-design.md).
 
 ## SQLite annotated schema
 

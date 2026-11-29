@@ -36,6 +36,6 @@ Naming and identifier conventions apply to new schema and contracts; preserve ex
 - DB-22 SHOULD prefer golang-migrate for new Go services without established migration tooling; reuse existing tooling (GEN-06). [Local approved policy D-21]
 - DB-23 MUST comment every new or changed table, column and explicit index in versioned schema changes: table purpose and example record; column meaning and example value (units/null semantics where relevant); index purpose and example predicate. JSON column comments include valid sample JSON and key meanings. Use native comments where supported, otherwise versioned migration comments or schema documentation. Use synthetic data only (SEC-04, SEC-11). [Local approved policy D-35]
 
-Examples and engine-specific adaptations: [Schema Design and Naming](../../guides/go-service/05c-schema-design.md).
+Examples and engine-specific adaptations: [Schema Design and Naming](../../guides/database/schema-design.md).
 
 Verification: inspect table/column/index comments, sample values and JSON examples (DB-23); identify the primary/public ID strategy, nullability, uniqueness, deletion behavior, and index predicates; name each transaction boundary and lock order; show the unique constraint behind each idempotency key and the CI job that applies migrations to an empty database.

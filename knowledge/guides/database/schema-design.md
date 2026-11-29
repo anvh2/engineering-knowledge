@@ -4,7 +4,7 @@ description: Relational schema naming, constraints, identifiers, indexes and dat
 group: data
 capabilities: data
 ---
-# 5c. Schema Design and Naming
+# Schema Design and Naming
 
 Follow [DB-12–DB-23](../../standards/database/STANDARD.md).
 
@@ -31,7 +31,7 @@ Follow [DB-12–DB-23](../../standards/database/STANDARD.md).
 
 ## Documentation example (DB-23)
 
-See [chapter 5d](05d-schema-documentation.md) for annotated SQL examples.
+See [Schema Documentation](schema-documentation.md) for annotated SQL examples.
 
 ## Identifier and lifecycle guidance
 

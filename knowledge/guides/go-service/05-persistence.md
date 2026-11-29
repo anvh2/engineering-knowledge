@@ -6,7 +6,7 @@ capabilities: data
 ---
 # 5. Persistence: Models, Stores and State Machines
 
-Transactions, locks, processing records and migrations: chapter 5b. Query and migration tools: project profile (D-21).
+Go transactions: chapter 5b; shared locks, processing records and migrations: [Database Transactions and Migrations](../database/transactions-migrations.md). Query and migration tools: project profile (D-21).
 
 ## Models
 
