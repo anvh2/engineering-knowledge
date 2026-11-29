@@ -32,7 +32,8 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | ID | Decision | Implemented in |
 | --- | --- | --- |
 | D-36 | Existing approved database conventions: internal auto-increment IDs by default, separate public Snowflake/UUID identifiers, username naming, UPPER_SNAKE_CASE enums and meaningful JSON column names. Preserve legacy contracts (D-27). | DB-15, DB-19–DB-21 |
-| D-35 | Schema documentation is mandatory for new and changed tables, every column and explicit index. Comments state intent and give synthetic example values or query predicates. Every JSON column has at least one valid example value and key meanings. Use engine-native comments where available; otherwise versioned migration comments or schema documentation. | DB-23, guide ch. 5d |
+| D-35 | Schema documentation is mandatory for new and changed tables, every column and explicit index. Comments state intent and give synthetic example values or query predicates. Every JSON column has at least one valid example value and key meanings. Use engine-native comments where available; otherwise versioned migration comments or schema documentation. | DB-23, guide ch. 5d | 
+| D-37 | Go struct literals: one field per line for multi-field literals; prefer named local variables before function calls, with simple single-field literals allowed inline. Apply legacy scope (D-27). | GO-19, GO-20, Go reference |
 
 ## Release decision (2026-11-28)
 The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.

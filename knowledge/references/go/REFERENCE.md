@@ -119,3 +119,21 @@ Check: a table test that feeds a domain error, a wrapped domain error, an unknow
 
 ## GO-14 size signals (local preference)
 Constructors with many positional dependencies hide coupling and make tests verbose. Options, in order: split the service by responsibility; group cohesive dependencies into a small struct; accept the size and record why. File length alone is not a defect; a file that mixes parsing, validation, persistence and upload usually is.
+
+## GO-19 and GO-20 struct literals
+
+Avoid:
+```go
+submit(ctx, ParticipantInput{AgentID: id, Name: name})
+```
+
+Prefer:
+```go
+participant := ParticipantInput{
+    AgentID: id,
+    Name:    name,
+}
+submit(ctx, participant)
+```
+
+Check changed code for multiple fields on one line and prefer named inputs at call sites. Follow GEN-06 for legacy code.
