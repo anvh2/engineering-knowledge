@@ -122,18 +122,44 @@ Constructors with many positional dependencies hide coupling and make tests verb
 
 ## GO-19 and GO-20 struct literals
 
-Avoid:
+Allowed (simple):
+
 ```go
-submit(ctx, ParticipantInput{AgentID: id, Name: name})
+users = append(users, User{ID: id, Name: name})
+```
+
+Avoid (complex):
+
+```go
+input.Participants = append(input.Participants, core.ParticipantInput{
+    Agent: strings.ToLower(p.profile.Harness), AgentID: p.profile.ID,
+    Name: p.profile.Name, Handle: p.profile.Username,
+    Role: p.profile.Role, Duty: p.duty, Model: p.profile.Model,
+    KnowledgeRoot: p.profile.KnowledgeRoot, Languages: p.profile.Languages,
+    Assigned: p.profile.Assigned, Workdir: p.checkouts[0].Dir,
+})
 ```
 
 Prefer:
+
 ```go
-participant := ParticipantInput{
-    AgentID: id,
-    Name:    name,
+for _, p := range members {
+    participant := core.ParticipantInput{
+        Agent:         strings.ToLower(p.profile.Harness),
+        AgentID:       p.profile.ID,
+        Name:          p.profile.Name,
+        Handle:        p.profile.Username,
+        Role:          p.profile.Role,
+        Duty:          p.duty,
+        Model:         p.profile.Model,
+        KnowledgeRoot: p.profile.KnowledgeRoot,
+        Languages:     p.profile.Languages,
+        Assigned:      p.profile.Assigned,
+        Workdir:       p.checkouts[0].Dir,
+    }
+
+    input.Participants = append(input.Participants, participant)
 }
-submit(ctx, participant)
 ```
 
-Check changed code for multiple fields on one line and prefer named inputs at call sites. Follow GEN-06 for legacy code.
+Check readability at call sites; follow GEN-06 for legacy code.

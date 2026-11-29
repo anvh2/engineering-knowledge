@@ -25,5 +25,5 @@ Status: draft; rules citing an approved decision are owner-approved. Examples, e
 - GO-16 MUST keep objects shared across requests (services, handlers) free of per-request mutable state; per-call state lives in a value created per call; synchronize shared mutable state. [Local proposed policy] (cal: gap)
 - GO-17 SHOULD group related variable declarations in one `var ( ... )` block. [Local approved policy D-29]
 - GO-18 SHOULD handle errors with flat `if` checks, special errors first (`if errors.Is(err, X)`), then `if err != nil`; never `switch` to pick handling, log messages or levels. [Local approved policy D-29]
-- GO-19 MUST format struct literals containing multiple fields with one field per line; align with gofmt. [Local approved policy D-37]
-- GO-20 SHOULD initialize struct literals in meaningfully named local variables before passing them to functions; inline simple single-field literals when clearer. [Local approved policy D-37]
+- GO-19 MUST format struct literals with one field per line, except simple literals of up to four fields with short names and values that remain readable inline; align with gofmt. [Local approved policy D-37]
+- GO-20 SHOULD initialize complex struct literals in meaningfully named local variables before passing them to functions; simple inline literals allowed by GO-19 may be passed directly. [Local approved policy D-37]
