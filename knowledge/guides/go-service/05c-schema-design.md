@@ -6,7 +6,7 @@ capabilities: data
 ---
 # 5c. Schema Design and Naming
 
-Apply DB-12 through DB-18 in the database standard. These conventions are proposed until owner review. The project profile selects the engine and migration tool.
+Apply DB-12 through DB-18 in the database standard. Naming conventions remain proposed except the owner-directed migration, lifecycle status and username rules. The project profile selects the engine and migration tool.
 
 | Object | Convention | Example |
 | --- | --- | --- |
@@ -14,12 +14,13 @@ Apply DB-12 through DB-18 in the database standard. These conventions are propos
 | Column | snake_case | display_name |
 | Primary key | id | id |
 | Foreign key | entity_id or role-qualified | assignee_id |
-| Boolean | is_ or has_ | is_active |
+| Lifecycle | explicit status | status |
+| Boolean | genuinely binary attribute | allow_marketing_emails |
 | Timestamp | _at, UTC | created_at |
 | Date | _date | start_date |
 | Duration | explicit unit | duration_ms |
 | Index | idx_table_columns | idx_issues_status |
-| Unique | uq_table_columns | uq_agents_handle |
+| Unique | uq_table_columns | uq_agents_username |
 | Foreign key | fk_table_column | fk_issues_assignee_id |
 | Check | chk_table_purpose | chk_issues_status |
 | Junction | both entity names | project_repositories |
@@ -32,9 +33,9 @@ Illustrative SQLite DDL, not a required application schema:
 ```sql
 CREATE TABLE agents (
     id TEXT NOT NULL PRIMARY KEY,
-    handle TEXT NOT NULL,
+    username TEXT NOT NULL,
     display_name TEXT NOT NULL,
-    CONSTRAINT uq_agents_handle UNIQUE (handle)
+    CONSTRAINT uq_agents_username UNIQUE (username)
 );
 
 CREATE TABLE issues (
@@ -72,3 +73,5 @@ Use immutable snapshots for historical agent configuration; do not make historic
 - Justify JSON versus relational columns and indexes against query patterns.
 - Verify stale writes, retries and atomic history updates.
 - Review migration compatibility and backfill; test empty database and supported upgrades.
+
+Edit migrations introduced in an unmerged PR in place; do not add corrective migrations for unreleased changes. Preserve released migrations and those applied to official environments. Prefer explicit lifecycle status over boolean flags; use username consistently across database, backend and frontend.
