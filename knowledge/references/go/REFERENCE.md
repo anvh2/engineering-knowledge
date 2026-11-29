@@ -133,7 +133,7 @@ Avoid (complex):
 ```go
 input.Participants = append(input.Participants, core.ParticipantInput{
     Agent: strings.ToLower(p.profile.Harness), AgentID: p.profile.ID,
-    Name: p.profile.Name, Handle: p.profile.Username,
+    Name: p.profile.Name, Username: p.profile.Username,
     Role: p.profile.Role, Duty: p.duty, Model: p.profile.Model,
     KnowledgeRoot: p.profile.KnowledgeRoot, Languages: p.profile.Languages,
     Assigned: p.profile.Assigned, Workdir: p.checkouts[0].Dir,
@@ -148,7 +148,7 @@ for _, p := range members {
         Agent:         strings.ToLower(p.profile.Harness),
         AgentID:       p.profile.ID,
         Name:          p.profile.Name,
-        Handle:        p.profile.Username,
+        Username:      p.profile.Username,
         Role:          p.profile.Role,
         Duty:          p.duty,
         Model:         p.profile.Model,

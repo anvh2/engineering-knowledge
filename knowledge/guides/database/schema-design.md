@@ -13,7 +13,7 @@ Follow [DB-12–DB-23](../../standards/database/STANDARD.md).
 | Table | plural snake_case | agents |
 | Column | snake_case | display_name |
 | Internal primary key | 64-bit integer | id |
-| Public identifier | BIGINT (Snowflake) or VARCHAR(64) (UUID) | uid |
+| Public identifier | 64-bit integer (Snowflake) or native UUID / string | uid |
 | Enum value | UPPER_SNAKE_CASE | IN_PROGRESS |
 | JSON column | business name | assigned |
 | Foreign key column | entity_id or role-qualified | assignee_id |
@@ -38,6 +38,16 @@ See [Schema Documentation](schema-documentation.md) for annotated SQL examples.
 Snowflake allocation must handle worker identity and clock rollback. UUID v4 supports independent generation; UUID v7 adds time ordering. Public IDs are not authorization (SEC-02). A status constraint restricts values, not transitions (ARC-07).
 
 ## Engine adaptations
+
+Prefer native temporal and JSON types where supported; use consistent UTC timestamp precision.
+
+| Type | PostgreSQL | MySQL | SQLite |
+| --- | --- | --- | --- |
+| UUID | UUID | VARCHAR(64) | TEXT |
+| Timestamp | TIMESTAMPTZ | DATETIME(6), UTC | TEXT, ISO 8601 UTC |
+| Date | DATE | DATE | TEXT, YYYY-MM-DD |
+| JSON | JSONB | JSON | TEXT |
+
 
 - PostgreSQL: timestamptz and jsonb are available; row locks can use FOR UPDATE.
 - MySQL: use the selected UID representation, choose UTC timestamp handling and collation explicitly; verify constraint enforcement on the supported version.

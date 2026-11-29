@@ -20,5 +20,7 @@ jobs:
             git diff -- manifest.json dist/knowledge-pack.json | head -200 || true
             exit 1
           fi
+      - name: Audit knowledge consistency
+        run: python3 scripts/audit.py
       - name: Test the exporter and metadata contract
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
