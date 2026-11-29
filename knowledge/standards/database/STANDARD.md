@@ -19,4 +19,16 @@ Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md. Details:
 - DB-10 MUST NOT call another service or publish a message inside a database transaction: record intent in the transaction, make the call with an idempotency key, record the outcome, and reconcile ambiguous results. Prefer a transactional outbox for events. [M1, A2; Local approved policy D-31] (cal: gap)
 - DB-11 MUST give every migration a unique version and validate the full migration set against an empty database in CI. [Local approved policy D-31] (cal: gap)
 
+## Schema naming and design (proposed)
+
+- DB-12 SHOULD use lowercase snake_case identifiers, plural table names, singular column names, `id` for primary keys and `<entity>_id` for foreign keys (role-qualified where necessary). Junction tables name both entities, e.g. `project_repositories`. Avoid reserved words and redundant prefixes. [Local proposed policy]
+- DB-13 SHOULD name booleans with `is_` or `has_`, timestamps with `_at` (UTC), dates with `_date`, and quantities with explicit units where ambiguous (e.g. `duration_ms`). [Local proposed policy]
+- DB-14 SHOULD name indexes `idx_<table>_<columns>`, unique constraints `uq_<table>_<columns>`, foreign keys `fk_<table>_<column>`, and checks `chk_<table>_<purpose>`. Respect engine identifier limits and implicit indexes; document exceptions. [Local proposed policy]
+- DB-15 MUST define primary key strategy, foreign keys and deletion policy, nullability, defaults, business uniqueness and valid status values explicitly. Choose stable identifiers according to project needs; do not mandate UUID, ULID or integer universally. [Local proposed policy]
+- DB-16 SHOULD use relational columns for identity, relationships, lifecycle and frequently queried fields; reserve typed JSON for flexible metadata or immutable configuration snapshots. Define audit timestamps and revision/CAS where required by concurrency. Do not add soft deletion without a retention requirement. [Local proposed policy]
+- DB-17 SHOULD design indexes from actual query predicates, ordering and selectivity; document composite index order and avoid redundant indexes. [Local proposed policy]
+- DB-18 SHOULD name migration files with the project's version format and a descriptive snake_case action (e.g. `004_create_agents.sql`). Preserve applied migrations; document compatibility, backfill and recovery. [Local proposed policy]
+
+See the schema design guide for examples and engine-specific adaptations.
+
 Verification: name the transaction boundary and lock order for each write path; show the unique constraint behind each idempotency key; show the CI job that applies migrations to an empty database.
