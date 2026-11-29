@@ -4,7 +4,7 @@ description: Core engineering principles, knowledge layers, loading rules and th
 group: fundamentals
 capabilities: fundamentals
 ---
-# Engineering DNA (draft)
+# Engineering DNA
 - Optimize for correctness, clarity and maintainability before cleverness.
 - Prefer the simplest adequate design; justify complexity with evidence.
 - Respect existing boundaries, user intent and native agent tools.
@@ -20,4 +20,4 @@ Loading (D-33): bootstrap only entries marked bootstrap whose roles and language
 
 On reusable owner feedback or verified findings, evaluate whether knowledge needs correction; load the knowledge-contribution skill only when needed. Respect task permissions and avoid duplicate rules.
 
-Rule keywords: MUST is required unless an owner-approved exception is recorded; SHOULD is the default, deviate with a stated reason; MAY is permitted. Tags: `[ID]` cites research/sources.md; "Local approved policy D-xx" is owner-approved (research/decisions.md); "Local proposed policy" and "Local preference" await approval. `cal:` markers (established, mixed, gap) record what reviewed repositories showed, not approval.
+Rule keywords: MUST is required unless an owner-approved exception is recorded; SHOULD is the default, deviate with a stated reason; MAY is permitted. Tags: `[ID]` cites research/sources.md; "Local approved policy D-xx" is owner-approved (research/decisions.md); "Local preference" identifies an approved non-binding preference; open research decisions remain unresolved. `cal:` markers (established, mixed, gap) record what reviewed repositories showed, not approval.
