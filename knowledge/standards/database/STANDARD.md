@@ -1,6 +1,6 @@
 ---
 title: Database standard
-description: Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls.
+description: Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls. Includes schema naming and design conventions.
 group: data
 capabilities: data
 ---
