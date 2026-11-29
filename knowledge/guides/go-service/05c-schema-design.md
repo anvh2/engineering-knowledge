@@ -13,7 +13,7 @@ Apply DB-12–DB-22; the database standard is authoritative.
 | Table | plural snake_case | agents |
 | Column | snake_case | display_name |
 | Internal primary key | 64-bit integer | id |
-| Public identifier | Snowflake or UUID | public_id |
+| Public identifier | BIGINT (Snowflake) or VARCHAR(64) (UUID) | uid |
 | Enum value | UPPER_SNAKE_CASE | IN_PROGRESS |
 | JSON column | business name | assigned |
 | Foreign key | entity_id or role-qualified | assignee_id |
@@ -60,12 +60,12 @@ CREATE INDEX idx_issues_assignee_id_status
 
 The composite index illustrates an assignee-filtered status query; validate against actual queries. A status constraint restricts values, not transitions. Enforce transitions and expected revision in the service transaction, and persist related activity in that transaction.
 
-Use immutable snapshots for historical agent configuration; do not make historical runs depend on the current mutable profile. Store comments and activity as separate related records when they need independent ordering, querying or retention. Use auto-increment internal IDs by default. Snowflake suits high-write time-ordered records (orders, payments, messages, events); manage worker IDs and clock rollback. UUID v4 suits independent/offline generation and opaque public IDs; UUID v7 offers time ordering. Store UUIDs in native or compact binary form when supported. Foreign keys use internal keys; public IDs are not authorization. Serialize 64-bit IDs as strings for JavaScript clients.
+Use immutable snapshots for historical agent configuration; do not make historical runs depend on the current mutable profile. Store comments and activity as separate related records when they need independent ordering, querying or retention. Use auto-increment internal IDs by default. Snowflake suits high-write time-ordered records (orders, payments, messages, events); manage worker IDs and clock rollback. UUID v4 suits independent/offline generation and opaque public IDs; UUID v7 offers time ordering. Use `uid BIGINT` for Snowflake and `uid VARCHAR(64)` for UUID, with a unique constraint. Foreign keys use internal keys; public IDs are not authorization. Serialize 64-bit IDs as strings for JavaScript clients.
 
 ## Engine adaptations
 
-- PostgreSQL: native UUID, timestamptz and jsonb are available; row locks can use FOR UPDATE.
-- MySQL: choose UUID representation, UTC timestamp handling and collation explicitly; verify constraint enforcement on the supported version.
+- PostgreSQL: timestamptz and jsonb are available; row locks can use FOR UPDATE.
+- MySQL: use the standard UID representation, choose UTC timestamp handling and collation explicitly; verify constraint enforcement on the supported version.
 - SQLite: enable foreign keys per connection; use explicit NOT NULL for text primary keys, UTC timestamp encoding, and short write transactions or conditional updates instead of FOR UPDATE. JSON validity checks depend on the supported engine build. SQLite serializes writers; WAL does not create concurrent writers.
 - Do not duplicate indexes automatically created by primary or unique constraints. Constraint naming and identifier length limits differ by engine.
 
