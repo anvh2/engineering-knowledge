@@ -62,9 +62,9 @@ if err != nil {
 
 ## Migrations (DB-06, DB-11, D-04)
 
-- Use the project's migration tool with sequential, uniquely versioned files (profile).
+- Prefer golang-migrate for new Go projects; reuse existing tooling. Use uniquely versioned files.
 - Follow the repository's up/down policy (D-04 is open).
-- Never modify previously applied migrations.
+- Edit migrations introduced in an unmerged PR directly; never modify released migrations or migrations applied to official environments.
 - Document column meaning, units, and backfill requirements; keep schema qualification consistent.
 - Align application validation limits with database column constraints.
 - Never use ORM auto-migration against shared databases.
@@ -74,4 +74,3 @@ if err != nil {
 
 For schema naming and design, see [chapter 5c](05c-schema-design.md). Use the project's version format and descriptive action names (DB-18). Test supported upgrades as well as fresh databases; document recovery and any irreversible data changes.
 
-Edit migrations introduced in an unmerged PR in place; do not add corrective migrations for unreleased changes. Preserve released migrations and those applied to official environments. Prefer explicit lifecycle status over boolean flags; use username consistently across database, backend and frontend.
