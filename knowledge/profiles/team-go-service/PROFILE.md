@@ -29,7 +29,7 @@ New services and new repositories use the recommended tool. Legacy services, and
 - **Logging:** inject `logr.Logger`; derive once per method: `logger := log.WithTracingContextValues(s.log, ctx).WithName("Type.Method")`, then `logger.Error(err, "Store.Method")` naming the failed call (GO-11, GO-18).
 - **Errors:** client-facing codes in the service's error catalog package (`internal/errs` or `internal/erp`), built with `ecode`; one numeric scheme per service (D-12); a uniqueness test over the catalog (TST-14).
 - **Business error contract (D-11):** each service follows its documented contract, either status errors mapped by the gateway or HTTP 200 with `Code`/`Message` in the body for business outcomes. A new service records its contract in its README before the first handler.
-- **Models:** typed string statuses stored as `VARCHAR`, `datatypes.JSONType[T]` and `JSONSlice[T]` for typed JSON, snowflake IDs generated in services and exposed as decimal strings.
+- **Models:** typed string statuses stored as `VARCHAR`, `datatypes.JSONType[T]` and `JSONSlice[T]` for typed JSON, Snowflake UIDs generated in services, stored as BIGINT and exposed as decimal strings (DB-15).
 - **Caching and memoization:** key formats centralized in `internal/constant/cache.go`; request-scoped memoization through the existing `reader.With(ctx)` and `reader.Do(ctx, key, load)` helpers.
 - **gRPC clients:** build connections with the shared kit's connection factory once at startup. Until D-15 is resolved, pass per-call deadlines and retry options, because the kit's defaults retry non-transient codes and skip certificate checks.
 - **Jobs:** `--dry-run` (default true), `--batch-size`, `--from-id`, `--to-id`, `--concurrency` (default 1).
