@@ -1,5 +1,5 @@
 ---
-title: "Persistence: schema design and naming"
+title: Persistence schema design and naming
 description: Relational schema naming, constraints, identifiers, indexes and database-specific adaptations.
 group: data
 capabilities: data
