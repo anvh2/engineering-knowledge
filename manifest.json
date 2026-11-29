@@ -50,7 +50,7 @@
       "path": "knowledge/ENGINEERING.md",
       "kind": "engineering",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "group": "fundamentals",
       "capabilities": [
         "fundamentals"
@@ -63,7 +63,7 @@
       "path": "knowledge/roles/architect/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect"
       ],
@@ -79,7 +79,7 @@
       "path": "knowledge/roles/developer/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer"
       ],
@@ -95,7 +95,7 @@
       "path": "knowledge/roles/lead/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "lead"
       ],
@@ -111,7 +111,7 @@
       "path": "knowledge/roles/reviewer/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "reviewer"
       ],
@@ -127,7 +127,7 @@
       "path": "knowledge/standards/general/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "group": "fundamentals",
       "capabilities": [
         "fundamentals"
@@ -153,7 +153,7 @@
       "path": "knowledge/standards/security/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "group": "security",
       "capabilities": [
         "security"
@@ -166,7 +166,7 @@
       "path": "knowledge/standards/delivery/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "group": "operations",
       "capabilities": [
         "ci-cd",
@@ -180,7 +180,7 @@
       "path": "knowledge/standards/architecture/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -198,7 +198,7 @@
       "path": "knowledge/standards/database/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -216,7 +216,7 @@
       "path": "knowledge/standards/messaging/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -234,7 +234,7 @@
       "path": "knowledge/standards/observability/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -252,7 +252,7 @@
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer",
         "reviewer"
@@ -269,7 +269,7 @@
       "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "reviewer"
       ],
@@ -285,7 +285,7 @@
       "path": "knowledge/standards/go/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -303,11 +303,11 @@
     {
       "id": "standards.typescript.STANDARD.md",
       "title": "TypeScript standard",
-      "description": "Uncalibrated TypeScript draft that favours explicit domain types and validated external data.",
+      "description": "Uncalibrated TypeScript standard that favours explicit domain types and validated external data.",
       "path": "knowledge/standards/typescript/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -329,7 +329,7 @@
       "path": "knowledge/skills/code-review/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer",
         "reviewer"
@@ -346,7 +346,7 @@
       "path": "knowledge/skills/debugging/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer",
         "reviewer"
@@ -363,7 +363,7 @@
       "path": "knowledge/skills/technical-design/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -381,7 +381,7 @@
       "path": "knowledge/skills/knowledge-contribution/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "group": "learning",
       "capabilities": [
         "learning"
@@ -407,7 +407,7 @@
       "path": "knowledge/references/go/REFERENCE.md",
       "kind": "references",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -429,7 +429,7 @@
       "path": "knowledge/references/backend-data/REFERENCE.md",
       "kind": "references",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -447,7 +447,7 @@
       "path": "knowledge/profiles/team-go-service/PROFILE.md",
       "kind": "profiles",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -469,7 +469,7 @@
       "path": "knowledge/guides/go-service/README.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -491,7 +491,7 @@
       "path": "knowledge/guides/go-service/01-layout.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -512,7 +512,7 @@
       "path": "knowledge/guides/go-service/02-entrypoints-config.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -534,7 +534,7 @@
       "path": "knowledge/guides/go-service/03-handlers.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -556,7 +556,7 @@
       "path": "knowledge/guides/go-service/04-services.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -578,7 +578,7 @@
       "path": "knowledge/guides/go-service/05-persistence.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -599,7 +599,7 @@
       "path": "knowledge/guides/go-service/05b-transactions-migrations.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -620,7 +620,7 @@
       "path": "knowledge/guides/database/transactions-migrations.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -638,7 +638,7 @@
       "path": "knowledge/guides/database/schema-design.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -656,7 +656,7 @@
       "path": "knowledge/guides/database/schema-documentation.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -675,7 +675,7 @@
       "path": "knowledge/guides/go-service/06-errors-logging.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -697,7 +697,7 @@
       "path": "knowledge/guides/go-service/07-async-jobs.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -719,7 +719,7 @@
       "path": "knowledge/guides/go-service/07b-reconciliation-jobs.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -741,7 +741,7 @@
       "path": "knowledge/guides/go-service/08-concurrency.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -762,7 +762,7 @@
       "path": "knowledge/guides/go-service/09-testing.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -783,7 +783,7 @@
       "path": "knowledge/guides/go-service/09b-test-doubles-integration.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -804,7 +804,7 @@
       "path": "knowledge/guides/go-service/10-delivery.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -826,7 +826,7 @@
       "path": "knowledge/guides/go-service/11-external-calls.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -848,7 +848,7 @@
       "path": "knowledge/guides/go-service/11b-http-files.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",

@@ -4,7 +4,7 @@ description: Stack, recommended and legacy tools, layout, logging, error contrac
 group: development
 capabilities: backend, go-service
 ---
-# Project profile: team Go services (draft)
+# Project profile: team Go services
 The stack, tools and conventions of the team's Go backend services. The guide (knowledge/guides/go-service/) describes reusable patterns; this profile says which tools and names implement them here (D-25). Where a repository's own README or agent spec is more specific, it wins for that repository. Legacy code keeps its existing conventions when changed (GEN-06).
 
 ## Stack

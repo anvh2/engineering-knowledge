@@ -31,6 +31,7 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 
 | ID | Decision | Implemented in |
 | --- | --- | --- |
+| D-01 | Approve all currently published knowledge entries and their existing rules and recommendations, preserving MUST/SHOULD/MAY strength and applicability. Unresolved research alternatives are not automatically selected. | manifest, knowledge, export |
 | D-36 | Existing approved database conventions: internal auto-increment IDs by default, separate public Snowflake/UUID identifiers, username naming, UPPER_SNAKE_CASE enums and meaningful JSON column names. Preserve legacy contracts (D-27). | DB-15, DB-19–DB-21 |
 | D-35 | Schema documentation is mandatory for new and changed tables, every column and explicit index. Comments state intent and give synthetic example values or query predicates. Every JSON column has at least one valid example value and key meanings. Use engine-native comments where available; otherwise versioned migration comments or schema documentation. | DB-23, guide ch. 5d |
 | D-37 | Go struct literals: one field per line except readable simple inline literals of up to four fields with short names and values; prefer named local variables for complex function inputs. Apply legacy scope (D-27). | GO-19, GO-20, Go reference |
@@ -43,7 +44,6 @@ Each item is a conflict between the reviewed repositories, between a repository 
 
 | ID | Question | Options | Recommendation | Affects |
 | --- | --- | --- | --- | --- |
-| D-01 | Promote the calibrated drafts to approved? | approve all; approve per standard; keep draft | Approve per standard after reading the `cal: gap` rules, which change current practice the most | all standards |
 | D-02 | Where may a shared persistence interface live? | consumer-side only (strict GO-03); allow a producer-side `Store` with `WithTransaction` composed of small interfaces | Allow the store exception; forbid producer-side interfaces for single-implementation services | GO-03 |
 | D-04 | Migrations: forward-only or paired up/down? | forward-only plus restore plan; paired up/down | Forward-only with a written rollback plan for risky changes; down files are optional and rarely tested | DB-06 |
 | D-05 | Keep size thresholds (about 6 dependencies, about 1000 lines)? | keep as review prompts; drop; enforce via lint (cyclop, funlen) | Keep as prompts only; enforce complexity via the existing lint where configured | GO-14 |

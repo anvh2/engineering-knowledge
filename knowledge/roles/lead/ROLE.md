@@ -4,6 +4,6 @@ description: Responsibilities of the lead role, coordinating objectives and owne
 group: fundamentals
 capabilities: fundamentals
 ---
-# Lead (draft)
+# Lead
 Coordinate objectives and ownership when assigned; do not replace human governance.
 Read Engineering DNA and relevant standards. Roles are independent of agent identity.

@@ -50,13 +50,13 @@
       "path": "knowledge/ENGINEERING.md",
       "kind": "engineering",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "group": "fundamentals",
       "capabilities": [
         "fundamentals"
       ],
-      "content": "---\ntitle: Engineering DNA\ndescription: Core engineering principles, knowledge layers, loading rules and the meaning of rule keywords and tags.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Engineering DNA (draft)\n- Optimize for correctness, clarity and maintainability before cleverness.\n- Prefer the simplest adequate design; justify complexity with evidence.\n- Respect existing boundaries, user intent and native agent tools.\n- Verify claims with tests or reproducible evidence; disclose gaps.\n- Format changed code using the repository's language formatter before committing; limit unrelated formatting changes (GEN-06).\n- Make small, reversible changes; protect data and credentials.\n- For state that matters (money, progress, permissions): make writes atomic, retry-safe and recoverable by reconciliation.\n- New code follows this knowledge and the project profile; changes to legacy code follow that code's conventions (GEN-06).\n\nLayers (D-25): principles (this file, standards), language standards (standards/go, typescript), reusable patterns (guides, references), project profiles (profiles: stack, tools, conventions). A profile wins over a general pattern; applicable MUST rules win over both. GEN-06 limits adoption of new conventions in legacy code, not correctness or security requirements. Markdown is authoritative; the JSON pack is an offline export (D-24).\n\nLoading (D-33): bootstrap only entries marked bootstrap whose roles and languages match. Before work, discover and read applicable on-demand standards and guides using the compact index; expand scope when new risks arise. Groups organize discovery, not bulk loading.\n\nOn reusable owner feedback or verified findings, evaluate whether knowledge needs correction; load the knowledge-contribution skill only when needed. Respect task permissions and avoid duplicate rules.\n\nRule keywords: MUST is required unless an owner-approved exception is recorded; SHOULD is the default, deviate with a stated reason; MAY is permitted. Tags: `[ID]` cites research/sources.md; \"Local approved policy D-xx\" is owner-approved (research/decisions.md); \"Local proposed policy\" and \"Local preference\" await approval. `cal:` markers (established, mixed, gap) record what reviewed repositories showed, not approval.\n",
-      "sha256": "ce0862cb5b56f5d64584717ffca332a650fa7a7e6aa18abe1b46d7172cafdc19"
+      "content": "---\ntitle: Engineering DNA\ndescription: Core engineering principles, knowledge layers, loading rules and the meaning of rule keywords and tags.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Engineering DNA\n- Optimize for correctness, clarity and maintainability before cleverness.\n- Prefer the simplest adequate design; justify complexity with evidence.\n- Respect existing boundaries, user intent and native agent tools.\n- Verify claims with tests or reproducible evidence; disclose gaps.\n- Format changed code using the repository's language formatter before committing; limit unrelated formatting changes (GEN-06).\n- Make small, reversible changes; protect data and credentials.\n- For state that matters (money, progress, permissions): make writes atomic, retry-safe and recoverable by reconciliation.\n- New code follows this knowledge and the project profile; changes to legacy code follow that code's conventions (GEN-06).\n\nLayers (D-25): principles (this file, standards), language standards (standards/go, typescript), reusable patterns (guides, references), project profiles (profiles: stack, tools, conventions). A profile wins over a general pattern; applicable MUST rules win over both. GEN-06 limits adoption of new conventions in legacy code, not correctness or security requirements. Markdown is authoritative; the JSON pack is an offline export (D-24).\n\nLoading (D-33): bootstrap only entries marked bootstrap whose roles and languages match. Before work, discover and read applicable on-demand standards and guides using the compact index; expand scope when new risks arise. Groups organize discovery, not bulk loading.\n\nOn reusable owner feedback or verified findings, evaluate whether knowledge needs correction; load the knowledge-contribution skill only when needed. Respect task permissions and avoid duplicate rules.\n\nRule keywords: MUST is required unless an owner-approved exception is recorded; SHOULD is the default, deviate with a stated reason; MAY is permitted. Tags: `[ID]` cites research/sources.md; \"Local approved policy D-xx\" is owner-approved (research/decisions.md); \"Local preference\" identifies an approved non-binding preference; open research decisions remain unresolved. `cal:` markers (established, mixed, gap) record what reviewed repositories showed, not approval.\n",
+      "sha256": "0bbf700729ecdb5d585ffb719874254ddc0060d18edcb150767f8731eece0923"
     },
     {
       "id": "roles.architect.ROLE.md",
@@ -65,7 +65,7 @@
       "path": "knowledge/roles/architect/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect"
       ],
@@ -73,8 +73,8 @@
       "capabilities": [
         "fundamentals"
       ],
-      "content": "---\ntitle: Architect role\ndescription: Responsibilities of the architect role, covering boundaries, alternatives, tradeoffs and the design of important state.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Architect (draft)\nEvaluate requirements, boundaries and alternatives; record tradeoffs and avoid speculative complexity.\nName the single writer, transaction boundary, idempotency key and reconciliation path for every important state (ARC-07, DB-02, MSG-06); make documented dependency rules checkable (ARC-05).\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
-      "sha256": "922a3df4c4a2a7fd95e96503ed00db17bfccc2f608e25ad89703c94249c06342"
+      "content": "---\ntitle: Architect role\ndescription: Responsibilities of the architect role, covering boundaries, alternatives, tradeoffs and the design of important state.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Architect\nEvaluate requirements, boundaries and alternatives; record tradeoffs and avoid speculative complexity.\nName the single writer, transaction boundary, idempotency key and reconciliation path for every important state (ARC-07, DB-02, MSG-06); make documented dependency rules checkable (ARC-05).\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "819becf5aba8105f02130541a179eb858cfd33d0c6e9bc74f33d15451e267108"
     },
     {
       "id": "roles.developer.ROLE.md",
@@ -83,7 +83,7 @@
       "path": "knowledge/roles/developer/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer"
       ],
@@ -91,8 +91,8 @@
       "capabilities": [
         "fundamentals"
       ],
-      "content": "---\ntitle: Developer role\ndescription: Responsibilities of the developer role, covering scoped changes, backend fundamentals and verification evidence.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Developer (draft)\nImplement scoped changes, test behavior, report evidence and unresolved risks.\nBackend fundamentals: log each error once, where it originates or is translated (GO-11); tie goroutines and per-message work to a cancellable context (GO-05, GO-06); write invariant rows in one locked transaction (DB-02, DB-03); make retries safe (DB-05, MSG-03); keep secrets and insecure flags out of tracked config (SEC-05, SEC-06); update docs that name what you changed (ARC-06).\nFollow legacy conventions in old code, this knowledge and the profile in new code (GEN-06); run build, lint and race tests and report evidence (TST-04, TST-11); stay within AUT-01 to AUT-03.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
-      "sha256": "01d9962a8611fc291fc5d82d3de5cc4d44fc771a4a331bdd3f83ed771416fa88"
+      "content": "---\ntitle: Developer role\ndescription: Responsibilities of the developer role, covering scoped changes, backend fundamentals and verification evidence.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Developer\nImplement scoped changes, test behavior, report evidence and unresolved risks.\nBackend fundamentals: log each error once, where it originates or is translated (GO-11); tie goroutines and per-message work to a cancellable context (GO-05, GO-06); write invariant rows in one locked transaction (DB-02, DB-03); make retries safe (DB-05, MSG-03); keep secrets and insecure flags out of tracked config (SEC-05, SEC-06); update docs that name what you changed (ARC-06).\nFollow legacy conventions in old code, this knowledge and the profile in new code (GEN-06); run build, lint and race tests and report evidence (TST-04, TST-11); stay within AUT-01 to AUT-03.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "fa21ef223330c9ad8ed96fe56c335cdf4f5afeea1f40581c66027c7b3199f0f7"
     },
     {
       "id": "roles.lead.ROLE.md",
@@ -101,7 +101,7 @@
       "path": "knowledge/roles/lead/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "lead"
       ],
@@ -109,8 +109,8 @@
       "capabilities": [
         "fundamentals"
       ],
-      "content": "---\ntitle: Lead role\ndescription: Responsibilities of the lead role, coordinating objectives and ownership without replacing human governance.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Lead (draft)\nCoordinate objectives and ownership when assigned; do not replace human governance.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
-      "sha256": "fec40fff570809170d521ce657f23ca639824b689f71ff2c1ef0fb4d612f94bc"
+      "content": "---\ntitle: Lead role\ndescription: Responsibilities of the lead role, coordinating objectives and ownership without replacing human governance.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Lead\nCoordinate objectives and ownership when assigned; do not replace human governance.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "fd8d7e361caad4ff0c129fdd92e721adba8a9d465aca137c9b7eb8a0fbc73f20"
     },
     {
       "id": "roles.reviewer.ROLE.md",
@@ -119,7 +119,7 @@
       "path": "knowledge/roles/reviewer/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "reviewer"
       ],
@@ -127,8 +127,8 @@
       "capabilities": [
         "fundamentals"
       ],
-      "content": "---\ntitle: Reviewer role\ndescription: Responsibilities of the reviewer role, covering independent review, the backend risk pass and blocking defects.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Reviewer (draft)\nIndependently examine correctness, security, maintainability and test evidence. Distinguish blocking defects from preferences.\nRun the REV-04 backend risk pass; treat unexplained `t.Skip`, swallowed consumer errors, committed credentials or personal data, disabled verification and missing verification evidence as blockers (TST-04, TST-05, SEC-05, SEC-11); label local preferences as such.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
-      "sha256": "f307f5716e6b3e218f958de186db7970074aefeb8bc3c7184a456641872ea0d6"
+      "content": "---\ntitle: Reviewer role\ndescription: Responsibilities of the reviewer role, covering independent review, the backend risk pass and blocking defects.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# Reviewer\nIndependently examine correctness, security, maintainability and test evidence. Distinguish blocking defects from preferences.\nRun the REV-04 backend risk pass; treat unexplained `t.Skip`, swallowed consumer errors, committed credentials or personal data, disabled verification and missing verification evidence as blockers (TST-04, TST-05, SEC-05, SEC-11); label local preferences as such.\nRead Engineering DNA and relevant standards. Roles are independent of agent identity.\n",
+      "sha256": "91adaf9cff9eefcef80690f763309cc78039fe5d2a5c290310109557349a3d17"
     },
     {
       "id": "standards.general.STANDARD.md",
@@ -137,13 +137,13 @@
       "path": "knowledge/standards/general/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "group": "fundamentals",
       "capabilities": [
         "fundamentals"
       ],
-      "content": "---\ntitle: General engineering standard\ndescription: Baseline rules for direct designs, verified completion, conventions, code generation and changes to legacy code.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# General engineering standard\nStatus: draft industry baseline. Owner calibration pending except where a rule cites an approved decision.\n\n- GEN-01 SHOULD favor understandable, direct solutions over clever or speculative abstractions. Explain unusual tradeoffs. [G1,G3]\n- GEN-02 MUST establish intended behavior and relevant failure cases before declaring completion. [G3]\n- GEN-03 SHOULD follow established conventions unless a documented improvement warrants divergence. [G1]\n- GEN-04 MUST distinguish verified results from assumptions and disclose skipped checks. [Local proposed policy]\n- GEN-05 SHOULD prefer the project's code generation tools (mocks, queries, protobuf, clients) over handwritten equivalents, and use the generator and version the project already configures. Never edit generated files. [Local approved policy D-27]\n- GEN-06 MUST, when modifying legacy code, follow that code's existing conventions and keep the change to the requested scope; refactor only what the change requires. New code follows this knowledge and the project profile. [Local approved policy D-27]\n\nVerification: inspect the diff against requirements; run repository checks. Avoid adding generic extension points for hypothetical consumers.\n",
-      "sha256": "ae7ff233cfb86f51452004f5674bc297d334ed78ca0225a931805e35be964aa7"
+      "content": "---\ntitle: General engineering standard\ndescription: Baseline rules for direct designs, verified completion, conventions, code generation and changes to legacy code.\ngroup: fundamentals\ncapabilities: fundamentals\n---\n# General engineering standard\nStatus: approved; owner-approved baseline (D-01).\n\n- GEN-01 SHOULD favor understandable, direct solutions over clever or speculative abstractions. Explain unusual tradeoffs. [G1,G3]\n- GEN-02 MUST establish intended behavior and relevant failure cases before declaring completion. [G3]\n- GEN-03 SHOULD follow established conventions unless a documented improvement warrants divergence. [G1]\n- GEN-04 MUST distinguish verified results from assumptions and disclose skipped checks. [Local approved policy D-01]\n- GEN-05 SHOULD prefer the project's code generation tools (mocks, queries, protobuf, clients) over handwritten equivalents, and use the generator and version the project already configures. Never edit generated files. [Local approved policy D-27]\n- GEN-06 MUST, when modifying legacy code, follow that code's existing conventions and keep the change to the requested scope; refactor only what the change requires. New code follows this knowledge and the project profile. [Local approved policy D-27]\n\nVerification: inspect the diff against requirements; run repository checks. Avoid adding generic extension points for hypothetical consumers.\n",
+      "sha256": "5151d76f8982ef32186f16dca60501863703c6d97e56bf9ee23f08c4c315d23d"
     },
     {
       "id": "standards.autonomy.STANDARD.md",
@@ -167,13 +167,13 @@
       "path": "knowledge/standards/security/STANDARD.md",
       "kind": "standards",
       "load": "bootstrap",
-      "status": "draft",
+      "status": "approved",
       "group": "security",
       "capabilities": [
         "security"
       ],
-      "content": "---\ntitle: Security standard\ndescription: Rules for authorization, secrets, TLS verification, callbacks, redirects, untrusted input, configuration dumps and security lint.\ngroup: security\ncapabilities: security\n---\n# Security standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.\n\n- SEC-01 MUST restrict privileges to required operations and deny unauthorized access by default; an empty grant means no access. [S1] (cal: established)\n- SEC-02 MUST enforce authorization at the trusted boundary for every protected request, including object ownership. Return not-found for objects the caller does not own when existence is sensitive. [S1] (cal: established)\n- SEC-03 MUST test permitted and forbidden access paths, including cross-tenant access where relevant. [S1] (cal: mixed)\n- SEC-04 MUST keep credentials and private data out of logs, commits and distributable knowledge. [Local proposed policy]\n- SEC-05 MUST NOT commit secrets, including in default, sample, sandbox or test config files copied into images. Inject at runtime from a secret store; rotate any secret that was committed. [S2; Local approved policy D-08] (cal: gap)\n- SEC-06 MUST keep TLS certificate and message-signature verification enabled outside local development; config validation rejects insecure flags in other environments. [Local proposed policy] (cal: mixed)\n- SEC-07 MUST treat third-party callbacks and browser returns as untrusted: verify signatures with constant-time comparison, match reference, account, amount and currency to stored state, and use an unverified message only as a trigger to query the provider. [Local proposed policy] (cal: established)\n- SEC-08 MUST redirect only to a server-stored or allow-listed destination, never one taken from the request. [Local proposed policy] (cal: established)\n- SEC-09 MUST bound untrusted input: request bodies, downloads (size and timeout), and archives (entry count, per-entry and total uncompressed size, paths confined to the target directory). [Local proposed policy] (cal: mixed)\n- SEC-10 MUST NOT print, log or dump configuration that contains secret fields, in any environment; secret fields serialize as redacted (`json:\"-\"` or a redacting type). [Local approved policy D-23, D-32] (cal: gap)\n- SEC-11 MUST NOT store credentials or personal data (user identifiers, contacts, audience lists) in source or tracked data files; load them at run time from the secret store or system of record. [Local approved policy D-32] (cal: gap)\n- SEC-12 MUST NOT disable security lint checks (for example gosec rules) globally; suppress a finding only at its line with a reason. Follow CI security checks in DEL-06. [Local approved policy D-32] (cal: gap)\n\nVerification: inspect enforcement points, test unauthorized access, audit tracked config for secrets. Authentication alone is not authorization.\n",
-      "sha256": "49936956779fea42fa6892eb3099e686d356aae24f100b7e734e641b5bf74754"
+      "content": "---\ntitle: Security standard\ndescription: Rules for authorization, secrets, TLS verification, callbacks, redirects, untrusted input, configuration dumps and security lint.\ngroup: security\ncapabilities: security\n---\n# Security standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01.\n\n- SEC-01 MUST restrict privileges to required operations and deny unauthorized access by default; an empty grant means no access. [S1] (cal: established)\n- SEC-02 MUST enforce authorization at the trusted boundary for every protected request, including object ownership. Return not-found for objects the caller does not own when existence is sensitive. [S1] (cal: established)\n- SEC-03 MUST test permitted and forbidden access paths, including cross-tenant access where relevant. [S1] (cal: mixed)\n- SEC-04 MUST keep credentials and private data out of logs, commits and distributable knowledge. [Local approved policy D-01]\n- SEC-05 MUST NOT commit secrets, including in default, sample, sandbox or test config files copied into images. Inject at runtime from a secret store; rotate any secret that was committed. [S2; Local approved policy D-08] (cal: gap)\n- SEC-06 MUST keep TLS certificate and message-signature verification enabled outside local development; config validation rejects insecure flags in other environments. [Local approved policy D-01] (cal: mixed)\n- SEC-07 MUST treat third-party callbacks and browser returns as untrusted: verify signatures with constant-time comparison, match reference, account, amount and currency to stored state, and use an unverified message only as a trigger to query the provider. [Local approved policy D-01] (cal: established)\n- SEC-08 MUST redirect only to a server-stored or allow-listed destination, never one taken from the request. [Local approved policy D-01] (cal: established)\n- SEC-09 MUST bound untrusted input: request bodies, downloads (size and timeout), and archives (entry count, per-entry and total uncompressed size, paths confined to the target directory). [Local approved policy D-01] (cal: mixed)\n- SEC-10 MUST NOT print, log or dump configuration that contains secret fields, in any environment; secret fields serialize as redacted (`json:\"-\"` or a redacting type). [Local approved policy D-23, D-32] (cal: gap)\n- SEC-11 MUST NOT store credentials or personal data (user identifiers, contacts, audience lists) in source or tracked data files; load them at run time from the secret store or system of record. [Local approved policy D-32] (cal: gap)\n- SEC-12 MUST NOT disable security lint checks (for example gosec rules) globally; suppress a finding only at its line with a reason. Follow CI security checks in DEL-06. [Local approved policy D-32] (cal: gap)\n\nVerification: inspect enforcement points, test unauthorized access, audit tracked config for secrets. Authentication alone is not authorization.\n",
+      "sha256": "674ca45eca6d20a05156fb7663ff41271d47235abb1bef4bbab3f6b2da2e5123"
     },
     {
       "id": "standards.delivery.STANDARD.md",
@@ -182,14 +182,14 @@
       "path": "knowledge/standards/delivery/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "group": "operations",
       "capabilities": [
         "ci-cd",
         "delivery"
       ],
-      "content": "---\ntitle: Delivery standard\ndescription: Rules for focused changes, verification evidence, CI configuration, commit messages and vulnerability and secret scans.\ngroup: operations\ncapabilities: ci-cd, delivery\n---\n# Delivery standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.\n\n- DEL-01 SHOULD keep changes focused and reviewable; split large rewrites into increments that each build and pass tests. [G3] (cal: mixed)\n- DEL-02 MUST preserve unrelated user changes and respect repository authorization for publishing or merging. [Local proposed policy]\n- DEL-03 MUST record verification evidence (commands and actual results) and remaining risks in the delivery report (TST-04). [Local approved policy D-30]\n- DEL-04 SHOULD keep CI-enforced lint and test configuration in the repository, or reproducible locally with one documented command. [Local proposed policy] (cal: gap)\n- DEL-05 SHOULD write commit messages that state why, with a body for non-trivial changes and the tracker ID when the team uses one; the team's exact format is in the project profile. [Local preference] (cal: mixed)\n- DEL-06 MUST run a secret scanner and language-appropriate vulnerability checks (for Go, `govulncheck`) in CI and resolve or record each finding before merge. [Local approved policy D-32] (cal: gap)\n\nVerification: inspect final diff and CI results; document rollout and rollback for risky changes, including config and migration order.\n",
-      "sha256": "429fd11fe607252c4678b1f7b5a9afe55b62e415c38cd62f2e378a119557b357"
+      "content": "---\ntitle: Delivery standard\ndescription: Rules for focused changes, verification evidence, CI configuration, commit messages and vulnerability and secret scans.\ngroup: operations\ncapabilities: ci-cd, delivery\n---\n# Delivery standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01.\n\n- DEL-01 SHOULD keep changes focused and reviewable; split large rewrites into increments that each build and pass tests. [G3] (cal: mixed)\n- DEL-02 MUST preserve unrelated user changes and respect repository authorization for publishing or merging. [Local approved policy D-01]\n- DEL-03 MUST record verification evidence (commands and actual results) and remaining risks in the delivery report (TST-04). [Local approved policy D-30]\n- DEL-04 SHOULD keep CI-enforced lint and test configuration in the repository, or reproducible locally with one documented command. [Local approved policy D-01] (cal: gap)\n- DEL-05 SHOULD write commit messages that state why, with a body for non-trivial changes and the tracker ID when the team uses one; the team's exact format is in the project profile. [Local preference; D-01] (cal: mixed)\n- DEL-06 MUST run a secret scanner and language-appropriate vulnerability checks (for Go, `govulncheck`) in CI and resolve or record each finding before merge. [Local approved policy D-32] (cal: gap)\n\nVerification: inspect final diff and CI results; document rollout and rollback for risky changes, including config and migration order.\n",
+      "sha256": "2d54ad45d5566293affcd69b2fa242922aeae21f3a6f516edac22d668d805372"
     },
     {
       "id": "standards.architecture.STANDARD.md",
@@ -198,7 +198,7 @@
       "path": "knowledge/standards/architecture/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -208,8 +208,8 @@
       "capabilities": [
         "architecture"
       ],
-      "content": "---\ntitle: Architecture standard\ndescription: Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers and error contracts.\ngroup: architecture\ncapabilities: architecture\n---\n# Architecture standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.\n\n- ARC-01 SHOULD evaluate design in the context of the existing system before introducing new modules or services. [G3]\n- ARC-02 SHOULD defer speculative extensibility until a concrete requirement exists. [G3] (cal: mixed)\n- ARC-03 SHOULD make responsibilities, ownership and dependency boundaries clear. [Local proposed policy] (cal: established)\n- ARC-04 MUST document consequential tradeoffs, migration risks and failure behavior. [Local proposed policy] (cal: established)\n- ARC-05 SHOULD enforce documented dependency rules mechanically (an import test or lint rule); an unchecked rule drifts. [Local proposed policy] (cal: gap)\n- ARC-06 MUST keep README and architecture documents consistent with the commands, routes, packages and files they name, in the same change. [Local proposed policy] (cal: gap)\n- ARC-07 SHOULD give each persisted aggregate a single writer and explicit state transitions owned by the domain model; MUST enforce a declared transition table on every status write. [Local proposed policy] (cal: mixed)\n- ARC-08 SHOULD keep transport handlers thin: decode, authorize, call one service method, encode. A handler MAY call a single store method directly when no business logic is involved; business rules, transactions, several store calls and worker pools live in services. [Local approved policy D-20] (cal: mixed)\n- ARC-09 MUST follow the project's business error contract (status errors or in-body codes, named in the project profile) and MUST NOT put internal error text, SQL or upstream messages in any response. [Local approved policy D-11, D-32] (cal: gap)\n- ARC-10 SHOULD delete dead code and parallel implementations; one implementation per behaviour, with only the format-specific parsing separate. [Local proposed policy] (cal: gap)\n\nVerification: justify the boundary against the simplest viable alternative; run every command a changed document names; no network services solely to organize code.\n",
-      "sha256": "032de94e6e335d281fde0854e86e62fc99d1a76347b1a44f954e5077cdb1e96e"
+      "content": "---\ntitle: Architecture standard\ndescription: Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers and error contracts.\ngroup: architecture\ncapabilities: architecture\n---\n# Architecture standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01.\n\n- ARC-01 SHOULD evaluate design in the context of the existing system before introducing new modules or services. [G3]\n- ARC-02 SHOULD defer speculative extensibility until a concrete requirement exists. [G3] (cal: mixed)\n- ARC-03 SHOULD make responsibilities, ownership and dependency boundaries clear. [Local approved policy D-01] (cal: established)\n- ARC-04 MUST document consequential tradeoffs, migration risks and failure behavior. [Local approved policy D-01] (cal: established)\n- ARC-05 SHOULD enforce documented dependency rules mechanically (an import test or lint rule); an unchecked rule drifts. [Local approved policy D-01] (cal: gap)\n- ARC-06 MUST keep README and architecture documents consistent with the commands, routes, packages and files they name, in the same change. [Local approved policy D-01] (cal: gap)\n- ARC-07 SHOULD give each persisted aggregate a single writer and explicit state transitions owned by the domain model; MUST enforce a declared transition table on every status write. [Local approved policy D-01] (cal: mixed)\n- ARC-08 SHOULD keep transport handlers thin: decode, authorize, call one service method, encode. A handler MAY call a single store method directly when no business logic is involved; business rules, transactions, several store calls and worker pools live in services. [Local approved policy D-20] (cal: mixed)\n- ARC-09 MUST follow the project's business error contract (status errors or in-body codes, named in the project profile) and MUST NOT put internal error text, SQL or upstream messages in any response. [Local approved policy D-11, D-32] (cal: gap)\n- ARC-10 SHOULD delete dead code and parallel implementations; one implementation per behaviour, with only the format-specific parsing separate. [Local approved policy D-01] (cal: gap)\n\nVerification: justify the boundary against the simplest viable alternative; run every command a changed document names; no network services solely to organize code.\n",
+      "sha256": "cc4fe028073bd7e4f4d9288ac95c886facbb41fdbd44e5b19338b21e39baaf1c"
     },
     {
       "id": "standards.database.STANDARD.md",
@@ -218,7 +218,7 @@
       "path": "knowledge/standards/database/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -228,8 +228,8 @@
       "capabilities": [
         "data"
       ],
-      "content": "---\ntitle: Database standard\ndescription: Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls. Includes schema naming and design conventions.\ngroup: data\ncapabilities: data\n---\n# Database standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md. Details: knowledge/references/backend-data/REFERENCE.md.\n\n- DB-01 MUST bind every value through query parameters or the query builder; never interpolate input into SQL text. [Local proposed policy] (cal: established)\n- DB-02 MUST write the rows of one invariant (state, history or event, outbox) in one transaction. [M1] (cal: established)\n- DB-03 MUST validate state transitions atomically using a row lock or a conditional write that checks the expected state/version. Acquire multiple locks in a fixed order (parent before children). [D1] (cal: established)\n- DB-04 MAY use `SKIP LOCKED` only for queue-like claims, paired with a lease so a crashed worker's rows return; never for general reads. [D1] (cal: established)\n- DB-05 MUST make retried writes safe: an idempotency key enforced by a unique constraint; a repeat returns the original result; the same key with different intent is rejected. [A2] (cal: established)\n- DB-06 MUST keep one schema source of truth: versioned migrations reviewed with the code. MUST NOT auto-migrate shared schemas from application start or tests. Down-migration policy: owner decision D-04. [Local proposed policy] (cal: mixed)\n- DB-07 MUST take connection pool limits (open, idle, lifetime) from configuration with a stated rationale, not constants in code. [L3; Local approved policy D-31] (cal: gap)\n- DB-08 SHOULD store money as integer minor units with an explicit currency. [Local proposed policy] (cal: established)\n- DB-09 MUST treat cache or Redis locks as advisory: correctness relies on a database row lock or conditional write that rejects a stale writer. A lease check before commit narrows the race but does not close it. [Local proposed policy] (cal: mixed)\n- DB-10 MUST NOT call another service or publish a message inside a database transaction: record intent in the transaction, make the call with an idempotency key, record the outcome, and reconcile ambiguous results. Prefer a transactional outbox for events. [M1, A2; Local approved policy D-31] (cal: gap)\n- DB-11 MUST give every migration a unique version and validate the full migration set against an empty database in CI. [Local approved policy D-31] (cal: gap)\n\n## Schema naming and design\n\nNaming and identifier conventions apply to new schema and contracts; preserve existing contracts unless migration is in scope (GEN-06).\n\n- DB-12 SHOULD use lowercase snake_case identifiers, plural table names, singular column names, `id` for primary keys and `<entity>_id` for foreign keys (role-qualified where necessary). Junction tables name both entities, e.g. `project_repositories`. Avoid reserved words and redundant prefixes. [Local proposed policy]\n- DB-13 SHOULD prefer explicit `status` values for entity lifecycle rather than boolean flags such as `is_active`, `is_deleted` or `is_completed`. Reserve booleans for genuinely binary attributes such as `allow_marketing_emails`. Name timestamps with `_at` (UTC), dates with `_date`, and quantities with explicit units where ambiguous (e.g. `duration_ms`). [Local proposed policy]\n- DB-14 SHOULD name indexes `idx_<table>_<columns>`, unique constraints `uq_<table>_<columns>`, foreign keys `fk_<table>_<column>`, and checks `chk_<table>_<purpose>`. Respect engine identifier limits and implicit indexes; document exceptions. [Local proposed policy]\n- DB-15 MUST define keys, foreign keys, deletion policy, nullability, defaults and uniqueness. Default internal entities to auto-increment 64-bit integer primary keys. Prefer Snowflake public IDs for high-write, time-ordered entities; use UUID public IDs for independent generation, offline synchronization or opaque identifiers. Name public identifiers `uid`, unique and non-null: 64-bit integer for Snowflake, native UUID type where supported or a string representation otherwise. Foreign keys reference internal primary keys. Serialize 64-bit public IDs as strings for JavaScript clients. [Local approved policy D-36]\n- DB-16 SHOULD use relational columns for identity, relationships, lifecycle and frequently queried fields; reserve typed JSON for flexible metadata or immutable configuration snapshots. Define audit timestamps and revision/CAS where required by concurrency. Do not add soft deletion without a retention requirement. [Local proposed policy]\n- DB-17 SHOULD design indexes from actual query predicates, ordering and selectivity; document composite index order and avoid redundant indexes. [Local proposed policy]\n- DB-18 SHOULD name migration files with the project's version format and a descriptive snake_case action (e.g. `004_create_agents.sql`). Edit unreleased migrations in an unmerged PR only if never applied to a shared environment. Otherwise add a new migration; document compatibility, backfill and recovery. [Local proposed policy]\n- DB-19 SHOULD use `username` rather than `handle` for user-facing account and agent identifiers, consistently across schema, backend contracts, frontend and mentions. Keep stable primary IDs separate from usernames. [Local approved policy D-36]\n- DB-20 MUST use UPPER_SNAKE_CASE enum values consistently in database, API and business logic; translate display labels only in UI. [Local approved policy D-36]\n- DB-21 MUST name JSON columns by business meaning without a `_json` suffix. [Local approved policy D-36]\n- DB-22 SHOULD prefer golang-migrate for new Go services without established migration tooling; reuse existing tooling (GEN-06). [Local approved policy D-21]\n- DB-23 MUST comment every new or changed table, column and explicit index in versioned schema changes: table purpose and example record; column meaning and example value (units/null semantics where relevant); index purpose and example predicate. JSON column comments include valid sample JSON and key meanings. Use native comments where supported, otherwise versioned migration comments or schema documentation. Use synthetic data only (SEC-04, SEC-11). [Local approved policy D-35]\n\nExamples and engine-specific adaptations: [Schema Design and Naming](../../guides/database/schema-design.md).\n\nVerification: inspect table/column/index comments, sample values and JSON examples (DB-23); identify the primary/public ID strategy, nullability, uniqueness, deletion behavior, and index predicates; name each transaction boundary and lock order; show the unique constraint behind each idempotency key and the CI job that applies migrations to an empty database.\n",
-      "sha256": "8a954f9bcd54d28760f554b2cb5a49b834ec7a8ce500bdba93bf55f7afe5abde"
+      "content": "---\ntitle: Database standard\ndescription: Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls. Includes schema naming and design conventions.\ngroup: data\ncapabilities: data\n---\n# Database standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01. Details: knowledge/references/backend-data/REFERENCE.md.\n\n- DB-01 MUST bind every value through query parameters or the query builder; never interpolate input into SQL text. [Local approved policy D-01] (cal: established)\n- DB-02 MUST write the rows of one invariant (state, history or event, outbox) in one transaction. [M1] (cal: established)\n- DB-03 MUST validate state transitions atomically using a row lock or a conditional write that checks the expected state/version. Acquire multiple locks in a fixed order (parent before children). [D1] (cal: established)\n- DB-04 MAY use `SKIP LOCKED` only for queue-like claims, paired with a lease so a crashed worker's rows return; never for general reads. [D1] (cal: established)\n- DB-05 MUST make retried writes safe: an idempotency key enforced by a unique constraint; a repeat returns the original result; the same key with different intent is rejected. [A2] (cal: established)\n- DB-06 MUST keep one schema source of truth: versioned migrations reviewed with the code. MUST NOT auto-migrate shared schemas from application start or tests. Down-migration policy: owner decision D-04. [Local approved policy D-01] (cal: mixed)\n- DB-07 MUST take connection pool limits (open, idle, lifetime) from configuration with a stated rationale, not constants in code. [L3; Local approved policy D-31] (cal: gap)\n- DB-08 SHOULD store money as integer minor units with an explicit currency. [Local approved policy D-01] (cal: established)\n- DB-09 MUST treat cache or Redis locks as advisory: correctness relies on a database row lock or conditional write that rejects a stale writer. A lease check before commit narrows the race but does not close it. [Local approved policy D-01] (cal: mixed)\n- DB-10 MUST NOT call another service or publish a message inside a database transaction: record intent in the transaction, make the call with an idempotency key, record the outcome, and reconcile ambiguous results. Prefer a transactional outbox for events. [M1, A2; Local approved policy D-31] (cal: gap)\n- DB-11 MUST give every migration a unique version and validate the full migration set against an empty database in CI. [Local approved policy D-31] (cal: gap)\n\n## Schema naming and design\n\nNaming and identifier conventions apply to new schema and contracts; preserve existing contracts unless migration is in scope (GEN-06).\n\n- DB-12 SHOULD use lowercase snake_case identifiers, plural table names, singular column names, `id` for primary keys and `<entity>_id` for foreign keys (role-qualified where necessary). Junction tables name both entities, e.g. `project_repositories`. Avoid reserved words and redundant prefixes. [Local approved policy D-01]\n- DB-13 SHOULD prefer explicit `status` values for entity lifecycle rather than boolean flags such as `is_active`, `is_deleted` or `is_completed`. Reserve booleans for genuinely binary attributes such as `allow_marketing_emails`. Name timestamps with `_at` (UTC), dates with `_date`, and quantities with explicit units where ambiguous (e.g. `duration_ms`). [Local approved policy D-01]\n- DB-14 SHOULD name indexes `idx_<table>_<columns>`, unique constraints `uq_<table>_<columns>`, foreign keys `fk_<table>_<column>`, and checks `chk_<table>_<purpose>`. Respect engine identifier limits and implicit indexes; document exceptions. [Local approved policy D-01]\n- DB-15 MUST define keys, foreign keys, deletion policy, nullability, defaults and uniqueness. Default internal entities to auto-increment 64-bit integer primary keys. Prefer Snowflake public IDs for high-write, time-ordered entities; use UUID public IDs for independent generation, offline synchronization or opaque identifiers. Name public identifiers `uid`, unique and non-null: 64-bit integer for Snowflake, native UUID type where supported or a string representation otherwise. Foreign keys reference internal primary keys. Serialize 64-bit public IDs as strings for JavaScript clients. [Local approved policy D-36]\n- DB-16 SHOULD use relational columns for identity, relationships, lifecycle and frequently queried fields; reserve typed JSON for flexible metadata or immutable configuration snapshots. Define audit timestamps and revision/CAS where required by concurrency. Do not add soft deletion without a retention requirement. [Local approved policy D-01]\n- DB-17 SHOULD design indexes from actual query predicates, ordering and selectivity; document composite index order and avoid redundant indexes. [Local approved policy D-01]\n- DB-18 SHOULD name migration files with the project's version format and a descriptive snake_case action (e.g. `004_create_agents.sql`). Edit unreleased migrations in an unmerged PR only if never applied to a shared environment. Otherwise add a new migration; document compatibility, backfill and recovery. [Local approved policy D-01]\n- DB-19 SHOULD use `username` rather than `handle` for user-facing account and agent identifiers, consistently across schema, backend contracts, frontend and mentions. Keep stable primary IDs separate from usernames. [Local approved policy D-36]\n- DB-20 MUST use UPPER_SNAKE_CASE enum values consistently in database, API and business logic; translate display labels only in UI. [Local approved policy D-36]\n- DB-21 MUST name JSON columns by business meaning without a `_json` suffix. [Local approved policy D-36]\n- DB-22 SHOULD prefer golang-migrate for new Go services without established migration tooling; reuse existing tooling (GEN-06). [Local approved policy D-21]\n- DB-23 MUST comment every new or changed table, column and explicit index in versioned schema changes: table purpose and example record; column meaning and example value (units/null semantics where relevant); index purpose and example predicate. JSON column comments include valid sample JSON and key meanings. Use native comments where supported, otherwise versioned migration comments or schema documentation. Use synthetic data only (SEC-04, SEC-11). [Local approved policy D-35]\n\nExamples and engine-specific adaptations: [Schema Design and Naming](../../guides/database/schema-design.md).\n\nVerification: inspect table/column/index comments, sample values and JSON examples (DB-23); identify the primary/public ID strategy, nullability, uniqueness, deletion behavior, and index predicates; name each transaction boundary and lock order; show the unique constraint behind each idempotency key and the CI job that applies migrations to an empty database.\n",
+      "sha256": "7b3d867147a74bcde87ecf7a8ca06b612c8da06df17b59d4b7a10dd5f379493c"
     },
     {
       "id": "standards.messaging.STANDARD.md",
@@ -238,7 +238,7 @@
       "path": "knowledge/standards/messaging/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -248,8 +248,8 @@
       "capabilities": [
         "integration"
       ],
-      "content": "---\ntitle: Messaging and callbacks standard\ndescription: Rules for durable acknowledgement, outbox publishing, idempotent consumers, retries, consumer lifecycle and reconciliation.\ngroup: integration\ncapabilities: integration\n---\n# Messaging and callbacks standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md. Details: knowledge/references/backend-data/REFERENCE.md.\n\n- MSG-01 MUST persist an inbound notification, or its effect, durably before acknowledging it. [Local proposed policy] (cal: established)\n- MSG-02 MUST record state-change events atomically with state (transactional outbox or change data capture); publish after commit, never directly inside the transaction (DB-10). [M1] (cal: established)\n- MSG-03 MUST make consumers idempotent: deduplicate by key, or treat the event as a trigger that recomputes from source data. [M1] (cal: established)\n- MSG-04 MUST classify handler failures: permanent (malformed, unknown, not applicable) is acknowledged and recorded where an operator can find it; transient is retried with bounded exponential backoff and jitter; a message that exhausts its retries goes to a dead-letter destination instead of blocking the partition. Never drop a message with only a log line. [A1; Local approved policy D-31] (cal: mixed)\n- MSG-05 MUST derive per-message context from the consumer session and propagate trace values; `Start` launches tracked work and `Close` stops intake and waits for in-flight handlers. [L1, U1; Local approved policy D-31] (cal: gap)\n- MSG-06 SHOULD confirm external outcomes with a scheduled reconciliation that queries the source of truth until a final answer or a deadline, instead of trusting one callback. [Local approved policy D-31] (cal: established)\n- MSG-07 SHOULD create long-lived clients (schema registry, HTTP, gRPC) once per consumer, not per message. [Local proposed policy] (cal: mixed)\n- MSG-08 SHOULD use the shared consumer implementation (shared kit or one internal package) instead of copying consumer loops into each service; fix lifecycle and retry defects there once. [Local approved policy D-31] (cal: gap)\n\nVerification: for each consumer, state its ack point, what happens to a poison message, the idempotency mechanism, and how shutdown drains it.\n",
-      "sha256": "a90c634ad270881965f5201a6a618a20cff37248640aeb2c00f726df323375c6"
+      "content": "---\ntitle: Messaging and callbacks standard\ndescription: Rules for durable acknowledgement, outbox publishing, idempotent consumers, retries, consumer lifecycle and reconciliation.\ngroup: integration\ncapabilities: integration\n---\n# Messaging and callbacks standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01. Details: knowledge/references/backend-data/REFERENCE.md.\n\n- MSG-01 MUST persist an inbound notification, or its effect, durably before acknowledging it. [Local approved policy D-01] (cal: established)\n- MSG-02 MUST record state-change events atomically with state (transactional outbox or change data capture); publish after commit, never directly inside the transaction (DB-10). [M1] (cal: established)\n- MSG-03 MUST make consumers idempotent: deduplicate by key, or treat the event as a trigger that recomputes from source data. [M1] (cal: established)\n- MSG-04 MUST classify handler failures: permanent (malformed, unknown, not applicable) is acknowledged and recorded where an operator can find it; transient is retried with bounded exponential backoff and jitter; a message that exhausts its retries goes to a dead-letter destination instead of blocking the partition. Never drop a message with only a log line. [A1; Local approved policy D-31] (cal: mixed)\n- MSG-05 MUST derive per-message context from the consumer session and propagate trace values; `Start` launches tracked work and `Close` stops intake and waits for in-flight handlers. [L1, U1; Local approved policy D-31] (cal: gap)\n- MSG-06 SHOULD confirm external outcomes with a scheduled reconciliation that queries the source of truth until a final answer or a deadline, instead of trusting one callback. [Local approved policy D-31] (cal: established)\n- MSG-07 SHOULD create long-lived clients (schema registry, HTTP, gRPC) once per consumer, not per message. [Local approved policy D-01] (cal: mixed)\n- MSG-08 SHOULD use the shared consumer implementation (shared kit or one internal package) instead of copying consumer loops into each service; fix lifecycle and retry defects there once. [Local approved policy D-31] (cal: gap)\n\nVerification: for each consumer, state its ack point, what happens to a poison message, the idempotency mechanism, and how shutdown drains it.\n",
+      "sha256": "95be586b545d094beea7ede9215c86d02e021f766c7f217b3abd28b33b5c32d7"
     },
     {
       "id": "standards.observability.STANDARD.md",
@@ -258,7 +258,7 @@
       "path": "knowledge/standards/observability/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -268,8 +268,8 @@
       "capabilities": [
         "observability"
       ],
-      "content": "---\ntitle: Observability standard\ndescription: Rules for monitoring, actionable alerts, safe log content, logging each error once and trace propagation.\ngroup: operations\ncapabilities: observability\n---\n# Observability standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.\n\n- OBS-01 SHOULD monitor user-visible latency, demand, failures and resource pressure where applicable. [R1]\n- OBS-02 SHOULD alert on actionable symptoms rather than indiscriminately paging for internal events. [R1]\n- OBS-03 SHOULD distinguish internal instrumentation from externally observable behavior. [R1]\n- OBS-04 MUST exclude secrets, tokens, payment data and sensitive personal data from logs and traces; log identifiers and the fields needed to diagnose, never whole requests, responses or configuration. [S3; Local approved policy D-23] (cal: mixed)\n- OBS-05 MUST log an error once (GO-11), with the operation name and identifiers; the message MUST describe what the code actually did. [G4; Local approved policy D-09] (cal: mixed)\n- OBS-06 SHOULD carry trace context from requests and messages into logs and downstream calls. [Local proposed policy] (cal: mixed)\n\nVerification: demonstrate that failures can be diagnosed and that alerts have a meaningful response. Scale instrumentation to system complexity.\n",
-      "sha256": "149ce411d3e2bdaee040c2d7dbf26e2ed5cd82756b760d9b314a26cfb944b532"
+      "content": "---\ntitle: Observability standard\ndescription: Rules for monitoring, actionable alerts, safe log content, logging each error once and trace propagation.\ngroup: operations\ncapabilities: observability\n---\n# Observability standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01.\n\n- OBS-01 SHOULD monitor user-visible latency, demand, failures and resource pressure where applicable. [R1]\n- OBS-02 SHOULD alert on actionable symptoms rather than indiscriminately paging for internal events. [R1]\n- OBS-03 SHOULD distinguish internal instrumentation from externally observable behavior. [R1]\n- OBS-04 MUST exclude secrets, tokens, payment data and sensitive personal data from logs and traces; log identifiers and the fields needed to diagnose, never whole requests, responses or configuration. [S3; Local approved policy D-23] (cal: mixed)\n- OBS-05 MUST log an error once (GO-11), with the operation name and identifiers; the message MUST describe what the code actually did. [G4; Local approved policy D-09] (cal: mixed)\n- OBS-06 SHOULD carry trace context from requests and messages into logs and downstream calls. [Local approved policy D-01] (cal: mixed)\n\nVerification: demonstrate that failures can be diagnosed and that alerts have a meaningful response. Scale instrumentation to system complexity.\n",
+      "sha256": "224d1196de11bc3d9e1073ae2dfbb7af88d1c8c0f80874c9f38a555c66c9ee8c"
     },
     {
       "id": "standards.testing.STANDARD.md",
@@ -278,7 +278,7 @@
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer",
         "reviewer"
@@ -287,8 +287,8 @@
       "capabilities": [
         "quality"
       ],
-      "content": "---\ntitle: Testing standard\ndescription: Rules for test coverage, verification evidence, skipped tests, integration build tags, mocks, race detection and error codes.\ngroup: quality\ncapabilities: quality\n---\n# Testing standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.\n\n- TST-01 SHOULD cover changed behavior with appropriate tests, including relevant edge cases. [G3] (cal: gap)\n- TST-02 SHOULD verify assertions actually detect the defect or regression they target. [G3]\n- TST-03 SHOULD favor deterministic tests and behavior-focused assertions over implementation coupling. [Local proposed policy]\n- TST-04 MUST report completion only with verification evidence: the commands run and their actual results; never present an unexecuted, skipped or failing check as passing. [Local approved policy D-30]\n- TST-05 MUST NOT merge a `t.Skip` without a reason naming a tracking issue; skipping failing tests to unblock a release needs explicit approval and a follow-up. [Local approved policy D-30] (cal: gap)\n- TST-06 MUST put tests that need real infrastructure behind a build tag (for example `//go:build integration`); default `go test ./...` stays hermetic and never writes to shared environments. [L2; Local approved policy D-30] (cal: mixed)\n- TST-07 SHOULD give state machines, money and authorization checks and idempotency paths table-driven tests of allowed and forbidden cases. [Local proposed policy] (cal: gap)\n- TST-08 SHOULD use generated mocks from the project's configured generator for dependency interfaces rather than hand-written mocks; packages that already use hand-written fakes keep them when changed (GEN-06). [Local approved policy D-03] (cal: mixed)\n- TST-09 SHOULD have test helpers fail fast with a message that names the failed setup step. [G4]\n- TST-10 SHOULD write tests with the standard `testing` package; Testify MAY be used. Do not mix assertion styles within one test file. [Local approved policy D-22]\n- TST-11 MUST proactively run build, lint, unit tests and, when persistence or infrastructure changes, integration tests before reporting; SHOULD run E2E tests locally or in authorized QA environments (AUT-03). [Local approved policy D-30]\n- TST-12 MUST include race detection (`-race`) in the default unit test command. [Local approved policy D-30]\n- TST-13 MUST track every test directory and fixture in version control; never list test directories in `.gitignore`. [Local approved policy D-30]\n- TST-14 MUST verify that error-code numbers and string keys are unique, with a test over the error catalog. [Local approved policy D-30]\n\nVerification: run the unit command with `-race`; confirm each `t.Skip` has a reason and issue; show the tagged integration command; confirm no test path is git-ignored.\n",
-      "sha256": "3a1e4d482b29c61f5ccb8332dac5b326dd2e076827004af5b68bab29797a53c0"
+      "content": "---\ntitle: Testing standard\ndescription: Rules for test coverage, verification evidence, skipped tests, integration build tags, mocks, race detection and error codes.\ngroup: quality\ncapabilities: quality\n---\n# Testing standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01.\n\n- TST-01 SHOULD cover changed behavior with appropriate tests, including relevant edge cases. [G3] (cal: gap)\n- TST-02 SHOULD verify assertions actually detect the defect or regression they target. [G3]\n- TST-03 SHOULD favor deterministic tests and behavior-focused assertions over implementation coupling. [Local approved policy D-01]\n- TST-04 MUST report completion only with verification evidence: the commands run and their actual results; never present an unexecuted, skipped or failing check as passing. [Local approved policy D-30]\n- TST-05 MUST NOT merge a `t.Skip` without a reason naming a tracking issue; skipping failing tests to unblock a release needs explicit approval and a follow-up. [Local approved policy D-30] (cal: gap)\n- TST-06 MUST put tests that need real infrastructure behind a build tag (for example `//go:build integration`); default `go test ./...` stays hermetic and never writes to shared environments. [L2; Local approved policy D-30] (cal: mixed)\n- TST-07 SHOULD give state machines, money and authorization checks and idempotency paths table-driven tests of allowed and forbidden cases. [Local approved policy D-01] (cal: gap)\n- TST-08 SHOULD use generated mocks from the project's configured generator for dependency interfaces rather than hand-written mocks; packages that already use hand-written fakes keep them when changed (GEN-06). [Local approved policy D-03] (cal: mixed)\n- TST-09 SHOULD have test helpers fail fast with a message that names the failed setup step. [G4]\n- TST-10 SHOULD write tests with the standard `testing` package; Testify MAY be used. Do not mix assertion styles within one test file. [Local approved policy D-22]\n- TST-11 MUST proactively run build, lint, unit tests and, when persistence or infrastructure changes, integration tests before reporting; SHOULD run E2E tests locally or in authorized QA environments (AUT-03). [Local approved policy D-30]\n- TST-12 MUST include race detection (`-race`) in the default unit test command. [Local approved policy D-30]\n- TST-13 MUST track every test directory and fixture in version control; never list test directories in `.gitignore`. [Local approved policy D-30]\n- TST-14 MUST verify that error-code numbers and string keys are unique, with a test over the error catalog. [Local approved policy D-30]\n\nVerification: run the unit command with `-race`; confirm each `t.Skip` has a reason and issue; show the tagged integration command; confirm no test path is git-ignored.\n",
+      "sha256": "9132692335f590d2825f9bbd51882cdf5997e53a0cb3097aa809424ba2d02faf"
     },
     {
       "id": "standards.code-review.STANDARD.md",
@@ -297,7 +297,7 @@
       "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "reviewer"
       ],
@@ -305,8 +305,8 @@
       "capabilities": [
         "quality"
       ],
-      "content": "---\ntitle: Code review standard\ndescription: Rules for review priorities, concurrency scrutiny, actionable findings with evidence and the backend risk pass.\ngroup: quality\ncapabilities: quality\n---\n# Code review standard\nStatus: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.\n\n- REV-01 SHOULD assess design fit, functional correctness, complexity and test effectiveness before stylistic preferences. [G3]\n- REV-02 SHOULD examine concurrency risks and request demonstrations for behavior difficult to verify from the diff. [G3]\n- REV-03 MUST identify actionable findings with evidence, impact and location; distinguish blockers from suggestions. [Local proposed policy]\n- REV-04 SHOULD run the code-review skill's backend risk pass on every service change. [Local proposed policy]\n\nVerification: inspect surrounding code, not only changed lines; state unverified behavior explicitly.\n",
-      "sha256": "dea2bde50803cd277bdfe7879745aa3762071957499a91d0be279c815b67f394"
+      "content": "---\ntitle: Code review standard\ndescription: Rules for review priorities, concurrency scrutiny, actionable findings with evidence and the backend risk pass.\ngroup: quality\ncapabilities: quality\n---\n# Code review standard\nStatus: approved; calibrated 2026-11-28; owner approval D-01.\n\n- REV-01 SHOULD assess design fit, functional correctness, complexity and test effectiveness before stylistic preferences. [G3]\n- REV-02 SHOULD examine concurrency risks and request demonstrations for behavior difficult to verify from the diff. [G3]\n- REV-03 MUST identify actionable findings with evidence, impact and location; distinguish blockers from suggestions. [Local approved policy D-01]\n- REV-04 SHOULD run the code-review skill's backend risk pass on every service change. [Local approved policy D-01]\n\nVerification: inspect surrounding code, not only changed lines; state unverified behavior explicitly.\n",
+      "sha256": "c189f24a27347b7a3c6dc5952941f455634619fb7d153b1b9b67a80c2ae05c39"
     },
     {
       "id": "standards.go.STANDARD.md",
@@ -315,7 +315,7 @@
       "path": "knowledge/standards/go/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -329,17 +329,17 @@
         "backend",
         "coding-standards"
       ],
-      "content": "---\ntitle: Go engineering standard\ndescription: Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.\ngroup: development\ncapabilities: backend, coding-standards\n---\n# Go engineering standard\nStatus: draft; rules citing an approved decision are owner-approved. Examples, exceptions and checks: knowledge/references/go/REFERENCE.md.\n\n- GO-01 MUST format with gofmt and pass the repository lint configuration; SHOULD make that configuration runnable locally. [L1] (cal: mixed)\n- GO-02 SHOULD use short lowercase package names and clear identifiers; avoid stutter and variables that shadow imported packages. [G2] (cal: mixed)\n- GO-03 SHOULD define interfaces in the consuming package with only the methods it uses; return concrete types. Exception pending D-02: a shared transactional store. [L1, G4] (cal: mixed)\n- GO-04 MUST check every returned error; wrap with `%w` and context when callers classify it; discard only documented best-effort cleanup; panic only for programmer errors or failed startup invariants. [L1, U1] (cal: mixed)\n- GO-05 MUST pass `ctx` first and derive request and message work from the caller or consumer session, never `context.Background()`. Use `context.WithoutCancel` only for work that must outlive cancellation, commented. [L1] (cal: mixed)\n- GO-06 MUST give every goroutine an owner, a stop signal and a way to wait for exit; `Close` stops and joins what `Start` launched. No fire-and-forget goroutines on request paths (use a managed job or consumer), and none for a call awaited immediately. [U1, L1; Local approved policy D-29] (cal: gap)\n- GO-07 SHOULD not expose mutable internal slices or maps without an ownership contract. [U1]\n- GO-08 SHOULD keep the normal path readable, returning early on failure. [L1] (cal: established)\n- GO-09 SHOULD use consistent receiver names and types; never copy synchronization primitives. [G2]\n- GO-10 MUST use the pinned toolchain and run build, vet, `-race` tests and configured lint (TST-11, TST-12). [Local approved policy D-30]\n- GO-11 MUST log each error once, where it originates (a store, external or parsing call made here) or is translated; callers return or map it without logging. A degraded path logs where it handles the error. [U1, G4; Local approved policy D-09] (cal: mixed)\n- GO-12 SHOULD avoid mutable package-level state; inject config, loggers and clients. Only `main` exits, once, via a `run() error`. [U1, G4] (cal: mixed)\n- GO-13 MUST translate errors in the service layer: known failures to catalog errors, others to the generic internal error after logging (GO-11). Handlers pass errors through; one boundary interceptor maps catalog errors to transport codes and, outermost, recovers panics. [Local approved policy D-19] (cal: established)\n- GO-14 SHOULD treat over about six constructor dependencies, or a file over about 1000 lines, as a prompt to split, not a hard limit (D-05). [Local preference] (cal: gap)\n- GO-15 MUST give every outbound call a deadline from configuration; transport retries apply only to idempotent calls on transient codes (unavailable, overloaded), with capped backoff and jitter. [A1, A2] (cal: gap)\n- GO-16 MUST keep objects shared across requests (services, handlers) free of per-request mutable state; per-call state lives in a value created per call; synchronize shared mutable state. [Local proposed policy] (cal: gap)\n- GO-17 SHOULD group related variable declarations in one `var ( ... )` block. [Local approved policy D-29]\n- GO-18 SHOULD handle errors with flat `if` checks, special errors first (`if errors.Is(err, X)`), then `if err != nil`; never `switch` to pick handling, log messages or levels. [Local approved policy D-29]\n- GO-19 MUST format struct literals with one field per line, except simple literals of up to four fields with short names and values that remain readable inline; align with gofmt. [Local approved policy D-37]\n- GO-20 SHOULD initialize complex struct literals in meaningfully named local variables before passing them to functions; simple inline literals allowed by GO-19 may be passed directly. [Local approved policy D-37]\n",
-      "sha256": "c2b8e6fee0a8ef8d7656e32fae32022120559322ea99bb259bc70ed68cc003f1"
+      "content": "---\ntitle: Go engineering standard\ndescription: Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.\ngroup: development\ncapabilities: backend, coding-standards\n---\n# Go engineering standard\nStatus: approved; owner approval D-01. Examples, exceptions and checks: knowledge/references/go/REFERENCE.md.\n\n- GO-01 MUST format with gofmt and pass the repository lint configuration; SHOULD make that configuration runnable locally. [L1] (cal: mixed)\n- GO-02 SHOULD use short lowercase package names and clear identifiers; avoid stutter and variables that shadow imported packages. [G2] (cal: mixed)\n- GO-03 SHOULD define interfaces in the consuming package with only the methods it uses; return concrete types. Exception pending D-02: a shared transactional store. [L1, G4] (cal: mixed)\n- GO-04 MUST check every returned error; wrap with `%w` and context when callers classify it; discard only documented best-effort cleanup; panic only for programmer errors or failed startup invariants. [L1, U1] (cal: mixed)\n- GO-05 MUST pass `ctx` first and derive request and message work from the caller or consumer session, never `context.Background()`. Use `context.WithoutCancel` only for work that must outlive cancellation, commented. [L1] (cal: mixed)\n- GO-06 MUST give every goroutine an owner, a stop signal and a way to wait for exit; `Close` stops and joins what `Start` launched. No fire-and-forget goroutines on request paths (use a managed job or consumer), and none for a call awaited immediately. [U1, L1; Local approved policy D-29] (cal: gap)\n- GO-07 SHOULD not expose mutable internal slices or maps without an ownership contract. [U1]\n- GO-08 SHOULD keep the normal path readable, returning early on failure. [L1] (cal: established)\n- GO-09 SHOULD use consistent receiver names and types; never copy synchronization primitives. [G2]\n- GO-10 MUST use the pinned toolchain and run build, vet, `-race` tests and configured lint (TST-11, TST-12). [Local approved policy D-30]\n- GO-11 MUST log each error once, where it originates (a store, external or parsing call made here) or is translated; callers return or map it without logging. A degraded path logs where it handles the error. [U1, G4; Local approved policy D-09] (cal: mixed)\n- GO-12 SHOULD avoid mutable package-level state; inject config, loggers and clients. Only `main` exits, once, via a `run() error`. [U1, G4] (cal: mixed)\n- GO-13 MUST translate errors in the service layer: known failures to catalog errors, others to the generic internal error after logging (GO-11). Handlers pass errors through; one boundary interceptor maps catalog errors to transport codes and, outermost, recovers panics. [Local approved policy D-19] (cal: established)\n- GO-14 SHOULD treat over about six constructor dependencies, or a file over about 1000 lines, as a prompt to split, not a hard limit (D-05). [Local preference; D-01] (cal: gap)\n- GO-15 MUST give every outbound call a deadline from configuration; transport retries apply only to idempotent calls on transient codes (unavailable, overloaded), with capped backoff and jitter. [A1, A2] (cal: gap)\n- GO-16 MUST keep objects shared across requests (services, handlers) free of per-request mutable state; per-call state lives in a value created per call; synchronize shared mutable state. [Local approved policy D-01] (cal: gap)\n- GO-17 SHOULD group related variable declarations in one `var ( ... )` block. [Local approved policy D-29]\n- GO-18 SHOULD handle errors with flat `if` checks, special errors first (`if errors.Is(err, X)`), then `if err != nil`; never `switch` to pick handling, log messages or levels. [Local approved policy D-29]\n- GO-19 MUST format struct literals with one field per line, except simple literals of up to four fields with short names and values that remain readable inline; align with gofmt. [Local approved policy D-37]\n- GO-20 SHOULD initialize complex struct literals in meaningfully named local variables before passing them to functions; simple inline literals allowed by GO-19 may be passed directly. [Local approved policy D-37]\n",
+      "sha256": "1c1f72708b6cdba627d1660da0cf45a2913071eda6c14cb5eced8c08d6d30548"
     },
     {
       "id": "standards.typescript.STANDARD.md",
       "title": "TypeScript standard",
-      "description": "Uncalibrated TypeScript draft that favours explicit domain types and validated external data.",
+      "description": "Uncalibrated TypeScript standard that favours explicit domain types and validated external data.",
       "path": "knowledge/standards/typescript/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -353,8 +353,8 @@
         "frontend",
         "coding-standards"
       ],
-      "content": "---\ntitle: TypeScript standard\ndescription: Uncalibrated TypeScript draft that favours explicit domain types and validated external data.\ngroup: development\ncapabilities: frontend, coding-standards\n---\n# Typescript standard\n\nStatus: draft; not calibrated against owner repositories.\n\n## Proposed rules\nPrefer explicit domain types and reusable components. Avoid unvalidated external data and unnecessary any.\n\n## Sources to validate\nT1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
-      "sha256": "b749d458fb4b2836199776b129451b53e540604ce8890ff5499a216039298949"
+      "content": "---\ntitle: TypeScript standard\ndescription: Uncalibrated TypeScript standard that favours explicit domain types and validated external data.\ngroup: development\ncapabilities: frontend, coding-standards\n---\n# Typescript standard\n\nStatus: approved; not calibrated against owner repositories.\n\n## Proposed rules\nPrefer explicit domain types and reusable components. Avoid unvalidated external data and unnecessary any.\n\n## Sources to validate\nT1 (see research/sources.md).\n\n## Review checklist\nConfirm applicability, exceptions, examples and verification commands before promotion.\n",
+      "sha256": "c8dd3ccc9fa162ab97862490c52ab8e319d321749418a89e9773931ca82ff42f"
     },
     {
       "id": "skills.code-review.SKILL.md",
@@ -363,7 +363,7 @@
       "path": "knowledge/skills/code-review/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer",
         "reviewer"
@@ -382,7 +382,7 @@
       "path": "knowledge/skills/debugging/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "developer",
         "reviewer"
@@ -401,7 +401,7 @@
       "path": "knowledge/skills/technical-design/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -421,7 +421,7 @@
       "path": "knowledge/skills/knowledge-contribution/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "group": "learning",
       "capabilities": [
         "learning"
@@ -451,7 +451,7 @@
       "path": "knowledge/references/go/REFERENCE.md",
       "kind": "references",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -475,7 +475,7 @@
       "path": "knowledge/references/backend-data/REFERENCE.md",
       "kind": "references",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -495,7 +495,7 @@
       "path": "knowledge/profiles/team-go-service/PROFILE.md",
       "kind": "profiles",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -509,8 +509,8 @@
         "backend",
         "go-service"
       ],
-      "content": "---\ntitle: Team Go service profile\ndescription: Stack, recommended and legacy tools, layout, logging, error contracts and delivery conventions of the team's Go services.\ngroup: development\ncapabilities: backend, go-service\n---\n# Project profile: team Go services (draft)\nThe stack, tools and conventions of the team's Go backend services. The guide (knowledge/guides/go-service/) describes reusable patterns; this profile says which tools and names implement them here (D-25). Where a repository's own README or agent spec is more specific, it wins for that repository. Legacy code keeps its existing conventions when changed (GEN-06).\n\n## Stack\n- One binary per service with CLI commands for each process role (`server`, consumers, jobs).\n- gRPC with an HTTP gateway; protobuf contracts in a shared proto repository.\n- MySQL through GORM; Redis for cache, advisory locks and counters; Kafka with Debezium CDC, and a Pub/Sub event hub.\n- The shared service kit supplies the server, interceptors, logging, cache, locker, Kafka consumer, gRPC connection factory and the `ecode` error type.\n\n## Tools (D-21, D-27)\nNew services and new repositories use the recommended tool. Legacy services, and changes to legacy code, keep the tool already configured (GEN-06).\n| Area | Recommended (new services) | Also in use (legacy) |\n| --- | --- | --- |\n| Queries | go-queryset generated querysets (`// gen:qs` plus `go:generate goqueryset`) | shared generic repository with generated typed filters and updaters; never add a second tool |\n| Migrations | golang-migrate, sequential SQL files (guide ch. 1); unique versions, validated on an empty database in CI (DB-11) | existing migration directory and naming |\n| Mocks | GoMock (`go.uber.org/mock/mockgen` via `go:generate`, `mocks/` package), version pinned (TST-08) | mockery (`.mockery.yaml`, `mocks/<pkg>`, expecter API) |\n| Assertions | standard `testing` (TST-10) | Testify; one style per file |\n| Lint | golangci-lint with a config in the repository; no global security exclusions (SEC-12) | the repository's existing config |\n\n## Conventions\n- **Layout:** `cmd/`, `config/`, `internal/{handler,service,models,store,external,consumer,job,pkg}`, migrations under `db/migrations/` or `database/migration/`, integration tests in `tests/` with `//go:build integration` and an untagged `doc.go` (legacy services keep their existing directory).\n- **Handlers:** one struct per audience (`app`, `internal`, back office, report), one file per RPC named after it, `api.Unimplemented<Service>Server` embedded by value, shared helpers in `helpers.go`.\n- **Logging:** inject `logr.Logger`; derive once per method: `logger := log.WithTracingContextValues(s.log, ctx).WithName(\"Type.Method\")`, then `logger.Error(err, \"Store.Method\")` naming the failed call (GO-11, GO-18).\n- **Errors:** client-facing codes in the service's error catalog package (`internal/errs` or `internal/erp`), built with `ecode`; one numeric scheme per service (D-12); a uniqueness test over the catalog (TST-14).\n- **Business error contract (D-11):** each service follows its documented contract, either status errors mapped by the gateway or HTTP 200 with `Code`/`Message` in the body for business outcomes. A new service records its contract in its README before the first handler.\n- **Models:** use typed string statuses and `datatypes.JSONType[T]` / `JSONSlice[T]` for structured JSON. Follow DB-15, DB-20 and DB-21.\n- **Caching and memoization:** key formats centralized in `internal/constant/cache.go`; request-scoped memoization through the existing `reader.With(ctx)` and `reader.Do(ctx, key, load)` helpers.\n- **gRPC clients:** build connections with the shared kit's connection factory once at startup. Until D-15 is resolved, pass per-call deadlines and retry options, because the kit's defaults retry non-transient codes and skip certificate checks.\n- **Jobs:** `--dry-run` (default true), `--batch-size`, `--from-id`, `--to-id`, `--concurrency` (default 1).\n\n## Delivery\n- Branches: `feat/<TICKET>-short-topic`, `fix/<TICKET>-short-topic`, `chore/<TICKET>-short-topic`.\n- Commit subject: `[TICKET] type: imperative summary`; `[NO CARD]` only for untracked maintenance. Body for non-trivial changes (DEL-05; the general convention is still open as D-06).\n\n```text\n[ABC-123] fix: compute submitted round per attempt status\n```\n- Merge requests use the repository template: Summary, Changes, Notes, Database Changes, Evidence.\n- Commands: use the Makefile targets when they exist; otherwise `go build ./...`, `go vet ./...`, `go test -race ./...`, `go test -race -tags integration ./tests/...`, `golangci-lint run ./...`, `go generate ./...`, `govulncheck ./...`.\n",
-      "sha256": "440a0a60c1a437c5f5d63baa724f0f99a32c0084467faa7aae2346efec1e0b3a"
+      "content": "---\ntitle: Team Go service profile\ndescription: Stack, recommended and legacy tools, layout, logging, error contracts and delivery conventions of the team's Go services.\ngroup: development\ncapabilities: backend, go-service\n---\n# Project profile: team Go services\nThe stack, tools and conventions of the team's Go backend services. The guide (knowledge/guides/go-service/) describes reusable patterns; this profile says which tools and names implement them here (D-25). Where a repository's own README or agent spec is more specific, it wins for that repository. Legacy code keeps its existing conventions when changed (GEN-06).\n\n## Stack\n- One binary per service with CLI commands for each process role (`server`, consumers, jobs).\n- gRPC with an HTTP gateway; protobuf contracts in a shared proto repository.\n- MySQL through GORM; Redis for cache, advisory locks and counters; Kafka with Debezium CDC, and a Pub/Sub event hub.\n- The shared service kit supplies the server, interceptors, logging, cache, locker, Kafka consumer, gRPC connection factory and the `ecode` error type.\n\n## Tools (D-21, D-27)\nNew services and new repositories use the recommended tool. Legacy services, and changes to legacy code, keep the tool already configured (GEN-06).\n| Area | Recommended (new services) | Also in use (legacy) |\n| --- | --- | --- |\n| Queries | go-queryset generated querysets (`// gen:qs` plus `go:generate goqueryset`) | shared generic repository with generated typed filters and updaters; never add a second tool |\n| Migrations | golang-migrate, sequential SQL files (guide ch. 1); unique versions, validated on an empty database in CI (DB-11) | existing migration directory and naming |\n| Mocks | GoMock (`go.uber.org/mock/mockgen` via `go:generate`, `mocks/` package), version pinned (TST-08) | mockery (`.mockery.yaml`, `mocks/<pkg>`, expecter API) |\n| Assertions | standard `testing` (TST-10) | Testify; one style per file |\n| Lint | golangci-lint with a config in the repository; no global security exclusions (SEC-12) | the repository's existing config |\n\n## Conventions\n- **Layout:** `cmd/`, `config/`, `internal/{handler,service,models,store,external,consumer,job,pkg}`, migrations under `db/migrations/` or `database/migration/`, integration tests in `tests/` with `//go:build integration` and an untagged `doc.go` (legacy services keep their existing directory).\n- **Handlers:** one struct per audience (`app`, `internal`, back office, report), one file per RPC named after it, `api.Unimplemented<Service>Server` embedded by value, shared helpers in `helpers.go`.\n- **Logging:** inject `logr.Logger`; derive once per method: `logger := log.WithTracingContextValues(s.log, ctx).WithName(\"Type.Method\")`, then `logger.Error(err, \"Store.Method\")` naming the failed call (GO-11, GO-18).\n- **Errors:** client-facing codes in the service's error catalog package (`internal/errs` or `internal/erp`), built with `ecode`; one numeric scheme per service (D-12); a uniqueness test over the catalog (TST-14).\n- **Business error contract (D-11):** each service follows its documented contract, either status errors mapped by the gateway or HTTP 200 with `Code`/`Message` in the body for business outcomes. A new service records its contract in its README before the first handler.\n- **Models:** use typed string statuses and `datatypes.JSONType[T]` / `JSONSlice[T]` for structured JSON. Follow DB-15, DB-20 and DB-21.\n- **Caching and memoization:** key formats centralized in `internal/constant/cache.go`; request-scoped memoization through the existing `reader.With(ctx)` and `reader.Do(ctx, key, load)` helpers.\n- **gRPC clients:** build connections with the shared kit's connection factory once at startup. Until D-15 is resolved, pass per-call deadlines and retry options, because the kit's defaults retry non-transient codes and skip certificate checks.\n- **Jobs:** `--dry-run` (default true), `--batch-size`, `--from-id`, `--to-id`, `--concurrency` (default 1).\n\n## Delivery\n- Branches: `feat/<TICKET>-short-topic`, `fix/<TICKET>-short-topic`, `chore/<TICKET>-short-topic`.\n- Commit subject: `[TICKET] type: imperative summary`; `[NO CARD]` only for untracked maintenance. Body for non-trivial changes (DEL-05; the general convention is still open as D-06).\n\n```text\n[ABC-123] fix: compute submitted round per attempt status\n```\n- Merge requests use the repository template: Summary, Changes, Notes, Database Changes, Evidence.\n- Commands: use the Makefile targets when they exist; otherwise `go build ./...`, `go vet ./...`, `go test -race ./...`, `go test -race -tags integration ./tests/...`, `golangci-lint run ./...`, `go generate ./...`, `govulncheck ./...`.\n",
+      "sha256": "558f81224e6abc09d7463ddf1ec057b86d14052f4a6982c2a06a674acbaa969d"
     },
     {
       "id": "guides.go-service.README.md",
@@ -519,7 +519,7 @@
       "path": "knowledge/guides/go-service/README.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -533,8 +533,8 @@
         "backend",
         "go-service"
       ],
-      "content": "---\ntitle: Go service guide\ndescription: Index of the Go service guide with its chapters, the rules it applies most and the code style.\ngroup: development\ncapabilities: backend, go-service\n---\n\n# Go Service Guide\n\nReusable patterns for building and maintaining Go backend services with gRPC, an HTTP gateway, a relational database, Redis, message consumers, and batch jobs. Status: draft; approved decisions are recorded in research/decisions.md.\n\nThe standards (`knowledge/standards/`) say what is required. This guide shows how, with owner-approved examples. The project profile (`knowledge/profiles/team-go-service/PROFILE.md`) names the tools, paths and conventions a project uses; it wins where it is more specific.\n\n## Usage\n\n- Load only the chapters relevant to the current task, plus the project profile.\n- New code follows this guide and the profile; changes to legacy code follow that code's conventions with minimal scope (GEN-06).\n- Prefer the project's generators and existing implementations over new abstractions (GEN-05).\n- Follow repository-specific requirements when they are more restrictive; resolve conflicts before implementation.\n- Treat code examples as reference patterns, not standalone implementations.\n- Use skills in `knowledge/skills/` for execution and verification workflows.\n\n## Chapters\n\n| Chapter | Scope |\n| --- | --- |\n| [01. Layout and Dependencies](01-layout.md) | Package structure, dependency direction, naming. |\n| [02. Entry Points and Configuration](02-entrypoints-config.md) | Lifecycle, CLI commands, configuration, validation, secrets. |\n| [03. Handlers](03-handlers.md) | Handler structure, validation, authorization, error contract. |\n| [04. Services](04-services.md) | Dependency injection, business logic, errors, caching, strategies. |\n| [05. Persistence: Models and Stores](05-persistence.md) | Models, stores, state machines, constraints. |\n| [05b. Transactions, Locks and Migrations](05b-transactions-migrations.md) | Go transaction-scoped stores. |\n| [Database Transactions and Migrations](../database/transactions-migrations.md) | Shared transaction and migration practices. |\n| [Schema Design and Naming](../database/schema-design.md) | Naming, keys, constraints, indexes and engine adaptations. |\n| [Schema Comments and Example Data](../database/schema-documentation.md) | SQL comment patterns and example data across SQLite, PostgreSQL and MySQL (DB-23). |\n| [06. Errors and Logging](06-errors-logging.md) | Error catalog, where errors are translated and logged, interceptors. |\n| [07. Messaging and Callbacks](07-async-jobs.md) | Outbox, consumers, third-party callbacks. |\n| [07b. Reconciliation and Batch Jobs](07b-reconciliation-jobs.md) | Reconciliation, backfills, job flags. |\n| [08. Concurrency](08-concurrency.md) | Context, goroutine lifecycle, locks, shared state. |\n| [09. Testing](09-testing.md) | Required coverage, unit tests, skips, commands. |\n| [09b. Test Doubles, Integration and E2E](09b-test-doubles-integration.md) | Generated mocks, SQL shape, integration, golden and E2E tests. |\n| [10. Delivery](10-delivery.md) | Pull requests, CI, documentation, rollout. |\n| [11. External Services](11-external-calls.md) | Client policies, idempotency, side effects, transaction propagation. |\n| [11b. HTTP Clients and Files](11b-http-files.md) | HTTP clients, downloads, archives, temporary files. |\n\n## Rules This Guide Applies Most\n\n| Area | Rules |\n| --- | --- |\n| Architecture | Thin handlers, direct single store calls allowed (ARC-08); project error contract, no internal text (ARC-09); single writer (ARC-07) |\n| Errors and logging | Log once at origin or translation (GO-11); translate in services (GO-13); flat `if` checks (GO-18); identifiers only (OBS-04) |\n| Data | Atomic invariants (DB-02), locked transitions (DB-03), idempotency (DB-05), no remote writes inside transactions (DB-10), configuration-backed pools (DB-07), unique migrations (DB-11), explicit IDs (DB-15), enum values (DB-20) |\n| Messaging | Outbox (MSG-02); idempotent consumers (MSG-03); retries and dead letters (MSG-04); lifecycle (MSG-05); shared consumer (MSG-08) |\n| Concurrency | Owned goroutines, none fire-and-forget on request paths (GO-06); caller context (GO-05); no per-request state in shared objects (GO-16) |\n| Security | Authorization (SEC-02); secrets and personal data (SEC-05, SEC-10, SEC-11); TLS (SEC-06); callbacks (SEC-07); bounded input (SEC-09); security lint (SEC-12) |\n| Testing and delivery | Generated mocks (TST-08); stdlib or Testify (TST-10); build-tagged integration (TST-06); race by default (TST-12); evidence (TST-04, DEL-03); govulncheck and secret scan (DEL-06) |\n\n## Code Style\n\n- Follow `gofmt` and the repository's golangci-lint configuration.\n- Prefer clear, idiomatic, and concise Go code.\n- Keep function signatures, method calls, and logger initialization on single lines when readable.\n- Use multiline formatting when required for readability or by the formatter.\n- Group related variable declarations in `var ()` blocks (GO-17).\n- Avoid unnecessary blank lines, comments, and intermediate variables.\n- Use early returns to reduce nesting.\n- Use descriptive names that express business intent.\n- Avoid redundant wrappers, generic frameworks, and premature abstractions.\n- Never manually modify generated code.\n",
-      "sha256": "d182bc4a2cc7101bea2404eccbd6e088ec924907ea1d12025ef6b7e4eee54865"
+      "content": "---\ntitle: Go service guide\ndescription: Index of the Go service guide with its chapters, the rules it applies most and the code style.\ngroup: development\ncapabilities: backend, go-service\n---\n\n# Go Service Guide\n\nReusable patterns for building and maintaining Go backend services with gRPC, an HTTP gateway, a relational database, Redis, message consumers, and batch jobs. Status: approved; approved decisions are recorded in research/decisions.md.\n\nThe standards (`knowledge/standards/`) say what is required. This guide shows how, with owner-approved examples. The project profile (`knowledge/profiles/team-go-service/PROFILE.md`) names the tools, paths and conventions a project uses; it wins where it is more specific.\n\n## Usage\n\n- Load only the chapters relevant to the current task, plus the project profile.\n- New code follows this guide and the profile; changes to legacy code follow that code's conventions with minimal scope (GEN-06).\n- Prefer the project's generators and existing implementations over new abstractions (GEN-05).\n- Follow repository-specific requirements when they are more restrictive; resolve conflicts before implementation.\n- Treat code examples as reference patterns, not standalone implementations.\n- Use skills in `knowledge/skills/` for execution and verification workflows.\n\n## Chapters\n\n| Chapter | Scope |\n| --- | --- |\n| [01. Layout and Dependencies](01-layout.md) | Package structure, dependency direction, naming. |\n| [02. Entry Points and Configuration](02-entrypoints-config.md) | Lifecycle, CLI commands, configuration, validation, secrets. |\n| [03. Handlers](03-handlers.md) | Handler structure, validation, authorization, error contract. |\n| [04. Services](04-services.md) | Dependency injection, business logic, errors, caching, strategies. |\n| [05. Persistence: Models and Stores](05-persistence.md) | Models, stores, state machines, constraints. |\n| [05b. Transactions, Locks and Migrations](05b-transactions-migrations.md) | Go transaction-scoped stores. |\n| [Database Transactions and Migrations](../database/transactions-migrations.md) | Shared transaction and migration practices. |\n| [Schema Design and Naming](../database/schema-design.md) | Naming, keys, constraints, indexes and engine adaptations. |\n| [Schema Comments and Example Data](../database/schema-documentation.md) | SQL comment patterns and example data across SQLite, PostgreSQL and MySQL (DB-23). |\n| [06. Errors and Logging](06-errors-logging.md) | Error catalog, where errors are translated and logged, interceptors. |\n| [07. Messaging and Callbacks](07-async-jobs.md) | Outbox, consumers, third-party callbacks. |\n| [07b. Reconciliation and Batch Jobs](07b-reconciliation-jobs.md) | Reconciliation, backfills, job flags. |\n| [08. Concurrency](08-concurrency.md) | Context, goroutine lifecycle, locks, shared state. |\n| [09. Testing](09-testing.md) | Required coverage, unit tests, skips, commands. |\n| [09b. Test Doubles, Integration and E2E](09b-test-doubles-integration.md) | Generated mocks, SQL shape, integration, golden and E2E tests. |\n| [10. Delivery](10-delivery.md) | Pull requests, CI, documentation, rollout. |\n| [11. External Services](11-external-calls.md) | Client policies, idempotency, side effects, transaction propagation. |\n| [11b. HTTP Clients and Files](11b-http-files.md) | HTTP clients, downloads, archives, temporary files. |\n\n## Rules This Guide Applies Most\n\n| Area | Rules |\n| --- | --- |\n| Architecture | Thin handlers, direct single store calls allowed (ARC-08); project error contract, no internal text (ARC-09); single writer (ARC-07) |\n| Errors and logging | Log once at origin or translation (GO-11); translate in services (GO-13); flat `if` checks (GO-18); identifiers only (OBS-04) |\n| Data | Atomic invariants (DB-02), locked transitions (DB-03), idempotency (DB-05), no remote writes inside transactions (DB-10), configuration-backed pools (DB-07), unique migrations (DB-11), explicit IDs (DB-15), enum values (DB-20) |\n| Messaging | Outbox (MSG-02); idempotent consumers (MSG-03); retries and dead letters (MSG-04); lifecycle (MSG-05); shared consumer (MSG-08) |\n| Concurrency | Owned goroutines, none fire-and-forget on request paths (GO-06); caller context (GO-05); no per-request state in shared objects (GO-16) |\n| Security | Authorization (SEC-02); secrets and personal data (SEC-05, SEC-10, SEC-11); TLS (SEC-06); callbacks (SEC-07); bounded input (SEC-09); security lint (SEC-12) |\n| Testing and delivery | Generated mocks (TST-08); stdlib or Testify (TST-10); build-tagged integration (TST-06); race by default (TST-12); evidence (TST-04, DEL-03); govulncheck and secret scan (DEL-06) |\n\n## Code Style\n\n- Follow `gofmt` and the repository's golangci-lint configuration.\n- Prefer clear, idiomatic, and concise Go code.\n- Keep function signatures, method calls, and logger initialization on single lines when readable.\n- Use multiline formatting when required for readability or by the formatter.\n- Group related variable declarations in `var ()` blocks (GO-17).\n- Avoid unnecessary blank lines, comments, and intermediate variables.\n- Use early returns to reduce nesting.\n- Use descriptive names that express business intent.\n- Avoid redundant wrappers, generic frameworks, and premature abstractions.\n- Never manually modify generated code.\n",
+      "sha256": "d05f32d769ce8b5c8a237c47177fea52b00506fe1a5afd6d18f46a4dabb7aa3e"
     },
     {
       "id": "guides.go-service.01-layout.md",
@@ -543,7 +543,7 @@
       "path": "knowledge/guides/go-service/01-layout.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -566,7 +566,7 @@
       "path": "knowledge/guides/go-service/02-entrypoints-config.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -590,7 +590,7 @@
       "path": "knowledge/guides/go-service/03-handlers.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -614,7 +614,7 @@
       "path": "knowledge/guides/go-service/04-services.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -638,7 +638,7 @@
       "path": "knowledge/guides/go-service/05-persistence.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -661,7 +661,7 @@
       "path": "knowledge/guides/go-service/05b-transactions-migrations.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -684,7 +684,7 @@
       "path": "knowledge/guides/database/transactions-migrations.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -704,7 +704,7 @@
       "path": "knowledge/guides/database/schema-design.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -724,7 +724,7 @@
       "path": "knowledge/guides/database/schema-documentation.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -745,7 +745,7 @@
       "path": "knowledge/guides/go-service/06-errors-logging.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -769,7 +769,7 @@
       "path": "knowledge/guides/go-service/07-async-jobs.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -793,7 +793,7 @@
       "path": "knowledge/guides/go-service/07b-reconciliation-jobs.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -817,7 +817,7 @@
       "path": "knowledge/guides/go-service/08-concurrency.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -840,7 +840,7 @@
       "path": "knowledge/guides/go-service/09-testing.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -863,7 +863,7 @@
       "path": "knowledge/guides/go-service/09b-test-doubles-integration.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -886,7 +886,7 @@
       "path": "knowledge/guides/go-service/10-delivery.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -910,7 +910,7 @@
       "path": "knowledge/guides/go-service/11-external-calls.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",
@@ -934,7 +934,7 @@
       "path": "knowledge/guides/go-service/11b-http-files.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "draft",
+      "status": "approved",
       "roles": [
         "architect",
         "developer",

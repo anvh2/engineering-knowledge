@@ -7,7 +7,7 @@ capabilities: backend, go-service
 
 # Go Service Guide
 
-Reusable patterns for building and maintaining Go backend services with gRPC, an HTTP gateway, a relational database, Redis, message consumers, and batch jobs. Status: draft; approved decisions are recorded in research/decisions.md.
+Reusable patterns for building and maintaining Go backend services with gRPC, an HTTP gateway, a relational database, Redis, message consumers, and batch jobs. Status: approved; approved decisions are recorded in research/decisions.md.
 
 The standards (`knowledge/standards/`) say what is required. This guide shows how, with owner-approved examples. The project profile (`knowledge/profiles/team-go-service/PROFILE.md`) names the tools, paths and conventions a project uses; it wins where it is more specific.
 

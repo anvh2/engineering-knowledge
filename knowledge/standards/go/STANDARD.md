@@ -5,7 +5,7 @@ group: development
 capabilities: backend, coding-standards
 ---
 # Go engineering standard
-Status: draft; rules citing an approved decision are owner-approved. Examples, exceptions and checks: knowledge/references/go/REFERENCE.md.
+Status: approved; owner approval D-01. Examples, exceptions and checks: knowledge/references/go/REFERENCE.md.
 
 - GO-01 MUST format with gofmt and pass the repository lint configuration; SHOULD make that configuration runnable locally. [L1] (cal: mixed)
 - GO-02 SHOULD use short lowercase package names and clear identifiers; avoid stutter and variables that shadow imported packages. [G2] (cal: mixed)
@@ -20,9 +20,9 @@ Status: draft; rules citing an approved decision are owner-approved. Examples, e
 - GO-11 MUST log each error once, where it originates (a store, external or parsing call made here) or is translated; callers return or map it without logging. A degraded path logs where it handles the error. [U1, G4; Local approved policy D-09] (cal: mixed)
 - GO-12 SHOULD avoid mutable package-level state; inject config, loggers and clients. Only `main` exits, once, via a `run() error`. [U1, G4] (cal: mixed)
 - GO-13 MUST translate errors in the service layer: known failures to catalog errors, others to the generic internal error after logging (GO-11). Handlers pass errors through; one boundary interceptor maps catalog errors to transport codes and, outermost, recovers panics. [Local approved policy D-19] (cal: established)
-- GO-14 SHOULD treat over about six constructor dependencies, or a file over about 1000 lines, as a prompt to split, not a hard limit (D-05). [Local preference] (cal: gap)
+- GO-14 SHOULD treat over about six constructor dependencies, or a file over about 1000 lines, as a prompt to split, not a hard limit (D-05). [Local preference; D-01] (cal: gap)
 - GO-15 MUST give every outbound call a deadline from configuration; transport retries apply only to idempotent calls on transient codes (unavailable, overloaded), with capped backoff and jitter. [A1, A2] (cal: gap)
-- GO-16 MUST keep objects shared across requests (services, handlers) free of per-request mutable state; per-call state lives in a value created per call; synchronize shared mutable state. [Local proposed policy] (cal: gap)
+- GO-16 MUST keep objects shared across requests (services, handlers) free of per-request mutable state; per-call state lives in a value created per call; synchronize shared mutable state. [Local approved policy D-01] (cal: gap)
 - GO-17 SHOULD group related variable declarations in one `var ( ... )` block. [Local approved policy D-29]
 - GO-18 SHOULD handle errors with flat `if` checks, special errors first (`if errors.Is(err, X)`), then `if err != nil`; never `switch` to pick handling, log messages or levels. [Local approved policy D-29]
 - GO-19 MUST format struct literals with one field per line, except simple literals of up to four fields with short names and values that remain readable inline; align with gofmt. [Local approved policy D-37]

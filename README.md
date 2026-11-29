@@ -195,7 +195,7 @@ Run validation locally before every commit. CI does not have access to the priva
 
 ## Status
 
-Version 1.0.0 is the owner-approved initial release, calibrated against production Go services. Individual draft entries and unresolved policy decisions retain their existing status; release approval does not imply that every rule is approved. Known review gaps (security CI scope, tooling portability, and runtime loading enforcement) are deferred to subsequent enhancements.
+Version 1.0.0 is the owner-approved initial release, calibrated against production Go services. All published knowledge entries are now owner-approved under D-01. Rule keywords retain their original strength; unresolved research decisions remain open. Known review gaps (security CI scope, tooling portability, and runtime loading enforcement) are deferred to subsequent enhancements.
 
 Approved and unresolved engineering decisions are tracked in `research/decisions.md`; the latest independent review is `research/reviews/claude-review.md`.
 
