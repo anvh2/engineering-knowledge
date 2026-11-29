@@ -73,3 +73,5 @@ if err != nil {
 - For incompatible changes use expand, backfill, contract (rollout order: chapter 10), with an idempotent `--dry-run` backfill job; record the rollout stage in the pull request.
 
 For schema naming and design, see [chapter 5c](05c-schema-design.md). Use the project's version format and descriptive action names (DB-18). Test supported upgrades as well as fresh databases; document recovery and any irreversible data changes.
+
+Edit migrations introduced in an unmerged PR in place; do not add corrective migrations for unreleased changes. Preserve released migrations and those applied to official environments. Prefer explicit lifecycle status over boolean flags; use username consistently across database, backend and frontend.
