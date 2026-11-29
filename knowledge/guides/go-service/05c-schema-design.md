@@ -6,13 +6,16 @@ capabilities: data
 ---
 # 5c. Schema Design and Naming
 
-Apply DB-12 through DB-18 in the database standard. Naming conventions remain proposed except the owner-directed migration, lifecycle status and username rules. The project profile selects the engine and migration tool.
+Apply DB-12–DB-22; the database standard is authoritative.
 
 | Object | Convention | Example |
 | --- | --- | --- |
 | Table | plural snake_case | agents |
 | Column | snake_case | display_name |
-| Primary key | id | id |
+| Internal primary key | 64-bit integer | id |
+| Public identifier | Snowflake or UUID | public_id |
+| Enum value | UPPER_SNAKE_CASE | IN_PROGRESS |
+| JSON column | business name | assigned |
 | Foreign key | entity_id or role-qualified | assignee_id |
 | Lifecycle | explicit status | status |
 | Boolean | genuinely binary attribute | allow_marketing_emails |
@@ -32,22 +35,22 @@ Illustrative SQLite DDL, not a required application schema:
 
 ```sql
 CREATE TABLE agents (
-    id TEXT NOT NULL PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL,
     display_name TEXT NOT NULL,
     CONSTRAINT uq_agents_username UNIQUE (username)
 );
 
 CREATE TABLE issues (
-    id TEXT NOT NULL PRIMARY KEY,
-    assignee_id TEXT,
-    status TEXT NOT NULL DEFAULT 'todo',
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    assignee_id INTEGER,
+    status TEXT NOT NULL DEFAULT 'TODO',
     revision INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL,
     CONSTRAINT fk_issues_assignee_id FOREIGN KEY (assignee_id)
         REFERENCES agents(id) ON DELETE RESTRICT,
-    CONSTRAINT chk_issues_status CHECK (status IN ('todo', 'done')),
+    CONSTRAINT chk_issues_status CHECK (status IN ('TODO', 'DONE')),
     CONSTRAINT chk_issues_revision CHECK (revision > 0)
 );
 
@@ -57,7 +60,7 @@ CREATE INDEX idx_issues_assignee_id_status
 
 The composite index illustrates an assignee-filtered status query; validate against actual queries. A status constraint restricts values, not transitions. Enforce transitions and expected revision in the service transaction, and persist related activity in that transaction.
 
-Use immutable snapshots for historical agent configuration; do not make historical runs depend on the current mutable profile. Store comments and activity as separate related records when they need independent ordering, querying or retention. Choose identifier generation, deletion semantics, timestamp precision and audit fields explicitly.
+Use immutable snapshots for historical agent configuration; do not make historical runs depend on the current mutable profile. Store comments and activity as separate related records when they need independent ordering, querying or retention. Use auto-increment internal IDs by default. Snowflake suits high-write time-ordered records (orders, payments, messages, events); manage worker IDs and clock rollback. UUID v4 suits independent/offline generation and opaque public IDs; UUID v7 offers time ordering. Store UUIDs in native or compact binary form when supported. Foreign keys use internal keys; public IDs are not authorization. Serialize 64-bit IDs as strings for JavaScript clients.
 
 ## Engine adaptations
 
@@ -74,4 +77,3 @@ Use immutable snapshots for historical agent configuration; do not make historic
 - Verify stale writes, retries and atomic history updates.
 - Review migration compatibility and backfill; test empty database and supported upgrades.
 
-Edit migrations introduced in an unmerged PR in place; do not add corrective migrations for unreleased changes. Preserve released migrations and those applied to official environments. Prefer explicit lifecycle status over boolean flags; use username consistently across database, backend and frontend.
