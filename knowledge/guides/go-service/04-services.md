@@ -48,7 +48,7 @@ Use input structs for methods with more than three parameters, excluding context
 package enrollment
 
 type EnrollInput struct {
-    ProfileID  uint64
+    ProfileID  int64
     CourseCode string
     Source     string
     Ref        string

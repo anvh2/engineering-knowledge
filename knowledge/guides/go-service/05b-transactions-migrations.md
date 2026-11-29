@@ -1,10 +1,10 @@
 ---
-title: "Persistence: transactions, locks and migrations"
-description: Transaction boundaries, lock ordering, leased processing records and migration rules.
+title: "Go persistence: transaction implementation"
+description: Go transaction-scoped stores, error handling and transaction implementation.
 group: data
 capabilities: data
 ---
-# 5b. Persistence: Transactions, Locks and Migrations
+# 5b. Go Persistence: Transaction Implementation
 
 ## Transactions (DB-02, DB-10)
 
@@ -43,31 +43,4 @@ if err != nil {
 - Never close shared connections from transaction-scoped stores.
 - Persist outbox records in the same transaction as business changes; publish only after commit (MSG-02).
 
-## Locks (DB-03, DB-04, DB-09)
-
-- Lock parent rows first, then child rows in ascending ID order, consistently across all writers of the aggregate.
-- Use row-level locks or conditional updates for concurrent mutations.
-- Use `FOR UPDATE SKIP LOCKED` only for queue claims; claim work and persist its lease in one short transaction.
-- Use Redis locks only to reduce contention; never rely on them alone for consistency.
-
-## Processing Records
-
-- Use explicit processing states: `READY`, `PROCESSING`, `SUCCESS`, `FAILED`.
-- Persist processing start time or lease expiration; claim work atomically.
-- Set a terminal status on every completed or permanently failed path.
-- Recover expired processing records through scheduled jobs; make retries and recovery idempotent.
-- Validate replacement data before deleting existing records; perform replacement writes atomically.
-- Allow partial batch success only when progress is persisted and retries are safe.
-- Use a claim token or version to identify the current owner; reject completion from workers that lost the claim.
-
-## Migrations (DB-06, DB-11, D-04)
-
-- Use the project's migration tool with sequential, uniquely versioned files (profile).
-- Follow the repository's up/down policy (D-04 is open).
-- Never modify previously applied migrations.
-- Document column meaning, units, and backfill requirements; keep schema qualification consistent.
-- Align application validation limits with database column constraints.
-- Never use ORM auto-migration against shared databases.
-- Apply the full migration set to an empty database in CI, and the actual migration files in integration tests.
-- Review locking and execution costs before migrating large tables.
-- For incompatible changes use expand, backfill, contract (rollout order: chapter 10), with an idempotent `--dry-run` backfill job; record the rollout stage in the pull request.
+For lock ordering, processing leases and migrations, see [Database Transactions and Migrations](../database/transactions-migrations.md). Use project migration tooling (DB-22).

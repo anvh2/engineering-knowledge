@@ -194,7 +194,7 @@
     {
       "id": "standards.database.STANDARD.md",
       "title": "Database standard",
-      "description": "Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls.",
+      "description": "Rules for parameterized SQL, transactions, row locks, idempotent writes, migrations, connection pools and remote calls. Includes schema naming and design conventions.",
       "path": "knowledge/standards/database/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
@@ -594,8 +594,8 @@
     },
     {
       "id": "guides.go-service.05b-transactions-migrations.md",
-      "title": "Persistence: transactions, locks and migrations",
-      "description": "Transaction boundaries, lock ordering, leased processing records and migration rules.",
+      "title": "Go persistence: transaction implementation",
+      "description": "Go transaction-scoped stores, error handling and transaction implementation.",
       "path": "knowledge/guides/go-service/05b-transactions-migrations.md",
       "kind": "guides",
       "load": "on-demand",
@@ -611,6 +611,61 @@
       "group": "data",
       "capabilities": [
         "data"
+      ]
+    },
+    {
+      "id": "guides.database.transactions-migrations.md",
+      "title": "Database transactions and migrations",
+      "description": "Engine-independent transaction boundaries, lock ordering, processing leases and safe schema migrations.",
+      "path": "knowledge/guides/database/transactions-migrations.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data"
+      ]
+    },
+    {
+      "id": "guides.go-service.05c-schema-design.md",
+      "title": "Persistence schema design and naming",
+      "description": "Relational schema naming, constraints, identifiers, indexes and database-specific adaptations.",
+      "path": "knowledge/guides/database/schema-design.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data"
+      ]
+    },
+    {
+      "id": "guides.go-service.05d-schema-documentation.md",
+      "title": "Schema comments and example data",
+      "description": "Engine-specific SQL examples for documenting tables, columns, indexes and JSON fields.",
+      "path": "knowledge/guides/database/schema-documentation.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "draft",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "group": "data",
+      "capabilities": [
+        "data",
+        "schema-documentation"
       ]
     },
     {

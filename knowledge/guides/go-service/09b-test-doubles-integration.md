@@ -41,7 +41,7 @@ func TestServiceGetEnrollment(t *testing.T) {
     st := mocks.NewMockStore(ctrl)
     st.EXPECT().Enrollments().Return(enrollments).AnyTimes()
 
-    const id uint64 = 1001
+    const id int64 = 1001
 
     want := &models.Enrollment{
         ID:     id,

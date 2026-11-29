@@ -19,7 +19,7 @@ Backend risk pass (REV-04), ask for each changed path:
 9. Outbound calls: is there a deadline? Is any remote write or publish inside a transaction? Does the write carry an idempotency key, and are retries limited to transient codes? (GO-15, DB-10)
 10. Caches and untrusted files: does each cache key include every input that changes the result, including the caller's scope? Are downloads and archives bounded? (SEC-09)
 11. Shared objects: does any service, processor or handler built at startup write to its own fields during a request? (GO-16)
-12. Database setup: are pool limits configurable and migration versions unique? (DB-07, DB-11)
+12. Database setup: are pool limits configurable, migration versions unique, and all changed tables/columns/indexes documented with synthetic values and JSON examples? (DB-07, DB-11, DB-23)
 13. Evidence: does the change report the commands run and their results, including race tests? (TST-04, TST-12)
 
 Report what you could not verify. Mark local preferences (GO-14, DEL-05) as suggestions, not blockers.

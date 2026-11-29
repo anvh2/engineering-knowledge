@@ -27,6 +27,13 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-32 | Security: no configuration dumps containing secrets; no credentials or personal data in source; no internal error details to clients; no global disabling of security lint checks; `govulncheck` and secret scanning in CI. | SEC-10 to SEC-12, DEL-06 |
 | D-33 | Token optimization: bootstrap only entries for the agent's role and project languages (manifest `roles`, `languages`, `status`); load guides, references, skills and lessons on demand; replace duplicated text with rule-ID references; keep guide chapters near 6 KB. | manifest, scripts/export.py |
 
+## Approved by the owner (2026-11-29)
+
+| ID | Decision | Implemented in |
+| --- | --- | --- |
+| D-36 | Existing approved database conventions: internal auto-increment IDs by default, separate public Snowflake/UUID identifiers, username naming, UPPER_SNAKE_CASE enums and meaningful JSON column names. Preserve legacy contracts (D-27). | DB-15, DB-19–DB-21 |
+| D-35 | Schema documentation is mandatory for new and changed tables, every column and explicit index. Comments state intent and give synthetic example values or query predicates. Every JSON column has at least one valid example value and key meanings. Use engine-native comments where available; otherwise versioned migration comments or schema documentation. | DB-23, guide ch. 5d |
+
 ## Release decision (2026-11-28)
 The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.
 
