@@ -30,7 +30,7 @@ The standards (`knowledge/standards/`) say what is required. This guide shows ho
 | [04. Services](04-services.md) | Dependency injection, business logic, errors, caching, strategies. |
 | [05. Persistence: Models and Stores](05-persistence.md) | Models, stores, state machines, constraints. |
 | [05b. Transactions, Locks and Migrations](05b-transactions-migrations.md) | Transactions, locks, processing records, migrations. |
-| [05c. Schema Design and Naming](05c-schema-design.md) | Naming, relational constraints, indexes, engine adaptations. |
+| [05c. Schema Design and Naming](05c-schema-design.md) | Database naming, internal/public IDs, constraints, enums, indexes and engine adaptations. |
 | [06. Errors and Logging](06-errors-logging.md) | Error catalog, where errors are translated and logged, interceptors. |
 | [07. Messaging and Callbacks](07-async-jobs.md) | Outbox, consumers, third-party callbacks. |
 | [07b. Reconciliation and Batch Jobs](07b-reconciliation-jobs.md) | Reconciliation, backfills, job flags. |
@@ -47,7 +47,7 @@ The standards (`knowledge/standards/`) say what is required. This guide shows ho
 | --- | --- |
 | Architecture | Thin handlers, direct single store calls allowed (ARC-08); project error contract, no internal text (ARC-09); single writer (ARC-07) |
 | Errors and logging | Log once at origin or translation (GO-11); translate in services (GO-13); flat `if` checks (GO-18); identifiers only (OBS-04) |
-| Data | One transaction per invariant (DB-02); lock then validate (DB-03); idempotency (DB-05); no remote writes in transactions (DB-10); configurable pools (DB-07); unique, CI-validated migrations (DB-11) |
+| Data | Atomic invariants (DB-02), locked transitions (DB-03), idempotency (DB-05), no remote writes inside transactions (DB-10), configuration-backed pools (DB-07), unique migrations (DB-11), explicit IDs (DB-15), enum values (DB-20) |
 | Messaging | Outbox (MSG-02); idempotent consumers (MSG-03); retries and dead letters (MSG-04); lifecycle (MSG-05); shared consumer (MSG-08) |
 | Concurrency | Owned goroutines, none fire-and-forget on request paths (GO-06); caller context (GO-05); no per-request state in shared objects (GO-16) |
 | Security | Authorization (SEC-02); secrets and personal data (SEC-05, SEC-10, SEC-11); TLS (SEC-06); callbacks (SEC-07); bounded input (SEC-09); security lint (SEC-12) |
