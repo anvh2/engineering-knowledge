@@ -19,7 +19,9 @@ Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md. Details:
 - DB-10 MUST NOT call another service or publish a message inside a database transaction: record intent in the transaction, make the call with an idempotency key, record the outcome, and reconcile ambiguous results. Prefer a transactional outbox for events. [M1, A2; Local approved policy D-31] (cal: gap)
 - DB-11 MUST give every migration a unique version and validate the full migration set against an empty database in CI. [Local approved policy D-31] (cal: gap)
 
-## Schema naming and design (proposed)
+## Schema naming and design
+
+Rules DB-12–DB-14 and DB-16–DB-18 are proposed. Rules DB-15 and DB-19–DB-22 are owner-approved; document approval does not promote the entire draft standard.
 
 - DB-12 SHOULD use lowercase snake_case identifiers, plural table names, singular column names, `id` for primary keys and `<entity>_id` for foreign keys (role-qualified where necessary). Junction tables name both entities, e.g. `project_repositories`. Avoid reserved words and redundant prefixes. [Local proposed policy]
 - DB-13 SHOULD prefer explicit `status` values for entity lifecycle rather than boolean flags such as `is_active`, `is_deleted` or `is_completed`. Reserve booleans for genuinely binary attributes such as `allow_marketing_emails`. Name timestamps with `_at` (UTC), dates with `_date`, and quantities with explicit units where ambiguous (e.g. `duration_ms`). [Local proposed policy]
@@ -28,12 +30,11 @@ Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md. Details:
 - DB-16 SHOULD use relational columns for identity, relationships, lifecycle and frequently queried fields; reserve typed JSON for flexible metadata or immutable configuration snapshots. Define audit timestamps and revision/CAS where required by concurrency. Do not add soft deletion without a retention requirement. [Local proposed policy]
 - DB-17 SHOULD design indexes from actual query predicates, ordering and selectivity; document composite index order and avoid redundant indexes. [Local proposed policy]
 - DB-18 SHOULD name migration files with the project's version format and a descriptive snake_case action (e.g. `004_create_agents.sql`). Edit migrations introduced by an unmerged PR directly rather than adding corrective migration files. Preserve released migrations and migrations applied to official environments; document compatibility, backfill and recovery. [Local proposed policy]
-
 - DB-19 SHOULD use `username` rather than `handle` for user-facing account and agent identifiers, consistently across schema, backend contracts, frontend and mentions. Keep stable primary IDs separate from usernames. [Local approved policy]
 - DB-20 MUST use UPPER_SNAKE_CASE enum values consistently in database, API and business logic; translate display labels only in UI. [Local approved policy]
 - DB-21 MUST name JSON columns by business meaning without a `_json` suffix. [Local approved policy]
 - DB-22 SHOULD prefer golang-migrate for new Go projects; reuse established migration tooling in existing projects. [Local approved policy]
 
-See the schema design guide for examples and engine-specific adaptations.
+Examples and engine-specific adaptations: [Schema Design and Naming](../../guides/go-service/05c-schema-design.md).
 
-Verification: name the transaction boundary and lock order for each write path; show the unique constraint behind each idempotency key; show the CI job that applies migrations to an empty database.
+Verification: identify the primary/public ID strategy, nullability, uniqueness, deletion behavior, and index predicates; name each transaction boundary and lock order; show the unique constraint behind each idempotency key and the CI job that applies migrations to an empty database.
