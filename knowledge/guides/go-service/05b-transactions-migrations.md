@@ -71,3 +71,5 @@ if err != nil {
 - Apply the full migration set to an empty database in CI, and the actual migration files in integration tests.
 - Review locking and execution costs before migrating large tables.
 - For incompatible changes use expand, backfill, contract (rollout order: chapter 10), with an idempotent `--dry-run` backfill job; record the rollout stage in the pull request.
+
+For schema naming and design, see [chapter 5c](05c-schema-design.md). Use the project's version format and descriptive action names (DB-18). Test supported upgrades as well as fresh databases; document recovery and any irreversible data changes.
