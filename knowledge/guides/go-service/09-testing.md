@@ -85,7 +85,8 @@ func TestEnrollmentTransit(t *testing.T) {
 }
 ```
 
-- Place unit tests alongside the code under test using `*_test.go`.
+- Name each unit test file after the code file it tests (`enrollment.go`, `enrollment_test.go`) and keep it in the same folder (TST-15).
+- Keep the shared helpers of a package in the test file of the code they set up; if one code file seems to need several test files, split the code file.
 - Use table-driven tests with descriptive case names, named fields, and `t.Run`.
 - Use `errors.Is` and `errors.As` for error assertions.
 - Verify returned results and resulting state; verify rejected operations leave state unchanged.

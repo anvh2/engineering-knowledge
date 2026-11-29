@@ -176,7 +176,7 @@
     {
       "id": "standards.architecture.STANDARD.md",
       "title": "Architecture standard",
-      "description": "Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers and error contracts.",
+      "description": "Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers, error contracts and repository checks.",
       "path": "knowledge/standards/architecture/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
@@ -248,7 +248,7 @@
     {
       "id": "standards.testing.STANDARD.md",
       "title": "Testing standard",
-      "description": "Rules for test coverage, verification evidence, skipped tests, integration build tags, mocks, race detection and error codes.",
+      "description": "Rules for coverage, verification evidence, test placement, skipped tests, integration build tags, mocks, race detection and error codes.",
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",

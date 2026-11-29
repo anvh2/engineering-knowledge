@@ -13,7 +13,7 @@ Create packages only when needed. New services use this layout; legacy services 
 ```text
 cmd/                    Single binary, multiple CLI commands.
 config/                 Configuration, defaults, Validate().
-db/migrations/          Versioned SQL migrations.
+db/migrations/          Versioned SQL migrations (DB-24).
 db/scripts/             One-off SQL repairs and backfills.
 docs/                   Architecture, design notes, ADRs.
 internal/
@@ -26,7 +26,9 @@ internal/
   job/                  Batch jobs and operational backfills.
   pkg/                  Internal utilities without domain logic.
 pkg/                    Packages reusable outside this service.
-tests/                  Integration tests and shared fixtures.
+  erp/                  Error catalog, the error repository (GO-21).
+tests/                  Integration, smoke and E2E tests and shared fixtures (TST-16).
+tools/                  Code and tests that check the repository itself (ARC-11).
 ```
 
 - Share dependency wiring across CLI commands (`server`, `consumer`, `job-x`).
@@ -35,7 +37,7 @@ tests/                  Integration tests and shared fixtures.
 - Reuse models; introduce service DTOs only when necessary.
 - Separate external protocols from domain-specific mapping.
 - Isolate programme/tenant-specific rules in policies or resolvers.
-- Keep unit tests alongside implementation; put infrastructure-dependent tests behind a build tag (TST-06) and track every test directory (TST-13).
+- Keep unit tests beside implementation, one test file per code file (TST-15); put infrastructure-dependent tests behind a build tag (TST-06) and track every test directory (TST-13).
 
 ## Dependency Rules
 

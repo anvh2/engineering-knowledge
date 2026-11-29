@@ -80,7 +80,8 @@ func TestServiceGetEnrollment(t *testing.T) {
 
 ## Integration Tests (TST-06, TST-13)
 
-- Put integration tests in `tests/` (legacy services keep their existing directory) with `//go:build integration` on every file and an untagged `doc.go`.
+- Put integration, smoke and E2E tests in `tests/` (TST-16; legacy services keep their existing directory).
+- Put `//go:build integration` on every integration test file and add an untagged `doc.go`.
 - Track every test directory in Git; never list one in `.gitignore`.
 - Use dedicated test databases and isolated resources; never connect to production infrastructure.
 - Apply the actual SQL migrations before running; never use auto-migration as a substitute.

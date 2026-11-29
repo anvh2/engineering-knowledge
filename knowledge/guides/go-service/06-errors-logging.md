@@ -10,7 +10,7 @@ capabilities: error-handling, logging
 
 | Type | Defined in | Handling |
 | --- | --- | --- |
-| Catalog error | the service's error catalog package (profile) | Return stable client-facing codes and messages. |
+| Catalog error | `pkg/erp` (GO-21) | Return stable client-facing codes and messages. |
 | Domain sentinel | Owning package | Translated into catalog errors in the service layer. |
 | Internal error | Originating layer | Logged once where it originates, hidden from clients. |
 

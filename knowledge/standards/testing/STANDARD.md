@@ -1,6 +1,6 @@
 ---
 title: Testing standard
-description: Rules for test coverage, verification evidence, skipped tests, integration build tags, mocks, race detection and error codes.
+description: Rules for coverage, verification evidence, test placement, skipped tests, integration build tags, mocks, race detection and error codes.
 group: quality
 capabilities: quality
 ---
@@ -21,5 +21,7 @@ Status: approved; calibrated 2026-11-28; owner approval D-01.
 - TST-12 MUST include race detection (`-race`) in the default unit test command. [Local approved policy D-30]
 - TST-13 MUST track every test directory and fixture in version control; never list test directories in `.gitignore`. [Local approved policy D-30]
 - TST-14 MUST verify that error-code numbers and string keys are unique, with a test over the error catalog. [Local approved policy D-30]
+- TST-15 MUST place unit tests beside the code, in one `{file}_test.go` per `{file}.go`: do not gather several files' tests in one test file or spread one file's tests over several. A file that seems to need several test files is too complex; split the code (legacy code keeps its layout, GEN-06). [Local approved policy D-38]
+- TST-16 MUST put integration, smoke and E2E tests and their shared fixtures under `tests/` (legacy services keep their existing directory, GEN-06). [Local approved policy D-39]
 
-Verification: run the unit command with `-race`; confirm each `t.Skip` has a reason and issue; show the tagged integration command; confirm no test path is git-ignored.
+Verification: run the unit command with `-race`; confirm each `t.Skip` has a reason and issue; show the tagged integration command; confirm no test path is git-ignored; confirm each unit test file pairs with a code file and integration, smoke and E2E tests sit under `tests/`.

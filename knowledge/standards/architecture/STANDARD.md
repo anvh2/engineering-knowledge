@@ -1,6 +1,6 @@
 ---
 title: Architecture standard
-description: Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers and error contracts.
+description: Rules for system boundaries, checked dependency rules, accurate documentation, single writers, thin handlers, error contracts and repository checks.
 group: architecture
 capabilities: architecture
 ---
@@ -17,5 +17,6 @@ Status: approved; calibrated 2026-11-28; owner approval D-01.
 - ARC-08 SHOULD keep transport handlers thin: decode, authorize, call one service method, encode. A handler MAY call a single store method directly when no business logic is involved; business rules, transactions, several store calls and worker pools live in services. [Local approved policy D-20] (cal: mixed)
 - ARC-09 MUST follow the project's business error contract (status errors or in-body codes, named in the project profile) and MUST NOT put internal error text, SQL or upstream messages in any response. [Local approved policy D-11, D-32] (cal: gap)
 - ARC-10 SHOULD delete dead code and parallel implementations; one implementation per behaviour, with only the format-specific parsing separate. [Local approved policy D-01] (cal: gap)
+- ARC-11 MUST keep code and tests that check or validate the repository itself, such as dependency-rule, layout or generated-file checks, under `tools/` (legacy repositories keep their existing location, GEN-06). [Local approved policy D-40]
 
 Verification: justify the boundary against the simplest viable alternative; run every command a changed document names; no network services solely to organize code.

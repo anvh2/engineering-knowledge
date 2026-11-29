@@ -36,6 +36,16 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-35 | Schema documentation is mandatory for new and changed tables, every column and explicit index. Comments state intent and give synthetic example values or query predicates. Every JSON column has at least one valid example value and key meanings. Use engine-native comments where available; otherwise versioned migration comments or schema documentation. | DB-23, guide ch. 5d |
 | D-37 | Go struct literals: one field per line except readable simple inline literals of up to four fields with short names and values; prefer named local variables for complex function inputs. Apply legacy scope (D-27). | GO-19, GO-20, Go reference |
 
+## Approved by the owner (2026-11-30)
+
+| ID | Decision | Implemented in |
+| --- | --- | --- |
+| D-38 | Unit tests sit in the same folder as the code, one `{file}_test.go` per code file, neither merged nor split further. Needing many test files signals that the code file is too complex. Legacy code keeps its layout (D-27). | TST-15, guide ch. 1, 9 |
+| D-39 | Integration, smoke and E2E tests live under `tests/`. | TST-16, guide ch. 1, 9b, profile |
+| D-40 | Code and tests that check or validate the repository live under `tools/`. | ARC-11, guide ch. 1, profile |
+| D-41 | The Go error catalog (error repository) is `pkg/erp`. Legacy services keep their package (D-27). | GO-21, guide ch. 1, 6, profile |
+| D-42 | Versioned migrations live under `db/migrations/`, stated as a rule with an ID. Legacy services keep their directory (D-27). The migration tool stays as in D-21. | DB-24, guide ch. 1, profile |
+
 ## Release decision (2026-11-28)
 The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.
 
@@ -57,6 +67,8 @@ Each item is a conflict between the reviewed repositories, between a repository 
 | D-17 | Answer normalization differs by question type (gap fill: case, apostrophes and whitespace; unscramble: case only) | one shared normalization for all text answers; keep per type and document it | One shared function. Product decides whether punctuation and inner whitespace count, and each rule gets a test | guide ch. 4 |
 | D-18 | A second importer for an old file format has no production caller but is still edited in parallel with the live importer | delete; keep | Delete it and its skipped tests; recover it from history if the format returns | ARC-10 |
 | D-34 | Contract with Agentic Engineering: what the consumer pins (commit, tag, digest) and whether it may load `draft` entries | pinned commit plus digests; branch tip; release pack | Pin a commit or tag and verify per-entry digests; refuse draft entries unless the operator opts in | README, manifest |
+| D-43 | Is a test that runs a service against a temporary embedded database (SQLite file) a unit test or an integration test? | unit, beside the code (hermetic); integration, under `tests/` | Unit: it needs no external infrastructure (TST-06); keep `tests/` for real transports, processes and shared infrastructure | TST-06, TST-15, TST-16, guide ch. 9b |
+| D-44 | May repository checks run from `init()`, blank imports or application startup? | forbid; allow log-only checks | Forbid: run them as tests or CI commands that fail the build | ARC-05, ARC-11, GO-12 |
 
 ## Lessons
 Promoted lessons are in knowledge/lessons/README.md. Candidates not yet promoted:
@@ -66,3 +78,4 @@ Promoted lessons are in knowledge/lessons/README.md. Candidates not yet promoted
 - L-07 Replace-style imports that delete before validating lose data when validation fails (guide ch. 5).
 - L-08 A startup singleton that keeps per-request maps crashes the process under concurrent use (`concurrent map writes` cannot be recovered) and mixes users' data (GO-16).
 - L-09 Dead parallel code is not free: every one of the last six changes to an unused importer had to be repeated in the live one (ARC-10).
+- L-13 A dependency check moved from a test into `init()` behind a blank import read source files at startup: the built binary exited outside the source tree, and violations were only logged (ARC-05; D-44).
