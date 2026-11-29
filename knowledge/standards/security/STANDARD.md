@@ -18,6 +18,6 @@ Status: draft; calibrated 2026-11-28; approval tags per ENGINEERING.md.
 - SEC-09 MUST bound untrusted input: request bodies, downloads (size and timeout), and archives (entry count, per-entry and total uncompressed size, paths confined to the target directory). [Local proposed policy] (cal: mixed)
 - SEC-10 MUST NOT print, log or dump configuration that contains secret fields, in any environment; secret fields serialize as redacted (`json:"-"` or a redacting type). [Local approved policy D-23, D-32] (cal: gap)
 - SEC-11 MUST NOT store credentials or personal data (user identifiers, contacts, audience lists) in source or tracked data files; load them at run time from the secret store or system of record. [Local approved policy D-32] (cal: gap)
-- SEC-12 MUST NOT disable security lint checks (for example gosec rules) globally; suppress a finding only at its line with a reason. CI MUST run `govulncheck` and a secret scanner (DEL-06). [Local approved policy D-32] (cal: gap)
+- SEC-12 MUST NOT disable security lint checks (for example gosec rules) globally; suppress a finding only at its line with a reason. Follow CI security checks in DEL-06. [Local approved policy D-32] (cal: gap)
 
 Verification: inspect enforcement points, test unauthorized access, audit tracked config for secrets. Authentication alone is not authorization.

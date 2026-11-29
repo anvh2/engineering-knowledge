@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  pack:
+  validate-pack:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,5 +20,21 @@ jobs:
             git diff -- manifest.json dist/knowledge-pack.json | head -200 || true
             exit 1
           fi
-      - name: Test the exporter and metadata contract
+  knowledge-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit knowledge consistency
+        run: python3 scripts/audit.py
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test exporter and auditor
         run: python3 -m unittest discover -s scripts -p 'test_*.py'

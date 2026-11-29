@@ -14,7 +14,7 @@ capabilities: fundamentals
 - For state that matters (money, progress, permissions): make writes atomic, retry-safe and recoverable by reconciliation.
 - New code follows this knowledge and the project profile; changes to legacy code follow that code's conventions (GEN-06).
 
-Layers (D-25): principles (this file, standards), language standards (standards/go, typescript), reusable patterns (guides, references), project profiles (profiles: stack, tools, conventions). A profile wins over a general pattern; a standard's MUST wins over both. Markdown is authoritative; the JSON pack is an offline export (D-24).
+Layers (D-25): principles (this file, standards), language standards (standards/go, typescript), reusable patterns (guides, references), project profiles (profiles: stack, tools, conventions). A profile wins over a general pattern; applicable MUST rules win over both. GEN-06 limits adoption of new conventions in legacy code, not correctness or security requirements. Markdown is authoritative; the JSON pack is an offline export (D-24).
 
 Loading (D-33): bootstrap only entries marked bootstrap whose roles and languages match. Before work, discover and read applicable on-demand standards and guides using the compact index; expand scope when new risks arise. Groups organize discovery, not bulk loading.
 

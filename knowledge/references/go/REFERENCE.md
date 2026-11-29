@@ -119,3 +119,47 @@ Check: a table test that feeds a domain error, a wrapped domain error, an unknow
 
 ## GO-14 size signals (local preference)
 Constructors with many positional dependencies hide coupling and make tests verbose. Options, in order: split the service by responsibility; group cohesive dependencies into a small struct; accept the size and record why. File length alone is not a defect; a file that mixes parsing, validation, persistence and upload usually is.
+
+## GO-19 and GO-20 struct literals
+
+Allowed (simple):
+
+```go
+users = append(users, User{ID: id, Name: name})
+```
+
+Avoid (complex):
+
+```go
+input.Participants = append(input.Participants, core.ParticipantInput{
+    Agent: strings.ToLower(p.profile.Harness), AgentID: p.profile.ID,
+    Name: p.profile.Name, Username: p.profile.Username,
+    Role: p.profile.Role, Duty: p.duty, Model: p.profile.Model,
+    KnowledgeRoot: p.profile.KnowledgeRoot, Languages: p.profile.Languages,
+    Assigned: p.profile.Assigned, Workdir: p.checkouts[0].Dir,
+})
+```
+
+Prefer:
+
+```go
+for _, p := range members {
+    participant := core.ParticipantInput{
+        Agent:         strings.ToLower(p.profile.Harness),
+        AgentID:       p.profile.ID,
+        Name:          p.profile.Name,
+        Username:      p.profile.Username,
+        Role:          p.profile.Role,
+        Duty:          p.duty,
+        Model:         p.profile.Model,
+        KnowledgeRoot: p.profile.KnowledgeRoot,
+        Languages:     p.profile.Languages,
+        Assigned:      p.profile.Assigned,
+        Workdir:       p.checkouts[0].Dir,
+    }
+
+    input.Participants = append(input.Participants, participant)
+}
+```
+
+Check readability at call sites; follow GEN-06 for legacy code.

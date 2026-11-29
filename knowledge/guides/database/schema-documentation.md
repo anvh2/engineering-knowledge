@@ -53,7 +53,7 @@ Unique constraints create implicit indexes; do not add redundant indexes (DB-17)
 
 ## Engine-native comment syntax
 
-- **PostgreSQL:** use `COMMENT ON TABLE agents IS 'Agent profiles; example username=emma';`, `COMMENT ON COLUMN agents.preferences IS 'Preferences; example {"theme":"dark","digest":true}';`, and `COMMENT ON INDEX idx_issues_assignee_id_status IS 'Assignee/status lookup; example assignee_id=1 AND status=TODO';`.
+- **PostgreSQL:** use `COMMENT ON TABLE agents IS 'Agent profiles; example id=1, username=emma, display_name=Emma, uid=7290000012345, preferences={"theme":"dark","digest":true}';`, `COMMENT ON COLUMN agents.preferences IS 'Preferences; example {"theme":"dark","digest":true}; theme: color preference; digest: enable summary notifications';`, and `COMMENT ON INDEX idx_issues_assignee_id_status IS 'Assignee/status lookup; example assignee_id=1 AND status=TODO';`.
 - **MySQL:** use `COMMENT '...'` on table and column definitions and index definitions (including `CREATE INDEX ... COMMENT '...'`). Respect engine comment length limits.
 - **SQLite:** use descriptive `--` comments in versioned SQL migrations or a maintained schema catalog; SQL comments are not separately queryable object metadata.
 
