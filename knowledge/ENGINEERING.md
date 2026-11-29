@@ -9,7 +9,7 @@ capabilities: fundamentals
 - Prefer the simplest adequate design; justify complexity with evidence.
 - Respect existing boundaries, user intent and native agent tools.
 - Verify claims with tests or reproducible evidence; disclose gaps.
-- Format every changed code file with the repository's language formatter before committing; avoid unrelated formatting.
+- Format changed code using the repository's language formatter before committing; limit unrelated formatting changes (GEN-06).
 - Make small, reversible changes; protect data and credentials.
 - For state that matters (money, progress, permissions): make writes atomic, retry-safe and recoverable by reconciliation.
 - New code follows this knowledge and the project profile; changes to legacy code follow that code's conventions (GEN-06).
