@@ -6,7 +6,7 @@ capabilities: data
 ---
 # 5c. Schema Design and Naming
 
-Apply DB-12–DB-22; the [database standard](../../standards/database/STANDARD.md) is authoritative. DB-12–DB-14 and DB-16–DB-18 are proposed; DB-15 and DB-19–DB-22 are owner-approved. These examples are illustrative and must not override existing project contracts (GEN-06).
+Follow [DB-12–DB-23](../../standards/database/STANDARD.md).
 
 | Object | Convention | Example |
 | --- | --- | --- |
@@ -31,11 +31,11 @@ Apply DB-12–DB-22; the [database standard](../../standards/database/STANDARD.m
 
 ## Documentation example (DB-23)
 
-For a fully annotated SQLite migration with comments on **each** table, column and index, a representative JSON object, and PostgreSQL/MySQL comment syntax, load [chapter 5d](05d-schema-documentation.md) on demand. Group and kind metadata never imply bulk loading.
+See [chapter 5d](05d-schema-documentation.md) for annotated SQL examples.
 
 ## Identifier and lifecycle guidance
 
-Use auto-increment internal IDs by default where the approved project rules apply. Snowflake suits high-write time-ordered records; UUID v4 suits independent/offline generation and opaque IDs, and UUID v7 offers ordering. Keep public `uid` unique and non-null, referencing internal keys in foreign keys. Serialize 64-bit IDs as strings to JavaScript clients. A status constraint restricts allowed values, not transitions; validate transitions and revisions in the same service transaction as the related activity. For historical agent runs, use immutable configuration snapshots rather than the current mutable profile.
+Snowflake allocation must handle worker identity and clock rollback. UUID v4 supports independent generation; UUID v7 adds time ordering. Public IDs are not authorization (SEC-02). A status constraint restricts values, not transitions (ARC-07).
 
 ## Engine adaptations
 
@@ -51,6 +51,6 @@ Use auto-increment internal IDs by default where the approved project rules appl
 - Justify JSON versus relational columns and indexes against query patterns.
 - Verify stale writes, retries and atomic history updates.
 - Review migration compatibility and backfill; test empty database and supported upgrades.
-- Confirm every new or changed table, column and explicit index has a purpose, synthetic example, and a valid JSON example where applicable (DB-23).
+- Check schema documentation (DB-23).
 - Confirm stored public IDs are unique and non-null, 64-bit IDs are safely encoded for JavaScript clients, and enum strings match API and database values.
 

@@ -34,14 +34,14 @@ const (
 type Enrollment struct {
     ID         int64                                  `gorm:"column:id;primaryKey;autoIncrement" json:"-"`
     UID        int64                                  `gorm:"column:uid;uniqueIndex" json:"uid,string,omitempty"`
-    ProfileID  int64                                  `gorm:"column:profile_id" json:"profile_id,omitempty"`
+    ProfileID  int64                                  `gorm:"column:profile_id" json:"-"`
     CourseCode string                                 `gorm:"column:course_code" json:"course_code,omitempty"`
     Status     EnrollmentStatus                       `gorm:"column:status" json:"status,omitempty"`
     Metadata   datatypes.JSONType[EnrollmentMetadata] `gorm:"column:metadata" json:"metadata,omitempty"`
     CreatedAt  time.Time                              `gorm:"column:created_at" json:"created_at,omitempty"`
     UpdatedAt  time.Time                              `gorm:"column:updated_at" json:"updated_at,omitempty"`
 
-    Profile *Profile `gorm:"foreignKey:ProfileID;references:ID" json:"profile,omitempty"`
+    Profile *Profile `gorm:"foreignKey:ProfileID;references:ID" json:"-"`
 }
 
 type EnrollmentMetadata struct {
@@ -59,7 +59,7 @@ The example uses the go-queryset generator; a project using another query tool a
 - Define explicit column mappings, primary keys and associations (`foreignKey`, `references`).
 - Use pointer fields for optional or unloaded associations.
 - Define column types and foreign key constraints through SQL migrations.
-- Document every changed table, column and explicit index with meaning and synthetic examples; for JSON fields include one valid payload and key meanings (DB-23).
+- Follow DB-23 for schema comments and examples.
 - Use `omitempty` only when zero-value omission is intentional.
 - Never edit generated query files (GEN-05).
 
