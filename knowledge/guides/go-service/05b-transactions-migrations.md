@@ -60,11 +60,11 @@ if err != nil {
 - Allow partial batch success only when progress is persisted and retries are safe.
 - Use a claim token or version to identify the current owner; reject completion from workers that lost the claim.
 
-## Migrations (DB-06, DB-11, D-04)
+## Migrations (DB-06, DB-11, DB-18, DB-22, D-04)
 
 - Prefer golang-migrate for new Go projects; reuse existing tooling. Use uniquely versioned files.
 - Follow the repository's up/down policy (D-04 is open).
-- Edit migrations introduced in an unmerged PR directly; never modify released migrations or migrations applied to official environments.
+- Edit migrations introduced in an unmerged PR directly only if they have not been applied to any shared or official environment; never rewrite migrations already applied there or released to users. Add a new migration when compatibility requires it.
 - Document column meaning, units, and backfill requirements; keep schema qualification consistent.
 - Align application validation limits with database column constraints.
 - Never use ORM auto-migration against shared databases.
