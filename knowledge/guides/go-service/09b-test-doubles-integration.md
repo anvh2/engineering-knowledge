@@ -10,6 +10,7 @@ capabilities: quality
 
 - Generate mocks with the project's configured generator (profile): GoMock or mockery. Prefer GoMock for new repositories.
 - Do not hand-write mocks or stubs for an interface the generator can mock (GEN-05). Packages that already use hand-written fakes keep them when changed (GEN-06).
+- When the generated mocks a test needs do not exist yet, keep the unit tests of pure logic, leave the dependency-mocked tests until the mocks are generated, and report the gap (D-55).
 - Standardize on one generator per repository and pin its version.
 - Define generation through `go:generate`, the generator's config file, or Makefile targets.
 - Generate mocks from existing dependency interfaces; keep them in the repository's mocks packages and commit them.

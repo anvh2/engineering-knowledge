@@ -46,6 +46,22 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-41 | The Go error catalog (error repository) is `pkg/erp`. Legacy services keep their package (D-27). | GO-21, guide ch. 1, 6, profile |
 | D-42 | Versioned migrations live under `db/migrations/`, stated as a rule with an ID. Legacy services keep their directory (D-27). The migration tool stays as in D-21. | DB-24, guide ch. 1, profile |
 
+## Approved by the owner (2026-12-02)
+
+| ID | Decision | Implemented in |
+| --- | --- | --- |
+| D-45 | No record may stay open forever. At the reconciliation deadline an attempt without a final answer is failed, its owner reaches a terminal state, and the exhaustion is recorded as a durable event with an alert. A late confirmation still moves the record to its success state. Replaces "never treat deadline expiration as failure; preserve unresolved outcomes". | guide ch. 7b |
+| D-46 | `logger.Error(nil, "message")` is allowed for a failure or anomaly that has no Go error; do not create `errors.New` only to carry the log message. | guide ch. 6 |
+| D-47 | Flat orchestration: a branch is a named rule and one call, and the called method owns its writes and logging. Domain rules on entity state live in a `policy` package as named pure functions. Services are split by responsibility (rules, reconciliation loop, risk detection), not by caller. | guide ch. 4 |
+| D-48 | State checks go through nil-safe methods on the entity, shaped like `IsProcessing`, not methods on the status type; inline status comparisons stay inside the models package. | guide ch. 5 |
+| D-49 | Every non-terminal state has a way out: caller-supplied deadlines are capped by a configured maximum and overdue records are swept to a terminal state. Extends D-45. | guide ch. 5 |
+| D-50 | Payment anomalies (late success on a closed record, duplicate payment, rejected result) are durable events written in the transaction that applies the result; correlation comes from the event history, not extra flags. | guide ch. 7b |
+| D-51 | Tunable durations and limits live in configuration with a loader default, a `Validate()` check and the key in the shipped config files; constants keep fixed protocol and schema limits. | guide ch. 2 |
+| D-52 | A call that returns only an error is checked as `if err := f(); err != nil`. | guide ch. 6 |
+| D-53 | Self-explanatory code: comment only a non-obvious reason or constraint, never restate a name, keep doc comments short; name functions, types, files and packages by what they do. | guide README |
+| D-54 | Agents present a plan and wait for approval before structural changes (new package or service, moved responsibilities, a choice between listed alternatives); small decided changes go ahead directly. | AUT-07 |
+| D-55 | While the generated mocks a test needs are missing, keep pure-logic unit tests, leave dependency-mocked tests for later and report the gap; never hand-write the mocks instead. Clarifies D-03. | guide ch. 9b |
+
 ## Release decision (2026-11-28)
 The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.
 

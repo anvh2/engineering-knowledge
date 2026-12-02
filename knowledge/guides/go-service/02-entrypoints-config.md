@@ -31,6 +31,7 @@ capabilities: backend, configuration
 - Reject invalid durations, sizes, limits, and missing required values.
 - Reject insecure settings outside local development (SEC-06).
 - Use typed constants and `time.Duration` instead of magic numbers.
+- Keep tunable durations and limits (delays, TTLs, batch sizes) in configuration, with a default in the loader, a `Validate()` check and the key in the shipped config files; keep constants for fixed protocol and schema limits (D-51).
 - Avoid global configuration access and implicit environment lookups outside `config/`.
 
 ## Secrets (SEC-05, SEC-10, SEC-11)
