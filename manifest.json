@@ -878,6 +878,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -895,6 +900,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -912,6 +922,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -929,6 +944,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -946,6 +966,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -963,6 +988,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -980,6 +1010,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -997,6 +1032,11 @@
       "capabilities": [
         "architecture",
         "go-monolith"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
       ]
     },
     {
@@ -1011,6 +1051,12 @@
       "capabilities": [
         "backend",
         "context-efficiency"
+      ],
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer",
+        "lead"
       ]
     }
   ]
