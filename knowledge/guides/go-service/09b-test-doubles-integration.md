@@ -9,8 +9,8 @@ capabilities: quality
 ## Test Doubles (TST-08, D-03)
 
 - Generate mocks with the project's configured generator (profile): GoMock or mockery. Prefer GoMock for new repositories.
-- Do not hand-write mocks or stubs for an interface the generator can mock (GEN-05). retain hand-written fakes only when justified by the configured testing approach or an approved exception (GEN-06).
-- When the generated mocks a test needs do not exist yet, keep the unit tests of pure logic, leave the dependency-mocked tests until the mocks are generated, and report the gap (D-55).
+- Apply TST-08: generate interface mocks; use behavioral simulators only when required semantics cannot be represented by interface mocks.
+- When mocks are missing, run the configured generator first. If blocked, retain pure-logic tests and report affected verification as BLOCKED or PARTIAL; do not claim acceptance (D-55, TST-04, TST-08).
 - Standardize on one generator per repository and pin its version.
 - Define generation through `go:generate`, the generator's config file, or Makefile targets.
 - Generate mocks from existing dependency interfaces; keep them in the repository's mocks packages and commit them.

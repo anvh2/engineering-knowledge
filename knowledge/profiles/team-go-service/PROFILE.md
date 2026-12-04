@@ -5,7 +5,7 @@ group: development
 capabilities: backend, go-service
 ---
 # Project profile: team Go services
-The stack, tools and conventions of the team's Go backend services. The guide (knowledge/guides/go-service/) describes reusable patterns; this profile says which tools and names implement them here (D-25). Where a repository's own README or agent spec is more specific, it wins for that repository. Existing code is active by default; only approved scoped exceptions permit nonconforming conventions (GEN-06).
+The stack, tools and conventions of the team's Go backend services. The guide (knowledge/guides/go-service/) describes reusable patterns; this profile says which tools and names implement them here (D-25). Approved repository-specific conventions apply only when compatible with applicable MUST rules and approved task targets (ENGINEERING.md). Existing code is active by default; only approved scoped exceptions permit nonconforming conventions (GEN-06).
 
 ## Stack
 - One binary per service with CLI commands for each process role (`server`, consumers, jobs).
@@ -24,10 +24,10 @@ New services and new repositories use the recommended tool. Reuse the configured
 | Lint | golangci-lint with a config in the repository; no global security exclusions (SEC-12) | the repository's existing config |
 
 ## Conventions
-- **Layout:** `cmd/`, `config/`, `internal/{handler,service,models,store,external,consumer,job,pkg}`, migrations under `db/migrations/` (DB-24; legacy services may use `database/migration/`), repository checks in `tools/` (ARC-11), integration, smoke and E2E tests in `tests/` (TST-16), integration files with `//go:build integration` and an untagged `doc.go` (retain the existing directory only with an approved scoped exception).
+- **Layout:** `cmd/`, `config/`, `internal/{handler,service,models,store,external,consumer,job,pkg}`, migrations under `db/migrations/` (DB-24; `database/migration/` requires an approved scoped exception), repository checks in `tools/` (ARC-11), integration, smoke and E2E tests in `tests/` (TST-16), integration files with `//go:build integration` and an untagged `doc.go` (retain the existing directory only with an approved scoped exception).
 - **Handlers:** one struct per audience (`app`, `internal`, back office, report), one file per RPC named after it, `api.Unimplemented<Service>Server` embedded by value, shared helpers in `helpers.go`.
 - **Logging:** inject `logr.Logger`; derive once per method: `logger := log.WithTracingContextValues(s.log, ctx).WithName("Type.Method")`, then `logger.Error(err, "Store.Method")` naming the failed call (GO-11, GO-18).
-- **Errors:** client-facing codes in `pkg/erp` (GO-21; legacy services keep `internal/errs` or `internal/erp`), built with `ecode`; one numeric scheme per service (D-12); a uniqueness test over the catalog (TST-14).
+- **Errors:** client-facing codes in `pkg/erp` (GO-21; `internal/errs` or `internal/erp` requires an approved scoped exception), built with `ecode`; one numeric scheme per service (D-12); a uniqueness test over the catalog (TST-14).
 - **Business error contract (D-11):** each service follows its documented contract, either status errors mapped by the gateway or HTTP 200 with `Code`/`Message` in the body for business outcomes. A new service records its contract in its README before the first handler.
 - **Models:** use typed string statuses and `datatypes.JSONType[T]` / `JSONSlice[T]` for structured JSON. Follow DB-15, DB-20 and DB-21.
 - **Caching and memoization:** key formats centralized in `internal/constant/cache.go`; request-scoped memoization through the existing `reader.With(ctx)` and `reader.Do(ctx, key, load)` helpers.

@@ -63,7 +63,7 @@ The standards (`knowledge/standards/`) say what is required. This guide shows ho
 - Use multiline formatting when required for readability or by the formatter.
 - Group related variable declarations in `var ()` blocks (GO-17).
 - Avoid unnecessary blank lines and intermediate variables.
-- Comment only a non-obvious reason or constraint; never restate a name, and keep doc comments to a line or two (D-53).
+- Follow GO-23 for naming and comments; document complex contracts as needed.
 - Use early returns to reduce nesting.
 - Use descriptive names that express business intent, for functions as well as types, files and packages; avoid vague names such as `followUp` (D-53).
 - Avoid redundant wrappers, generic frameworks, and premature abstractions.

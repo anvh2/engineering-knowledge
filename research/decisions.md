@@ -26,8 +26,7 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-31 | Database and messaging: no remote writes inside transactions; configurable pool limits; migrations validated against an empty database in CI with unique versions; prefer outbox, reconciliation and idempotency where appropriate; prefer shared consumer implementations; correct consumer lifecycle, retries and poison-message handling. | DB-06, DB-07, DB-10, DB-11, MSG-04, MSG-05, MSG-08 |
 | D-32 | Security: no configuration dumps containing secrets; no credentials or personal data in source; no internal error details to clients; no global disabling of security lint checks; `govulncheck` and secret scanning in CI. | SEC-10 to SEC-12, DEL-06 |
 | D-33 | Token optimization: bootstrap only entries for the agent's role and project languages (manifest `roles`, `languages`, `status`); load guides, references, skills and lessons on demand; replace duplicated text with rule-ID references; keep guide chapters near 6 KB. | manifest, scripts/export.py |
-
-| D-56 | Legacy applicability and modular monolith guidance | Existing code is active by default; scoped approved exceptions only. Apply target architecture in explicit refactoring; preserve compatibility and scope. Add monolith guidance, test consolidation and context efficiency. | GEN-06, TST-15, TST-16, go-monolith |
+| D-56 | Existing code is active by default; only approved scoped legacy exceptions apply. Select the approved architecture, consolidate tests and use context-efficient discovery. | GEN-06, TST-15, TST-16, go-monolith |
 
 ## Approved by the owner (2026-11-29)
 
@@ -63,6 +62,12 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-53 | Self-explanatory code: comment only a non-obvious reason or constraint, never restate a name, keep doc comments short; name functions, types, files and packages by what they do. | guide README |
 | D-54 | Agents present a plan and wait for approval before structural changes (new package or service, moved responsibilities, a choice between listed alternatives); small decided changes go ahead directly. | AUT-07 |
 | D-55 | While the generated mocks a test needs are missing, keep pure-logic unit tests, leave dependency-mocked tests for later and report the gap; never hand-write the mocks instead. Clarifies D-03. | guide ch. 9b |
+
+## Approved PR7 consistency amendments
+
+| ID | Decision | Implemented in |
+| --- | --- | --- |
+| D-57 | Clarify precedence, approval scope, architecture selection, shared Go practices, test isolation, mock generation blockers and bounded reconciliation. D-56 supersedes implicit legacy exceptions in D-03, D-21, D-27, D-38, D-41 and D-42; D-57 scopes D-45, D-47, D-49, D-54 and D-55 as documented in current standards. Historical wording is retained for provenance, not as an independent exemption. | ENGINEERING.md, AUT-07, ARC-12, TST-08, TST-17, GO-22–GO-25, guides |
 
 ## Release decision (2026-11-28)
 The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.

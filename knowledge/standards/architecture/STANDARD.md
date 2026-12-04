@@ -20,3 +20,5 @@ Status: approved; calibrated 2026-11-28; owner approval D-01.
 - ARC-11 MUST keep code and tests that check or validate the repository itself, such as dependency-rule, layout or generated-file checks, under `tools/` (retain the existing location only with an approved scoped exception, GEN-06). [Local approved policy D-40]
 
 Verification: justify the boundary against the simplest viable alternative; run every command a changed document names; no network services solely to organize code.
+
+- ARC-12 SHOULD keep orchestration readable and flat; simple conditions may remain inline. Extract named rules or cohesive policy packages only for meaningful complexity, responsibility or reuse. Entity state checks belong to entity methods and transitions to domain models. [Local approved policy D-47, D-48, D-57]

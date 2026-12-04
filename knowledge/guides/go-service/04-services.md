@@ -49,8 +49,8 @@ if policy.Overdue(enrollment, now) {
 return tx.SaveEnrollment(ctx, enrollment)
 ```
 
-- Keep orchestration flat: a branch is a named rule and one call; the called method owns its condition's writes and logging.
-- Put domain rules on entity state in a `policy` package as named pure functions; services call them instead of inline multi-clause conditions or private predicates.
+- Keep orchestration flat when readable; extract only cohesive responsibilities (ARC-12).
+- Apply ARC-12: keep simple conditions inline; use entity methods for state checks and extract complex domain rules only when justified. A policy package is optional.
 - Split services by responsibility, not by caller: rules in `policy`, a reconciliation loop in its own service, risk detection and its evidence in another.
 
 ## Inputs and Results

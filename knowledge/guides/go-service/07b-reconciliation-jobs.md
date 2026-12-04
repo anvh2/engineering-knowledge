@@ -13,8 +13,8 @@ capabilities: reconciliation, data-integrity
 - Execute provider queries outside database transactions (DB-10); reject updates from workers that no longer own the claim.
 - Apply provider results through the same domain logic used by callbacks.
 - Schedule subsequent checks with bounded intervals; stop at a confirmed terminal outcome or the configured deadline.
-- At the deadline, close an attempt that still has no final answer so that no record stays open: fail the attempt, let its owner reach a terminal state, and record the exhaustion as a durable event with an alert. Expiry is not proof of external failure, so a late confirmation must still move the record to its success state (D-45).
-- Record payment anomalies (a success on a closed record, money taken twice, a rejected result) as durable events in the transaction that applies the result; correlate them through the record's event history rather than extra flags (D-50).
+- For bounded reconciliation attempts, close overdue attempts according to the declared lifecycle and record exhaustion durably with an actionable alert. Expiry is not proof of external failure. Verify late confirmations and apply only legal atomic transitions; otherwise reconcile or compensate through the documented domain flow (D-45, ARC-07, DB-03).
+- For payment workflows only, record payment anomalies (a success on a closed record, money taken twice, a rejected result) as durable events in the transaction that applies the result; correlate them through the record's event history rather than extra flags (D-50).
 - Recover expired claims through scheduled jobs; make reconciliation safe to retry.
 - Ship reconciliation jobs with the features that depend on them; document only commands the application implements (ARC-06).
 
