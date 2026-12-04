@@ -58,6 +58,7 @@ if err != nil {
 | Handler | Passes service errors through; logs only errors from a store call it made directly. |
 | Interceptor | Maps catalog errors to transport codes and non-catalog errors to the generic internal error; it does not log errors already logged below. |
 
+- When a call returns only an error, scope it in the condition: `if err := s.store.Save(ctx, enrollment); err != nil { ... }` (D-52).
 - Log an error that is handled and not returned (degraded path) where you handle it.
 - Never log the same error at two layers.
 
@@ -109,7 +110,7 @@ if err := s.cache.Set(ctx, key, lessons, s.cfg.CatalogTTL); err != nil {
 - Derive the method logger once at the top of the method; never chain a logger inline at the call site.
 - Name loggers `<Type>.<Method>`; use stable snake_case keys; attach shared identifiers once through `WithValues`.
 - Use lowercase, concise messages that describe what actually happened; name the failed call.
-- Pass the actual error as the first argument of `Error`; never pass nil.
+- Pass the actual error as the first argument of `Error`. For a failure or anomaly without a Go error, pass nil with a descriptive message; never build an error with `errors.New` only to carry the message (D-46).
 - Use `Info` for significant events, `V(n).Info` for verbose detail, `Error` for failures; not for expected business outcomes.
 - Use metrics and tracing instead of routine start/end logs.
 - Log identifiers, never complete requests, responses, configuration, credentials, tokens, payment details or sensitive personal data (OBS-04, SEC-10); do not rely on JSON tags to protect values from logging.

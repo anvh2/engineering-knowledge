@@ -62,8 +62,9 @@ The standards (`knowledge/standards/`) say what is required. This guide shows ho
 - Keep function signatures, method calls, and logger initialization on single lines when readable.
 - Use multiline formatting when required for readability or by the formatter.
 - Group related variable declarations in `var ()` blocks (GO-17).
-- Avoid unnecessary blank lines, comments, and intermediate variables.
+- Avoid unnecessary blank lines and intermediate variables.
+- Comment only a non-obvious reason or constraint; never restate a name, and keep doc comments to a line or two (D-53).
 - Use early returns to reduce nesting.
-- Use descriptive names that express business intent.
+- Use descriptive names that express business intent, for functions as well as types, files and packages; avoid vague names such as `followUp` (D-53).
 - Avoid redundant wrappers, generic frameworks, and premature abstractions.
 - Never manually modify generated code.
