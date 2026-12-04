@@ -27,4 +27,4 @@ Status: approved; owner approval D-01. Examples, exceptions and checks: knowledg
 - GO-18 SHOULD handle errors with flat `if` checks, special errors first (`if errors.Is(err, X)`), then `if err != nil`; never `switch` to pick handling, log messages or levels. [Local approved policy D-29]
 - GO-19 MUST format struct literals with one field per line, except simple literals of up to four fields with short names and values that remain readable inline; align with gofmt. [Local approved policy D-37]
 - GO-20 SHOULD initialize complex struct literals in meaningfully named local variables before passing them to functions; simple inline literals allowed by GO-19 may be passed directly. [Local approved policy D-37]
-- GO-21 MUST define the client-facing error catalog in `pkg/erp` (erp: error repository); legacy services keep their existing catalog package (GEN-06). [Local approved policy D-41]
+- GO-21 MUST define the client-facing error catalog in `pkg/erp` (erp: error repository); retain the existing catalog package only with an approved scoped exception (GEN-06). [Local approved policy D-41]

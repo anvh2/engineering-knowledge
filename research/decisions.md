@@ -27,6 +27,8 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-32 | Security: no configuration dumps containing secrets; no credentials or personal data in source; no internal error details to clients; no global disabling of security lint checks; `govulncheck` and secret scanning in CI. | SEC-10 to SEC-12, DEL-06 |
 | D-33 | Token optimization: bootstrap only entries for the agent's role and project languages (manifest `roles`, `languages`, `status`); load guides, references, skills and lessons on demand; replace duplicated text with rule-ID references; keep guide chapters near 6 KB. | manifest, scripts/export.py |
 
+| D-45 | Legacy applicability and modular monolith guidance | Existing code is active by default; scoped approved exceptions only. Apply target architecture in explicit refactoring; preserve compatibility and scope. Add monolith guidance, test consolidation and context efficiency. | GEN-06, TST-15, TST-16, go-monolith |
+
 ## Approved by the owner (2026-11-29)
 
 | ID | Decision | Implemented in |

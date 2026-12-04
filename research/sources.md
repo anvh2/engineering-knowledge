@@ -31,3 +31,6 @@ Baseline consultation: 2026-11-28. Calibration re-verification: 2026-11-28 (ever
 - Candidates not reviewed: Effective Go, crypto/tls `Config.InsecureSkipVerify` documentation, OWASP SQL Injection Prevention and Unvalidated Redirects cheat sheets, PostgreSQL and SQLite documentation, Kafka consumer documentation, additional SRE chapters.
 
 Record exact versions and license before redistributing upstream text. "Local proposed policy" marks synthesized owner-review candidates, not external mandates.
+
+## Modular monolith extension
+Owner-selected synthesis (D-45) uses existing G1, G3, L1 and L2 principles. Additional research candidates not independently re-fetched in this change: https://go.dev/doc/modules/layout (module organization), https://threedots.tech/post/introducing-clean-architecture/ (dependency boundaries).

@@ -14,7 +14,7 @@ The standards (`knowledge/standards/`) say what is required. This guide shows ho
 ## Usage
 
 - Load only the chapters relevant to the current task, plus the project profile.
-- New code follows this guide and the profile; changes to legacy code follow that code's conventions with minimal scope (GEN-06).
+- Apply this guide and profile within scope; retain only approved legacy exceptions (GEN-06).
 - Prefer the project's generators and existing implementations over new abstractions (GEN-05).
 - Follow repository-specific requirements when they are more restrictive; resolve conflicts before implementation.
 - Treat code examples as reference patterns, not standalone implementations.

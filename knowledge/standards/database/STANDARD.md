@@ -35,7 +35,7 @@ Naming and identifier conventions apply to new schema and contracts; preserve ex
 - DB-21 MUST name JSON columns by business meaning without a `_json` suffix. [Local approved policy D-36]
 - DB-22 SHOULD prefer golang-migrate for new Go services without established migration tooling; reuse existing tooling (GEN-06). [Local approved policy D-21]
 - DB-23 MUST comment every new or changed table, column and explicit index in versioned schema changes: table purpose and example record; column meaning and example value (units/null semantics where relevant); index purpose and example predicate. JSON column comments include valid sample JSON and key meanings. Use native comments where supported, otherwise versioned migration comments or schema documentation. Use synthetic data only (SEC-04, SEC-11). [Local approved policy D-35]
-- DB-24 MUST keep a service's versioned migrations under `db/migrations/` (legacy services keep their existing directory, GEN-06). [Local approved policy D-42]
+- DB-24 MUST keep a service's versioned migrations under `db/migrations/` (retain the existing directory only with an approved scoped exception, GEN-06). [Local approved policy D-42]
 
 Examples and engine-specific adaptations: [Schema Design and Naming](../../guides/database/schema-design.md).
 

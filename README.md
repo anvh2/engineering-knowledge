@@ -116,6 +116,10 @@ capabilities: backend, coding-standards
 3. Run `python3 scripts/export.py` to regenerate `manifest.json` and `dist/knowledge-pack.json`.
 4. Run `python3 scripts/export.py --check` and the unit tests, and commit the Markdown, `manifest.json` and `dist/` together.
 
+## Architecture selection
+
+Record language and architecture in the approved project profile (for example `language: go`, `architecture: modular-monolith`). Select `go-monolith` for modular monoliths and `go-service` for service-oriented projects. Shared standards apply to both. These are profile conventions, not new manifest fields. Discover relevant chapters on demand. Record scoped legacy exceptions with affected rules and justification (GEN-06).
+
 ## Agentic Engineering Integration
 
 This repository serves as a reusable knowledge template source for Agentic Engineering.
