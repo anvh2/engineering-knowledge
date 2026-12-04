@@ -63,7 +63,7 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-54 | Agents present a plan and wait for approval before structural changes (new package or service, moved responsibilities, a choice between listed alternatives); small decided changes go ahead directly. | AUT-07 |
 | D-55 | While the generated mocks a test needs are missing, keep pure-logic unit tests, leave dependency-mocked tests for later and report the gap; never hand-write the mocks instead. Clarifies D-03. | guide ch. 9b |
 
-## Approved PR7 consistency amendments
+## Approved by the owner (2026-12-05)
 
 | ID | Decision | Implemented in |
 | --- | --- | --- |
