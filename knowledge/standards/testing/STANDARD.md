@@ -18,9 +18,9 @@ Status: approved; calibrated 2026-11-28; owner approval D-01.
 - TST-09 SHOULD have test helpers fail fast with a message that names the failed setup step. [G4]
 - TST-10 SHOULD write tests with the standard `testing` package; Testify MAY be used. Do not mix assertion styles within one test file. [Local approved policy D-22]
 - TST-11 MUST proactively run build, lint, unit tests and, when persistence or infrastructure changes, integration tests before reporting; SHOULD run E2E tests locally or in authorized QA environments (AUT-03). [Local approved policy D-30]
-- TST-12 For Go, MUST include race detection (`-race`) in the default unit test command. [Local approved policy D-30]
+- TST-12 MUST, for Go, include race detection (`-race`) in the default unit test command. [Local approved policy D-30]
 - TST-13 MUST track every test directory and fixture in version control; never list test directories in `.gitignore`. [Local approved policy D-30]
-- TST-14 When an error catalog exists, MUST verify that error-code numbers and string keys are unique, with a test over the error catalog. [Local approved policy D-30]
+- TST-14 MUST, when an error catalog exists, verify that error-code numbers and string keys are unique, with a test over the error catalog. [Local approved policy D-30]
 - TST-15 MUST place unit tests beside the code, in one `{file}_test.go` per `{file}.go`: do not gather several files' tests in one test file or spread one file's tests over several. Extend existing corresponding tests for regressions and edge cases; do not create empty tests for declaration-only files. Split genuinely complex code by responsibility (approved scoped exceptions only, GEN-06). [Local approved policy D-38]
 - TST-16 MUST put integration, smoke, E2E and cross-component acceptance tests and their shared fixtures under `tests/` (retain the existing directory only with an approved scoped exception, GEN-06). [Local approved policy D-39]
 
