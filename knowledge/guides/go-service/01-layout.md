@@ -25,8 +25,8 @@ internal/
   consumer/<transport>/ Message decoding, dispatch, retry, ack.
   job/                  Batch jobs and operational backfills.
   pkg/                  Internal utilities without domain logic.
-    erp/                Error catalog, the error repository (GO-21).
 pkg/                    Packages reusable outside this service.
+  erp/                  Error catalog, the error repository (GO-21).
 tests/                  Integration, smoke and E2E tests and shared fixtures (TST-16).
 tools/                  Code and tests that check the repository itself (ARC-11).
 ```
