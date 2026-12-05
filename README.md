@@ -1,9 +1,21 @@
+**EN** | [VI](README.vi.md)
 
 # Engineering Knowledge
 
 A portable, reusable, and agent-neutral engineering knowledge base for human engineers and AI agents.
 
 Engineering Knowledge provides standardized knowledge, engineering standards, skills, and reusable knowledge templates for Agentic Engineering and other engineering workflows.
+
+## Start here
+
+| Audience | Start with |
+| --- | --- |
+| Engineers and teams | [Engineering Handbook](handbook/README.md) |
+| Claude Code users | [Claude Code guide](handbook/claude-code/README.md) |
+| Codex users | [Codex guide](handbook/codex/README.md) |
+| Agent integrations | [Knowledge manifest](manifest.json) and [portable pack](dist/knowledge-pack.json) |
+
+The handbook is human-facing documentation. It is excluded from the manifest, distribution and automatic agent context loading. Only approved applicable knowledge should be assigned to agents.
 
 ## Goals
 
