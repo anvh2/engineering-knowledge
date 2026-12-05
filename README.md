@@ -13,6 +13,7 @@ Engineering Knowledge provides standardized knowledge, engineering standards, sk
 | Engineers and teams | [Engineering Handbook](handbook/README.md) |
 | Claude Code users | [Claude Code guide](handbook/claude-code/README.md) |
 | Codex users | [Codex guide](handbook/codex/README.md) |
+| Knowledge setup | [Step-by-step integration](handbook/integration/README.md) |
 | Agent integrations | [Knowledge manifest](manifest.json) and [portable pack](dist/knowledge-pack.json) |
 
 The handbook is human-facing documentation. It is excluded from the manifest, distribution and automatic agent context loading. Only approved applicable knowledge should be assigned to agents.

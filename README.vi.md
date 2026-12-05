@@ -11,6 +11,7 @@ Kho tri thức kỹ thuật có thể tái sử dụng, độc lập với AI pr
 | Kỹ sư và đội ngũ | [Sổ tay kỹ thuật](handbook/README.vi.md) |
 | Người dùng Claude Code | [Claude Code](handbook/claude-code/README.vi.md) |
 | Người dùng Codex | [Codex](handbook/codex/README.vi.md) |
+| Cấu hình knowledge | [Hướng dẫn từng bước](handbook/integration/README.vi.md) |
 | Tích hợp agents | [Manifest](manifest.json) và [Knowledge pack](dist/knowledge-pack.json) |
 
 ## Mục tiêu và nguyên tắc
