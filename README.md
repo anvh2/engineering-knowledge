@@ -46,6 +46,7 @@ The handbook is human-facing documentation. It is excluded from the manifest, di
 
 | Path | Responsibility |
 | --- | --- |
+| `handbook/` | Human-facing guidance, excluded from knowledge export. |
 | `knowledge/ENGINEERING.md` | Core engineering principles. |
 | `knowledge/roles/` | Role definitions and responsibilities. |
 | `knowledge/standards/` | Mandatory engineering rules and constraints. |
@@ -150,7 +151,7 @@ Engineering Knowledge owns knowledge content, structure, validation, and distrib
 
 Agentic Engineering owns knowledge import, management, assignment, context loading, and execution.
 
-Agentic Engineering import is not implemented yet.
+Actual capabilities depend on the installed Agentic Engineering version. See the [integration guide](handbook/integration/README.md) and verify against the installed build.
 
 ## Continuous Learning
 
