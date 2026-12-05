@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "engineering-knowledge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "approved",
   "language": "en",
   "groups": [
@@ -861,6 +861,202 @@
       "capabilities": [
         "api",
         "external-integration"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.README.md",
+      "title": "Go modular monolith guide",
+      "description": "Architecture guidance for cohesive modules in a single Go deployment.",
+      "path": "knowledge/guides/go-monolith/README.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.01-layout.md",
+      "title": "Modular monolith layout",
+      "description": "Capability-oriented packages and composition root for a single deployable Go application.",
+      "path": "knowledge/guides/go-monolith/01-layout.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.02-module-boundaries.md",
+      "title": "Modular monolith boundaries",
+      "description": "Ownership of business capabilities and canonical entities and technical components.",
+      "path": "knowledge/guides/go-monolith/02-module-boundaries.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.03-dependencies.md",
+      "title": "Modular monolith dependencies",
+      "description": "Acyclic imports and explicit constructor wiring with mechanical boundary checks.",
+      "path": "knowledge/guides/go-monolith/03-dependencies.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.04-persistence.md",
+      "title": "Modular monolith persistence",
+      "description": "Shared database usage and explicit transaction and aggregate ownership.",
+      "path": "knowledge/guides/go-monolith/04-persistence.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.05-module-communication.md",
+      "title": "Modular monolith communication",
+      "description": "Direct calls and shared models with justified asynchronous communication.",
+      "path": "knowledge/guides/go-monolith/05-module-communication.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.06-testing.md",
+      "title": "Modular monolith testing",
+      "description": "Unit test pairing and cross-module acceptance tests with release isolation.",
+      "path": "knowledge/guides/go-monolith/06-testing.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "guides.go-monolith.07-evolution.md",
+      "title": "Modular monolith evolution",
+      "description": "Scoped refactoring and compatibility preservation with evidence-based module extraction.",
+      "path": "knowledge/guides/go-monolith/07-evolution.md",
+      "kind": "guides",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer"
+      ],
+      "languages": [
+        "go"
+      ],
+      "group": "architecture",
+      "capabilities": [
+        "architecture",
+        "go-monolith"
+      ]
+    },
+    {
+      "id": "skills.context-efficiency.SKILL.md",
+      "title": "Context efficient engineering",
+      "description": "Progressive discovery and scoped tool output with delta handoffs and reproducible verification.",
+      "path": "knowledge/skills/context-efficiency/SKILL.md",
+      "kind": "skills",
+      "load": "on-demand",
+      "status": "approved",
+      "roles": [
+        "architect",
+        "developer",
+        "reviewer",
+        "lead"
+      ],
+      "group": "development",
+      "capabilities": [
+        "backend",
+        "context-efficiency"
       ]
     }
   ]

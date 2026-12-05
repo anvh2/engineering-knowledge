@@ -58,7 +58,7 @@ func (h *Handler) GetLessonProgress(ctx context.Context, req *api.GetLessonProgr
 - Prefer early returns; avoid unnecessary nesting.
 - Keep handlers thin; target approximately 60 lines.
 - Never start goroutines in handlers (GO-06).
-- Extract affected business logic when modifying legacy fat handlers only when the change requires it (GEN-06).
+- Extract affected business logic within scope; explicit restructuring must meet target boundaries (GEN-06).
 - Propagate the incoming context.
 
 ## Error Contract (ARC-09, D-11)

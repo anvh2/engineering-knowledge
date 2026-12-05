@@ -8,7 +8,7 @@ capabilities: architecture
 
 ## Repository Layout
 
-Create packages only when needed. New services use this layout; legacy services keep their existing layout (GEN-06).
+Create packages only when needed. Use this layout for service-oriented projects; explicit restructuring must meet the target layout. Retain nonconforming conventions only under approved scoped exceptions (GEN-06).
 
 ```text
 cmd/                    Single binary, multiple CLI commands.
@@ -65,7 +65,7 @@ go list -f '{{.ImportPath}} {{join .Imports " "}}' ./internal/service/...
 ## Database
 
 - New services and repositories without a query or migration tool use the recommended tools: [go-queryset](https://github.com/jirfag/go-queryset) for type-safe queries and [golang-migrate](https://github.com/golang-migrate/migrate) for migrations (D-21).
-- Legacy services, and changes to legacy code, keep the tool already in use (for example a shared generic repository); never add a second one (GEN-06).
+- Reuse the configured tool; do not introduce a second tool unless migration is in scope (GEN-05, GEN-06).
 - Use custom SQL only when necessary, with explicit columns and parameterized values (DB-01).
 - Never expose raw database access outside stores.
 - Review SQL repair scripts like migrations; give every migration a unique version (DB-11).

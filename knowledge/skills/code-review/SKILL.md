@@ -5,7 +5,7 @@ description: Review a diff for correctness, security, tests and maintainability,
 group: quality
 capabilities: quality
 ---
-Inspect the diff and the code around it; verify behavior, tests, risks and documentation; report findings with file references, impact and severity (REV-03). Judge legacy code against its own conventions and new code against this knowledge and the project profile (GEN-06).
+Inspect the diff and the code around it; verify behavior, tests, risks and documentation; report findings with file references, impact and severity (REV-03). Apply current standards within scope; require evidence of approved legacy exceptions (GEN-06).
 
 Backend risk pass (REV-04), ask for each changed path:
 1. Transactions: are all rows of one invariant written in one transaction? Is the transition validated after the row lock, in a fixed lock order? (DB-02, DB-03)

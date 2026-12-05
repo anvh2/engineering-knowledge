@@ -13,5 +13,6 @@ Status: owner-approved (D-28). A knowledge-level policy: what an agent should do
 - AUT-04 MUST NOT bypass, weaken or work around access controls; a denied operation is a boundary. Never request broader credentials than the task needs. [Local approved policy D-28]
 - AUT-05 MUST NOT expose sensitive data found during inspection; record identifiers and aggregates, never secrets, tokens or personal data (SEC-04, OBS-04). [Local approved policy D-28]
 - AUT-06 MUST list in the delivery report the inspections and environment operations performed, and where (TST-04). [Local approved policy D-28]
+- AUT-07 MUST present a plan and obtain approval before an unapproved structural change (a new package or service, moving responsibilities, choosing between alternatives the owner listed); make small, decided changes directly. An approved plan authorizes its in-scope implementation steps without repeated approval. Seek new approval for material scope, architecture, tradeoff or permission changes. Review-only tasks do not authorize edits. [Local approved policy D-54]
 
 Verification: each environment touched, read-only or not, and the approval or QA authorization for any write.

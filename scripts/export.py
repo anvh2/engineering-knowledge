@@ -58,7 +58,7 @@ SECRET_PATTERNS = [
     ("private git host", re.compile(r"(?i)\bgit\.(?!hub\b)[a-z0-9-]+\.(org|com|net|io|vn)\b")),
 ]
 SCAN_ROOTS = ["knowledge", "research", "dist", "schemas", "scripts", "README.md", "AGENTS.md",
-              "CLAUDE.md", "manifest.json"]
+              "CLAUDE.md", "manifest.json", "handbook", "README.vi.md"]
 SCAN_SKIP = {"research/private"}
 
 

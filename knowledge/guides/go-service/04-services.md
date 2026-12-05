@@ -40,6 +40,19 @@ func NewService(cfg Config, logger logr.Logger, store store.Store, cache cache.C
 
 - Services are shared across requests: fields hold dependencies and immutable configuration; per-request state lives in locals or per-call structs; never store request contexts.
 
+## Orchestration (D-47)
+
+```go
+if policy.Overdue(enrollment, now) {
+    return s.expire(ctx, tx, enrollment)
+}
+return tx.SaveEnrollment(ctx, enrollment)
+```
+
+- Keep orchestration flat when readable; extract only cohesive responsibilities (ARC-12).
+- Apply ARC-12: keep simple conditions inline; use entity methods for state checks and extract complex domain rules only when justified. A policy package is optional.
+- Split services by responsibility, not by caller: rules in `policy`, a reconciliation loop in its own service, risk detection and its evidence in another.
+
 ## Inputs and Results
 
 Use input structs for methods with more than three parameters, excluding context. Use result structs for multiple business outputs.

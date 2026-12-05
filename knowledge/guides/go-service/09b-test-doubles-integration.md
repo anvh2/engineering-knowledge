@@ -9,7 +9,8 @@ capabilities: quality
 ## Test Doubles (TST-08, D-03)
 
 - Generate mocks with the project's configured generator (profile): GoMock or mockery. Prefer GoMock for new repositories.
-- Do not hand-write mocks or stubs for an interface the generator can mock (GEN-05). Packages that already use hand-written fakes keep them when changed (GEN-06).
+- Apply TST-08: generate interface mocks; use behavioral simulators only when required semantics cannot be represented by interface mocks.
+- When mocks are missing, run the configured generator first. If blocked, retain pure-logic tests and report affected verification as BLOCKED or PARTIAL; do not claim acceptance (D-55, TST-04, TST-08).
 - Standardize on one generator per repository and pin its version.
 - Define generation through `go:generate`, the generator's config file, or Makefile targets.
 - Generate mocks from existing dependency interfaces; keep them in the repository's mocks packages and commit them.
@@ -80,7 +81,7 @@ func TestServiceGetEnrollment(t *testing.T) {
 
 ## Integration Tests (TST-06, TST-13)
 
-- Put integration, smoke and E2E tests in `tests/` (TST-16; legacy services keep their existing directory).
+- Put integration, smoke and E2E tests in `tests/` (TST-16; retain the existing directory only with an approved scoped exception).
 - Put `//go:build integration` on every integration test file and add an untagged `doc.go`.
 - Track every test directory in Git; never list one in `.gitignore`.
 - Use dedicated test databases and isolated resources; never connect to production infrastructure.
@@ -96,3 +97,5 @@ func TestServiceGetEnrollment(t *testing.T) {
 - Keep capture scripts read-only by default; require `--update` to replace golden files and `--with-write` to run mutating operations.
 - Store captured output in an ignored `latest/` directory; commit only reviewed golden files and never update them in CI.
 - Never include credentials, tokens, or personal data in fixtures (SEC-11); review golden changes as contract changes.
+
+Keep shared mocks and fixtures in test-only packages; ensure release builds do not import them or embed their assets. Use build constraints for development-only seams.

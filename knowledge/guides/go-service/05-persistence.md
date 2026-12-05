@@ -125,6 +125,8 @@ func (e *Enrollment) Transit(next EnrollmentStatus) error {
 - Use `CanTransit` to check and `Transit` to validate and apply; `NextStatus` resolves the next state from business events when needed.
 - Return predefined sentinel errors for invalid transitions.
 - Never bypass transition validation when changing persisted states.
+- Check states through nil-safe entity methods (`func (e *Enrollment) IsActive() bool`, returning false for nil); compare statuses inline only inside the models package (D-48).
+- For bounded processing attempts, jobs and leases, cap caller-supplied deadlines and reconcile overdue work (D-49, D-45). Do not expire long-lived active entities by default.
 - Protect transitions using row-level locks or conditional updates (chapter 5b).
 - Persist state changes and related events atomically (DB-02).
 - Test allowed and rejected transitions (TST-07).

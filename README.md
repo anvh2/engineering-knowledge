@@ -1,9 +1,22 @@
+**EN** | [VI](README.vi.md)
 
 # Engineering Knowledge
 
 A portable, reusable, and agent-neutral engineering knowledge base for human engineers and AI agents.
 
 Engineering Knowledge provides standardized knowledge, engineering standards, skills, and reusable knowledge templates for Agentic Engineering and other engineering workflows.
+
+## Start here
+
+| Audience | Start with |
+| --- | --- |
+| Engineers and teams | [Engineering Handbook](handbook/README.md) |
+| Claude Code users | [Claude Code guide](handbook/claude-code/README.md) |
+| Codex users | [Codex guide](handbook/codex/README.md) |
+| Knowledge setup | [Step-by-step integration](handbook/integration/README.md) |
+| Agent integrations | [Knowledge manifest](manifest.json) and [portable pack](dist/knowledge-pack.json) |
+
+The handbook is human-facing documentation. It is excluded from the manifest, distribution and automatic agent context loading. Only approved applicable knowledge should be assigned to agents.
 
 ## Goals
 
@@ -33,6 +46,7 @@ Engineering Knowledge provides standardized knowledge, engineering standards, sk
 
 | Path | Responsibility |
 | --- | --- |
+| `handbook/` | Human-facing guidance, excluded from knowledge export. |
 | `knowledge/ENGINEERING.md` | Core engineering principles. |
 | `knowledge/roles/` | Role definitions and responsibilities. |
 | `knowledge/standards/` | Mandatory engineering rules and constraints. |
@@ -116,6 +130,10 @@ capabilities: backend, coding-standards
 3. Run `python3 scripts/export.py` to regenerate `manifest.json` and `dist/knowledge-pack.json`.
 4. Run `python3 scripts/export.py --check` and the unit tests, and commit the Markdown, `manifest.json` and `dist/` together.
 
+## Architecture selection
+
+Record language and architecture in the approved project profile (for example `language: go`, `architecture: modular-monolith`). Select `go-monolith` for modular monoliths and `go-service` for service-oriented projects. Shared standards apply to both. These are profile conventions, not new manifest fields. Discover relevant chapters on demand. Record scoped legacy exceptions with affected rules and justification (GEN-06).
+
 ## Agentic Engineering Integration
 
 This repository serves as a reusable knowledge template source for Agentic Engineering.
@@ -133,7 +151,7 @@ Engineering Knowledge owns knowledge content, structure, validation, and distrib
 
 Agentic Engineering owns knowledge import, management, assignment, context loading, and execution.
 
-Agentic Engineering import is not implemented yet.
+Actual capabilities depend on the installed Agentic Engineering version. See the [integration guide](handbook/integration/README.md) and verify against the installed build.
 
 ## Continuous Learning
 

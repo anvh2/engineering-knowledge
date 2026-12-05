@@ -26,6 +26,7 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-31 | Database and messaging: no remote writes inside transactions; configurable pool limits; migrations validated against an empty database in CI with unique versions; prefer outbox, reconciliation and idempotency where appropriate; prefer shared consumer implementations; correct consumer lifecycle, retries and poison-message handling. | DB-06, DB-07, DB-10, DB-11, MSG-04, MSG-05, MSG-08 |
 | D-32 | Security: no configuration dumps containing secrets; no credentials or personal data in source; no internal error details to clients; no global disabling of security lint checks; `govulncheck` and secret scanning in CI. | SEC-10 to SEC-12, DEL-06 |
 | D-33 | Token optimization: bootstrap only entries for the agent's role and project languages (manifest `roles`, `languages`, `status`); load guides, references, skills and lessons on demand; replace duplicated text with rule-ID references; keep guide chapters near 6 KB. | manifest, scripts/export.py |
+| D-56 | Existing code is active by default; only approved scoped legacy exceptions apply. Select the approved architecture, consolidate tests and use context-efficient discovery. | GEN-06, TST-15, TST-16, go-monolith |
 
 ## Approved by the owner (2026-11-29)
 
@@ -45,6 +46,28 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-40 | Code and tests that check or validate the repository live under `tools/`. | ARC-11, guide ch. 1, profile |
 | D-41 | The Go error catalog (error repository) is `pkg/erp`. Legacy services keep their package (D-27). | GO-21, guide ch. 1, 6, profile |
 | D-42 | Versioned migrations live under `db/migrations/`, stated as a rule with an ID. Legacy services keep their directory (D-27). The migration tool stays as in D-21. | DB-24, guide ch. 1, profile |
+
+## Approved by the owner (2026-12-02)
+
+| ID | Decision | Implemented in |
+| --- | --- | --- |
+| D-45 | No record may stay open forever. At the reconciliation deadline an attempt without a final answer is failed, its owner reaches a terminal state, and the exhaustion is recorded as a durable event with an alert. A late confirmation still moves the record to its success state. Replaces "never treat deadline expiration as failure; preserve unresolved outcomes". | guide ch. 7b |
+| D-46 | `logger.Error(nil, "message")` is allowed for a failure or anomaly that has no Go error; do not create `errors.New` only to carry the log message. | guide ch. 6 |
+| D-47 | Flat orchestration: a branch is a named rule and one call, and the called method owns its writes and logging. Domain rules on entity state live in a `policy` package as named pure functions. Services are split by responsibility (rules, reconciliation loop, risk detection), not by caller. | guide ch. 4 |
+| D-48 | State checks go through nil-safe methods on the entity, shaped like `IsProcessing`, not methods on the status type; inline status comparisons stay inside the models package. | guide ch. 5 |
+| D-49 | Every non-terminal state has a way out: caller-supplied deadlines are capped by a configured maximum and overdue records are swept to a terminal state. Extends D-45. | guide ch. 5 |
+| D-50 | Payment anomalies (late success on a closed record, duplicate payment, rejected result) are durable events written in the transaction that applies the result; correlation comes from the event history, not extra flags. | guide ch. 7b |
+| D-51 | Tunable durations and limits live in configuration with a loader default, a `Validate()` check and the key in the shipped config files; constants keep fixed protocol and schema limits. | guide ch. 2 |
+| D-52 | A call that returns only an error is checked as `if err := f(); err != nil`. | guide ch. 6 |
+| D-53 | Self-explanatory code: comment only a non-obvious reason or constraint, never restate a name, keep doc comments short; name functions, types, files and packages by what they do. | guide README |
+| D-54 | Agents present a plan and wait for approval before structural changes (new package or service, moved responsibilities, a choice between listed alternatives); small decided changes go ahead directly. | AUT-07 |
+| D-55 | While the generated mocks a test needs are missing, keep pure-logic unit tests, leave dependency-mocked tests for later and report the gap; never hand-write the mocks instead. Clarifies D-03. | guide ch. 9b |
+
+## Approved by the owner (2026-12-05)
+
+| ID | Decision | Implemented in |
+| --- | --- | --- |
+| D-57 | Clarify precedence, approval scope, architecture selection, shared Go practices, test isolation, mock generation blockers and bounded reconciliation. D-56 supersedes implicit legacy exceptions in D-03, D-21, D-27, D-38, D-41 and D-42; D-57 scopes D-45, D-47, D-49, D-54 and D-55 as documented in current standards. Historical wording is retained for provenance, not as an independent exemption. | ENGINEERING.md, AUT-07, ARC-12, TST-08, TST-17, GO-22–GO-25, guides |
 
 ## Release decision (2026-11-28)
 The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.

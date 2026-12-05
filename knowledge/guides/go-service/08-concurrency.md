@@ -70,7 +70,7 @@ if err := group.Wait(); err != nil {
 | `sync.Mutex` | Protect shared in-process state. |
 
 - Enforce business consistency through database constraints, row locks, or conditional updates; Redis locks only reduce contention.
-- Follow consistent database lock ordering; define lock scopes and TTLs explicitly with named constants or configuration; centralize key formats.
+- Follow consistent database lock ordering; define lock scopes and TTLs explicitly with validated configuration for tunable values and named constants for fixed limits (GO-25); centralize key formats.
 - Treat lock contention as retryable, never as an invalid client request.
 - Bound work under a lease with a timeout shorter than its TTL; revalidate database state before protected mutations.
 - Use ownership tokens; never release a lock owned by another process.
