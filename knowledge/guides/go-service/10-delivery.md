@@ -42,7 +42,7 @@ Use the repository's template. Every pull request covers:
 - Fix lint findings at their source; never weaken lint configuration, disable tests, or exclude security checks globally (SEC-12).
 - Use targeted `//nolint:<linter>` directives only with an explanation.
 
-When equivalent repository commands are unavailable:
+For the full verification gate, when equivalent repository commands are unavailable, use the commands below. Developers narrow package scope according to TST-11; do not bypass required CI gates.
 
 ```sh
 go build ./...

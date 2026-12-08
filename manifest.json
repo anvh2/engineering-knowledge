@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "engineering-knowledge",
   "version": "1.0.0",
-  "status": "approved",
+  "status": "draft",
   "language": "en",
   "groups": [
     {
@@ -50,7 +50,7 @@
       "path": "knowledge/ENGINEERING.md",
       "kind": "engineering",
       "load": "bootstrap",
-      "status": "approved",
+      "status": "draft",
       "group": "fundamentals",
       "capabilities": [
         "fundamentals"
@@ -79,7 +79,7 @@
       "path": "knowledge/roles/developer/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "developer"
       ],
@@ -111,7 +111,7 @@
       "path": "knowledge/roles/reviewer/ROLE.md",
       "kind": "roles",
       "load": "bootstrap",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "reviewer"
       ],
@@ -252,7 +252,7 @@
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "developer",
         "reviewer"
@@ -269,7 +269,7 @@
       "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "reviewer"
       ],
@@ -285,7 +285,7 @@
       "path": "knowledge/standards/go/STANDARD.md",
       "kind": "standards",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "architect",
         "developer",
@@ -329,7 +329,7 @@
       "path": "knowledge/skills/code-review/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "developer",
         "reviewer"
@@ -346,7 +346,7 @@
       "path": "knowledge/skills/debugging/SKILL.md",
       "kind": "skills",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "developer",
         "reviewer"
@@ -447,7 +447,7 @@
       "path": "knowledge/profiles/team-go-service/PROFILE.md",
       "kind": "profiles",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "architect",
         "developer",
@@ -762,7 +762,7 @@
       "path": "knowledge/guides/go-service/09-testing.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "architect",
         "developer",
@@ -804,7 +804,7 @@
       "path": "knowledge/guides/go-service/10-delivery.md",
       "kind": "guides",
       "load": "on-demand",
-      "status": "approved",
+      "status": "draft",
       "roles": [
         "architect",
         "developer",
