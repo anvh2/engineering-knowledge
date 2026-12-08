@@ -42,4 +42,4 @@ New services and new repositories use the recommended tool. Legacy services, and
 [ABC-123] fix: compute submitted round per attempt status
 ```
 - Merge requests use the repository template: Summary, Changes, Notes, Database Changes, Evidence.
-- Commands: use the Makefile targets when they exist; otherwise `go build ./...`, `go vet ./...`, `go test -race ./...`, `go test -race -tags integration ./tests/...`, `golangci-lint run ./...`, `go generate ./...`, `govulncheck ./...`.
+- Full verification commands (scope developer checks per TST-11): use the Makefile targets when they exist; otherwise `go build ./...`, `go vet ./...`, `go test -race ./...`, `go test -race -tags integration ./tests/...`, `golangci-lint run ./...`, `go generate ./...`, `govulncheck ./...`.

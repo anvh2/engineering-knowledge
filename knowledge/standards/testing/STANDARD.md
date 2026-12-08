@@ -5,7 +5,7 @@ group: quality
 capabilities: quality
 ---
 # Testing standard
-Status: approved; calibrated 2026-11-28; owner approval D-01.
+Status: draft revision for #12; unchanged rules retain their original approval.
 
 - TST-01 SHOULD cover changed behavior with appropriate tests, including relevant edge cases. [G3] (cal: gap)
 - TST-02 SHOULD verify assertions actually detect the defect or regression they target. [G3]
@@ -17,11 +17,13 @@ Status: approved; calibrated 2026-11-28; owner approval D-01.
 - TST-08 SHOULD use generated mocks from the project's configured generator for dependency interfaces rather than hand-written mocks; packages that already use hand-written fakes keep them when changed (GEN-06). [Local approved policy D-03] (cal: mixed)
 - TST-09 SHOULD have test helpers fail fast with a message that names the failed setup step. [G4]
 - TST-10 SHOULD write tests with the standard `testing` package; Testify MAY be used. Do not mix assertion styles within one test file. [Local approved policy D-22]
-- TST-11 MUST proactively run build, lint, unit tests and, when persistence or infrastructure changes, integration tests before reporting; SHOULD run E2E tests locally or in authorized QA environments (AUT-03). [Local approved policy D-30]
+- TST-11 MUST run affected build, lint, unit and integration checks, including impacted dependents; broaden checks when impact cannot be bounded. Full regression runs at the project-required reviewer or CI gate, not every developer retry. Critical changes (money, authorization, migrations, concurrency or shared contracts) require risk-specific negative and integration checks and broader regression when impact is uncertain. Required project gates still apply. [Local proposed policy #12]
 - TST-12 MUST include race detection (`-race`) in the default unit test command. [Local approved policy D-30]
 - TST-13 MUST track every test directory and fixture in version control; never list test directories in `.gitignore`. [Local approved policy D-30]
 - TST-14 MUST verify that error-code numbers and string keys are unique, with a test over the error catalog. [Local approved policy D-30]
 - TST-15 MUST place unit tests beside the code, in one `{file}_test.go` per `{file}.go`: do not gather several files' tests in one test file or spread one file's tests over several. A file that seems to need several test files is too complex; split the code (legacy code keeps its layout, GEN-06). [Local approved policy D-38]
 - TST-16 MUST put integration, smoke and E2E tests and their shared fixtures under `tests/` (legacy services keep their existing directory, GEN-06). [Local approved policy D-39]
 
-Verification: run the unit command with `-race`; confirm each `t.Skip` has a reason and issue; show the tagged integration command; confirm no test path is git-ignored; confirm each unit test file pairs with a code file and integration, smoke and E2E tests sit under `tests/`.
+Evidence reuse: record repository, revision and dirty diff identity, affected scope, command, environment/toolchain, exit result and limitations. Reuse only evidence whose inputs and scope remain valid; invalidate on affected code, dependency, configuration, fixture or environment changes. Final acceptance requires evidence bound to the exact accepted revision. Never treat missing or skipped checks as passing.
+
+Verification: run affected unit tests with `-race`; confirm each `t.Skip` has a reason and issue; show the tagged integration command; confirm no test path is git-ignored; confirm each unit test file pairs with a code file and integration, smoke and E2E tests sit under `tests/`.

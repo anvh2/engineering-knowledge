@@ -7,6 +7,8 @@ capabilities: quality
 ---
 Inspect the diff and the code around it; verify behavior, tests, risks and documentation; report findings with file references, impact and severity (REV-03). Judge legacy code against its own conventions and new code against this knowledge and the project profile (GEN-06).
 
+Start with the exact revision, diff and prior findings. Check developer evidence independently against changed paths and impacted dependencies; rerun missing, invalid or risk-critical checks unless policy requires more. Example: a documentation-only retry can reuse unchanged runtime tests, but must validate new docs and bind acceptance to the new revision. A migration or authorization change needs negative/integration checks and escalation if impact is uncertain. Do not silently refactor unrelated code.
+
 Backend risk pass (REV-04), ask for each changed path:
 1. Transactions: are all rows of one invariant written in one transaction? Is the transition validated after the row lock, in a fixed lock order? (DB-02, DB-03)
 2. Retries: what makes a repeat safe? Is there a unique constraint behind the key? (DB-05)

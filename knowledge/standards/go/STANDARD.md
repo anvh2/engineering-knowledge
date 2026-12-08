@@ -16,7 +16,7 @@ Status: approved; owner approval D-01. Examples, exceptions and checks: knowledg
 - GO-07 SHOULD not expose mutable internal slices or maps without an ownership contract. [U1]
 - GO-08 SHOULD keep the normal path readable, returning early on failure. [L1] (cal: established)
 - GO-09 SHOULD use consistent receiver names and types; never copy synchronization primitives. [G2]
-- GO-10 MUST use the pinned toolchain and run build, vet, `-race` tests and configured lint (TST-11, TST-12). [Local approved policy D-30]
+- GO-10 MUST use the pinned toolchain and run affected build, vet, `-race` tests and configured lint; broaden as required (TST-11, TST-12). [Local approved policy D-30]
 - GO-11 MUST log each error once, where it originates (a store, external or parsing call made here) or is translated; callers return or map it without logging. A degraded path logs where it handles the error. [U1, G4; Local approved policy D-09] (cal: mixed)
 - GO-12 SHOULD avoid mutable package-level state; inject config, loggers and clients. Only `main` exits, once, via a `run() error`. [U1, G4] (cal: mixed)
 - GO-13 MUST translate errors in the service layer: known failures to catalog errors, others to the generic internal error after logging (GO-11). Handlers pass errors through; one boundary interceptor maps catalog errors to transport codes and, outermost, recovers panics. [Local approved policy D-19] (cal: established)
