@@ -127,7 +127,7 @@ go generate ./...
 ```
 
 - Use the Go, mock generator, and golangci-lint versions defined by the repository.
-- Run build, lint and unit tests (with `-race`, the default command) proactively; run affected packages while developing and the full suite before submitting.
+- Run build, lint and unit tests (with `-race`, the default command) proactively; run affected packages and impacted dependents before submitting; run the full suite at the required reviewer or CI gate (TST-11).
 - Run integration tests when persistence or infrastructure behavior changes, and E2E tests in local or authorized QA environments (chapter 9b).
 - Verify generated mocks after changing dependency interfaces.
 - Report commands and actual results; report failed, skipped, and blocked steps explicitly (TST-04).
