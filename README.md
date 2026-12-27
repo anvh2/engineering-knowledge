@@ -54,6 +54,7 @@ Knowledge loading behavior is defined in `manifest.json`.
 Load essential engineering principles, the agent's role definition, and the standards that apply to that role and the project's languages.
 
 - Use `load: bootstrap`.
+- Three standards are bootstrap only for the roles and languages they name (D-57): Go, testing and code review. Other standards stay on demand, because they depend on the task.
 - `roles` lists the roles an entry applies to; absent means every role.
 - `languages` lists the project languages an entry applies to; absent means language-neutral.
 - `status` is `draft` or `approved` for every entry.
