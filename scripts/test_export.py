@@ -138,11 +138,24 @@ class ExportTest(unittest.TestCase):
         # Text added to a standard that only reviewers bootstrap must count for reviewers only.
         self.append("knowledge/standards/code-review/STANDARD.md", "\n" + "x" * 2_000 + "\n")
         entries = [e for e in export.build(self.tmp)[0]["entries"] if "content" in e]
-        self.assertLess(export.bootstrap_bytes(entries, "reviewer", {"go"}), 12_000)
+        review = next(e for e in entries if e["id"] == "standards.code-review.STANDARD.md")
+        self.assertTrue(export.applies(review, "reviewer", {"go"}))
+        self.assertFalse(export.applies(review, "developer", {"go"}))
         self.assertLess(export.bootstrap_bytes(entries, "lead", {"go"}), 12_000)
-        self.assertFalse(export.applies(next(e for e in entries
-                                             if e["id"] == "standards.code-review.STANDARD.md"),
-                                        "reviewer", {"go"}))
+
+    def test_core_standards_are_bootstrap_for_their_roles(self) -> None:
+        entries = [e for e in export.build(self.tmp)[0]["entries"] if "content" in e]
+
+        def core(role: str, languages: set[str]) -> set[str]:
+            names = {f"standards.{n}.STANDARD.md" for n in ("go", "testing", "code-review")}
+            return {e["id"].split(".")[1] for e in entries
+                    if e["id"] in names and export.applies(e, role, languages)}
+
+        self.assertEqual(core("lead", {"go"}), set())
+        self.assertEqual(core("architect", {"go"}), {"go"})
+        self.assertEqual(core("developer", {"go"}), {"go", "testing"})
+        self.assertEqual(core("developer", {"typescript"}), {"testing"})
+        self.assertEqual(core("reviewer", {"go"}), {"go", "testing", "code-review"})
 
     def test_language_scoped_entry_skipped_for_other_languages(self) -> None:
         entries = [e for e in export.build(self.tmp)[0]["entries"] if "content" in e]

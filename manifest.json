@@ -251,7 +251,7 @@
       "description": "Rules for coverage, verification evidence, test placement, skipped tests, integration build tags, mocks, race detection and error codes.",
       "path": "knowledge/standards/testing/STANDARD.md",
       "kind": "standards",
-      "load": "on-demand",
+      "load": "bootstrap",
       "status": "approved",
       "roles": [
         "developer",
@@ -268,7 +268,7 @@
       "description": "Rules for review priorities, concurrency scrutiny, actionable findings with evidence and the backend risk pass.",
       "path": "knowledge/standards/code-review/STANDARD.md",
       "kind": "standards",
-      "load": "on-demand",
+      "load": "bootstrap",
       "status": "approved",
       "roles": [
         "reviewer"
@@ -284,7 +284,7 @@
       "description": "Go rules for formatting, errors, context, goroutines, logging, error translation, globals and outbound calls.",
       "path": "knowledge/standards/go/STANDARD.md",
       "kind": "standards",
-      "load": "on-demand",
+      "load": "bootstrap",
       "status": "approved",
       "roles": [
         "architect",

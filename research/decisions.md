@@ -46,6 +46,12 @@ Rules that implement these decisions cite "Local approved policy" with the decis
 | D-41 | The Go error catalog (error repository) is `pkg/erp`. Legacy services keep their package (D-27). | GO-21, guide ch. 1, 6, profile |
 | D-42 | Versioned migrations live under `db/migrations/`, stated as a rule with an ID. Legacy services keep their directory (D-27). The migration tool stays as in D-21. | DB-24, guide ch. 1, profile |
 
+## Approved by the owner when merged (proposed 2026-12-27)
+
+| ID | Decision | Implemented in |
+| --- | --- | --- |
+| D-57 | The standards every code change or review needs are bootstrap again, for the roles and languages they name: Go, testing and code review. Standards that depend on the task (architecture, database, messaging, observability, delivery) stay on demand. D-33 is unchanged. | manifest, README |
+
 ## Release decision (2026-11-28)
 The owner approved publishing version 1.0.0 and merging PR #1, deferring the review findings to later enhancements. This approves the release baseline, not automatic promotion of every draft rule or resolution of D-01 through D-34.
 
